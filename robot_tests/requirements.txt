@@ -1,0 +1,21 @@
+# Robot Framework dependencies for GRC Platform Testing
+
+# Core Robot Framework
+robotframework>=7.0
+
+# Selenium Library for browser automation
+robotframework-seleniumlibrary>=6.0
+
+# Additional useful libraries
+robotframework-requests>=0.9.5
+robotframework-pabot>=2.0      # Parallel test execution
+
+# WebDriver management
+webdriver-manager>=4.0.0
+
+# Reporting
+robotframework-metrics>=3.3.3
+
+# Optional: For API testing if needed
+requests>=2.28.0
+

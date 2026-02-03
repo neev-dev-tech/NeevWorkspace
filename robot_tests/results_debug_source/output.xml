@@ -1,0 +1,1802 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.0 on darwin)" generated="2026-01-11T10:19:54.676680" rpa="false" schemaversion="5">
+<suite id="s1" name="Additional Modules Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/additional_modules_tests.robot">
+<kw name="Setup Additional Module Tests" type="SETUP">
+<kw name="Open GRC Application" owner="common">
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-01-11T10:19:55.011669" level="INFO">${headless} = false</msg>
+<var>${headless}</var>
+<arg>${HEADLESS}</arg>
+<arg>false</arg>
+<doc>Returns variable value or ``default`` if the variable does not exist.</doc>
+<status status="PASS" start="2026-01-11T10:19:55.010427" elapsed="0.001262"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Open GRC Application Normal" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:55.012140" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:19:55.012041" elapsed="1.286085"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.298894" elapsed="0.399004"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.698029" elapsed="0.000801"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>${IMPLICIT_WAIT}</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.698908" elapsed="0.000507"/>
+</kw>
+<doc>Opens browser in normal (visible) mode</doc>
+<status status="PASS" start="2026-01-11T10:19:55.011964" elapsed="1.687546"/>
+</kw>
+<arg>'${headless}' == 'true'</arg>
+<arg>Open GRC Application Headless</arg>
+<arg>ELSE</arg>
+<arg>Open GRC Application Normal</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T10:19:55.011764" elapsed="1.687812"/>
+</kw>
+<doc>Opens browser and navigates to the GRC application.
+Automatically uses headless mode if HEADLESS variable is true.</doc>
+<status status="PASS" start="2026-01-11T10:19:55.010071" elapsed="1.689548"/>
+</kw>
+<kw name="Login To GRC" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:56.700630" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.700549" elapsed="0.083119"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.783821" elapsed="0.013475"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.797429" elapsed="0.014004"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:56.811660" level="INFO">Typing text 'admin@acme.com' into text field 'css=input[name="email"]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.811527" elapsed="0.068294"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:56.888230" level="INFO">Element 'css=input[name="password"]' is displayed.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.880228" elapsed="0.008057"/>
+</kw>
+<msg time="2026-01-11T10:19:56.888376" level="INFO">${password_exists} = True</msg>
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.879960" elapsed="0.008429"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.888462" elapsed="0.000649"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:56.889237" level="INFO">Clicking button 'css=button[type="submit"]'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.889159" elapsed="0.033912"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:19:56.923176" elapsed="0.205246"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="PASS" start="2026-01-11T10:19:56.699916" elapsed="0.428571"/>
+</kw>
+<status status="PASS" start="2026-01-11T10:19:55.009884" elapsed="2.118630"/>
+</kw>
+<test id="s1-t1" name="TC-VLT-001: Verify Vault Page Loads Successfully" line="20">
+<kw name="Navigate To Vault" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:57.129085" level="INFO">Opening url 'http://localhost:3000/vault'</msg>
+<arg>${VAULT_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.129025" elapsed="0.151569"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>vault</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.280697" elapsed="0.002126"/>
+</kw>
+<doc>Navigates to the Vault page</doc>
+<status status="PASS" start="2026-01-11T10:19:57.128920" elapsed="0.153961"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.283003" elapsed="0.007980"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:57.432922" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:19:57.433027" level="FAIL">Page should not have contained text 'Error'.</msg>
+<arg>Error</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="FAIL" start="2026-01-11T10:19:57.291279" elapsed="0.147373">Page should not have contained text 'Error'.</status>
+</kw>
+<msg time="2026-01-11T10:19:57.438747" level="INFO">${status} = False</msg>
+<var>${status}</var>
+<arg>Page Should Not Contain</arg>
+<arg>Error</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.291131" elapsed="0.147630"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Log Source" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:57.442487" level="INFO">&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;&lt;link rel="stylesheet" href="/_next/static/chunks/%5Broot-of-the-server%5D__0f0ba101._.css" data-precedence="next_static/chunks/[root-of-the-server]__0f0ba101._.css"&gt;&lt;link rel="preload" as="script" fetchpriority="low" href="/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_956a0d3a._.js"&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1e674e59._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_9212ccad._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_1dd7fb59.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_compiled_a0e4c7b4._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_client_17643121._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_f3530cac._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_%40swc_helpers_cjs_d80fb378._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/_a0ff3932._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/turbopack-_23a915ee._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_be32b49c._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/_721dd550._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/src_app_layout_tsx_1cf6b850._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/src_2269ed12._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_449676f9._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/src_app_(protected)_layout_tsx_f428d876._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/src_app_(protected)_vault_page_tsx_85279e20._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/src_app_(protected)_vault_page_tsx_ef5019de._.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_client_components_builtin_global-error_1cf6b850.js" async=""&gt;&lt;/script&gt;&lt;meta name="next-size-adjust" content=""&gt;&lt;title&gt;NeevGRC - GRC Collaboration Platform&lt;/title&gt;&lt;meta name="description" content="Compliance execution, evidence, and audit collaboration platform."&gt;&lt;link rel="icon" href="/favicon.ico?favicon.0b3bf435.ico" sizes="256x256" type="image/x-icon"&gt;&lt;script src="/_next/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js" nomodule=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_c8c997ce._.js"&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_c7192189._.js"&gt;&lt;/script&gt;&lt;link rel="preload" href="/_next/static/media/797e433ab948586e-s.p.dbea232f.woff2" as="font" crossorigin="" type="font/woff2"&gt;&lt;link rel="preload" href="/_next/static/media/caa3a2e1cccd8315-s.p.853070df.woff2" as="font" crossorigin="" type="font/woff2"&gt;&lt;style&gt;@font-face{font-family:'__nextjs-Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(/__nextjs_font/geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'__nextjs-Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(/__nextjs_font/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'__nextjs-Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(/__nextjs_font/geist-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'__nextjs-Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(/__nextjs_font/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}&lt;/style&gt;&lt;/head&gt;&lt;body class="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable"&gt;&lt;div hidden=""&gt;&lt;!--$--&gt;&lt;!--/$--&gt;&lt;/div&gt;&lt;div class="flex h-screen bg-slate-50"&gt;&lt;aside class="w-60 bg-white text-slate-800 flex flex-col h-screen fixed left-0 top-0 border-r border-slate-100 z-50"&gt;&lt;div class="p-5 flex items-center gap-3 border-b border-slate-50"&gt;&lt;div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center shadow-sm"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"&gt;&lt;path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;h1 class="text-base font-bold tracking-tight text-slate-900 leading-none"&gt;NeevGRC&lt;/h1&gt;&lt;span class="text-[9px] text-slate-400 font-medium uppercase tracking-wider block mt-0.5"&gt;Automation&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;nav class="flex-1 overflow-y-auto py-3 px-3 space-y-0.5"&gt;&lt;div&gt;&lt;a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group text-slate-600 hover:bg-slate-50 hover:text-slate-900" href="/wizard"&gt;&lt;div class="p-1.5 rounded-md bg-indigo-50 text-indigo-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="m12 19 7-7 3 3-7 7-3-3z"&gt;&lt;/path&gt;&lt;path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"&gt;&lt;/path&gt;&lt;path d="m2 2 7.586 7.586"&gt;&lt;/path&gt;&lt;circle cx="11" cy="11" r="2"&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;/div&gt;Setup Wizard&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group text-slate-600 hover:bg-slate-50 hover:text-slate-900" href="/dashboard"&gt;&lt;div class="p-1.5 rounded-md bg-blue-50 text-blue-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;rect width="7" height="9" x="3" y="3" rx="1"&gt;&lt;/rect&gt;&lt;rect width="7" height="5" x="14" y="3" rx="1"&gt;&lt;/rect&gt;&lt;rect width="7" height="9" x="14" y="12" rx="1"&gt;&lt;/rect&gt;&lt;rect width="7" height="5" x="3" y="16" rx="1"&gt;&lt;/rect&gt;&lt;/svg&gt;&lt;/div&gt;Dashboard&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group text-slate-600 hover:bg-slate-50 hover:text-slate-900" href="/tests"&gt;&lt;div class="p-1.5 rounded-md bg-cyan-50 text-cyan-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"&gt;&lt;/path&gt;&lt;path d="M21 3v5h-5"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;Tests&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;button class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group bg-slate-900 text-white"&gt;&lt;div class="flex items-center gap-2.5"&gt;&lt;div class="p-1.5 rounded-md bg-white/10 text-white"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"&gt;&lt;/path&gt;&lt;path d="m9 12 2 2 4-4"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;Compliance&lt;/div&gt;&lt;span class="transition-transform duration-200 rotate-180"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="m6 9 6 6 6-6"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;div class="ml-6 mt-1 space-y-0.5 border-l border-slate-100 pl-3"&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/frameworks"&gt;Frameworks&lt;/a&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/controls"&gt;Controls&lt;/a&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/policies"&gt;Policies&lt;/a&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/evidence"&gt;Evidence Tasks&lt;/a&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/cloud"&gt;Cloud&lt;/a&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-indigo-600 font-medium bg-indigo-50" href="/vault"&gt;Vault&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;button class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group text-slate-600 hover:bg-slate-50 hover:text-slate-900"&gt;&lt;div class="flex items-center gap-2.5"&gt;&lt;div class="p-1.5 rounded-md bg-rose-50 text-rose-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"&gt;&lt;/path&gt;&lt;path d="M12 9v4"&gt;&lt;/path&gt;&lt;path d="M12 17h.01"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;Risk&lt;/div&gt;&lt;span class="transition-transform duration-200 rotate-180"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="m6 9 6 6 6-6"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;div class="ml-6 mt-1 space-y-0.5 border-l border-slate-100 pl-3"&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/vendors"&gt;Vendors&lt;/a&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/risks"&gt;Risk Management&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group text-slate-600 hover:bg-slate-50 hover:text-slate-900" href="/trust"&gt;&lt;div class="p-1.5 rounded-md bg-green-50 text-green-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"&gt;&lt;/path&gt;&lt;path d="m9 12 2 2 4-4"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;Trust&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;button class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group text-slate-600 hover:bg-slate-50 hover:text-slate-900"&gt;&lt;div class="flex items-center gap-2.5"&gt;&lt;div class="p-1.5 rounded-md bg-violet-50 text-violet-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M14 2v4a2 2 0 0 0 2 2h4"&gt;&lt;/path&gt;&lt;path d="M4 7V4a2 2 0 0 1 2-2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"&gt;&lt;/path&gt;&lt;path d="m5 11-3 3 3 3"&gt;&lt;/path&gt;&lt;path d="m9 17 3-3-3-3"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;Audits&lt;/div&gt;&lt;span class="transition-transform duration-200 rotate-180"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="m6 9 6 6 6-6"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;div class="ml-6 mt-1 space-y-0.5 border-l border-slate-100 pl-3"&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/audits/internal"&gt;Internal Audits&lt;/a&gt;&lt;a class="block px-3 py-1.5 rounded-md text-sm transition-colors text-slate-500 hover:text-slate-800 hover:bg-slate-50" href="/audits/external"&gt;External Audits&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group text-slate-600 hover:bg-slate-50 hover:text-slate-900" href="/integrations"&gt;&lt;div class="p-1.5 rounded-md bg-slate-100 text-slate-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M12 22v-5"&gt;&lt;/path&gt;&lt;path d="M9 8V2"&gt;&lt;/path&gt;&lt;path d="M15 8V2"&gt;&lt;/path&gt;&lt;path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"&gt;&lt;/path&gt;&lt;path d="M12 22a2 2 0 0 0 2-2v-1"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;Integrations&lt;/a&gt;&lt;/div&gt;&lt;div&gt;&lt;a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group text-slate-600 hover:bg-slate-50 hover:text-slate-900" href="/dpdp"&gt;&lt;div class="p-1.5 rounded-md bg-purple-50 text-purple-600"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"&gt;&lt;/path&gt;&lt;path d="m9 12 2 2 4-4"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;Privacy (DPDP)&lt;/a&gt;&lt;/div&gt;&lt;/nav&gt;&lt;div class="p-3 border-t border-slate-100 bg-white relative"&gt;&lt;div data-testid="user-menu-trigger" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer group"&gt;&lt;div class="h-8 w-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-xs font-bold ring-2 ring-white shadow-sm"&gt;D&lt;/div&gt;&lt;div class="flex-1 min-w-0"&gt;&lt;p class="text-sm font-semibold truncate text-slate-800"&gt;Duplicate User&lt;/p&gt;&lt;p class="text-[10px] text-slate-400 truncate capitalize"&gt;org admin&lt;/p&gt;&lt;/div&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 transition-transform "&gt;&lt;path d="m9 18 6-6-6-6"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;/div&gt;&lt;/aside&gt;&lt;div class="flex-1 flex flex-col ml-60"&gt;&lt;header class="h-16 border-b border-gray-200 bg-white flex items-center justify-between px-6 sticky top-0 z-10"&gt;&lt;h2 class="text-lg font-semibold text-gray-800"&gt;Workspace&lt;/h2&gt;&lt;div class="flex items-center gap-4"&gt;&lt;span class="text-xs px-2 py-1 bg-gradient-to-r from-[#FF9933]/10 to-[#138808]/10 text-gray-700 rounded-full border border-gray-200"&gt;ORG ADMIN&lt;/span&gt;&lt;a class="text-sm text-gray-500 hover:text-gray-900" href="/docs"&gt;Docs&lt;/a&gt;&lt;a class="text-sm text-gray-500 hover:text-gray-900" href="/support"&gt;Support&lt;/a&gt;&lt;/div&gt;&lt;/header&gt;&lt;main class="flex-1 overflow-y-auto p-6 bg-slate-50"&gt;&lt;div class="space-y-6 max-w-[1400px] mx-auto"&gt;&lt;div class="flex justify-between items-center"&gt;&lt;div&gt;&lt;h1 class="text-2xl font-bold text-slate-900"&gt;Trust Vault&lt;/h1&gt;&lt;p class="text-slate-500 mt-1"&gt;Securely store and share compliance documents&lt;/p&gt;&lt;/div&gt;&lt;button class="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"&gt;&lt;/path&gt;&lt;polyline points="17 8 12 3 7 8"&gt;&lt;/polyline&gt;&lt;line x1="12" x2="12" y1="3" y2="15"&gt;&lt;/line&gt;&lt;/svg&gt;Upload Document&lt;/button&gt;&lt;/div&gt;&lt;div class="grid grid-cols-1 md:grid-cols-4 gap-4"&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm"&gt;&lt;p class="text-xs font-medium text-slate-500 uppercase tracking-wider"&gt;Total Documents&lt;/p&gt;&lt;p class="text-3xl font-bold text-slate-900 mt-1"&gt;5&lt;/p&gt;&lt;/div&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm"&gt;&lt;p class="text-xs font-medium text-slate-500 uppercase tracking-wider"&gt;Certificates&lt;/p&gt;&lt;p class="text-3xl font-bold text-emerald-600 mt-1"&gt;2&lt;/p&gt;&lt;/div&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm"&gt;&lt;p class="text-xs font-medium text-slate-500 uppercase tracking-wider"&gt;Policies&lt;/p&gt;&lt;p class="text-3xl font-bold text-blue-600 mt-1"&gt;2&lt;/p&gt;&lt;/div&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm"&gt;&lt;p class="text-xs font-medium text-slate-500 uppercase tracking-wider"&gt;Reports&lt;/p&gt;&lt;p class="text-3xl font-bold text-violet-600 mt-1"&gt;1&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-slate-100"&gt;&lt;div class="flex-1 relative"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"&gt;&lt;circle cx="11" cy="11" r="8"&gt;&lt;/circle&gt;&lt;path d="m21 21-4.3-4.3"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;input type="text" placeholder="Search documents..." class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none" value=""&gt;&lt;/div&gt;&lt;div class="flex gap-2"&gt;&lt;button class="px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-slate-900 text-white"&gt;All&lt;/button&gt;&lt;button class="px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-slate-50 text-slate-600 hover:bg-slate-100"&gt;Certificate&lt;!-- --&gt;s&lt;/button&gt;&lt;button class="px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-slate-50 text-slate-600 hover:bg-slate-100"&gt;Policy&lt;!-- --&gt;s&lt;/button&gt;&lt;button class="px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-slate-50 text-slate-600 hover:bg-slate-100"&gt;Report&lt;!-- --&gt;s&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all group"&gt;&lt;div class="flex items-start gap-4"&gt;&lt;div class="w-10 h-10 rounded-lg flex items-center justify-center bg-emerald-100 text-emerald-700"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"&gt;&lt;/path&gt;&lt;path d="m9 12 2 2 4-4"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class="flex-1 min-w-0"&gt;&lt;h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate"&gt;SOC 2 Type II Report 2024&lt;/h3&gt;&lt;p class="text-xs text-slate-500 mt-1"&gt;SOC 2&lt;!-- --&gt; • &lt;!-- --&gt;2.4 MB&lt;/p&gt;&lt;/div&gt;&lt;span class="text-[10px] font-medium px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded"&gt;Shared&lt;/span&gt;&lt;/div&gt;&lt;div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between"&gt;&lt;div class="text-xs text-slate-400"&gt;&lt;span&gt;Uploaded &lt;!-- --&gt;2024-01-15&lt;/span&gt;&lt;span class="ml-2"&gt;• Expires &lt;!-- --&gt;2025-01-15&lt;/span&gt;&lt;/div&gt;&lt;div class="flex items-center gap-2"&gt;&lt;button class="text-indigo-600 text-xs font-medium hover:underline"&gt;View&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all group"&gt;&lt;div class="flex items-start gap-4"&gt;&lt;div class="w-10 h-10 rounded-lg flex items-center justify-center bg-emerald-100 text-emerald-700"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"&gt;&lt;/path&gt;&lt;path d="m9 12 2 2 4-4"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class="flex-1 min-w-0"&gt;&lt;h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate"&gt;ISO 27001 Certificate&lt;/h3&gt;&lt;p class="text-xs text-slate-500 mt-1"&gt;ISO 27001&lt;!-- --&gt; • &lt;!-- --&gt;156 KB&lt;/p&gt;&lt;/div&gt;&lt;span class="text-[10px] font-medium px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded"&gt;Shared&lt;/span&gt;&lt;/div&gt;&lt;div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between"&gt;&lt;div class="text-xs text-slate-400"&gt;&lt;span&gt;Uploaded &lt;!-- --&gt;2024-02-01&lt;/span&gt;&lt;span class="ml-2"&gt;• Expires &lt;!-- --&gt;2027-02-01&lt;/span&gt;&lt;/div&gt;&lt;div class="flex items-center gap-2"&gt;&lt;button class="text-indigo-600 text-xs font-medium hover:underline"&gt;View&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all group"&gt;&lt;div class="flex items-start gap-4"&gt;&lt;div class="w-10 h-10 rounded-lg flex items-center justify-center bg-blue-100 text-blue-700"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"&gt;&lt;/path&gt;&lt;path d="M14 2v4a2 2 0 0 0 2 2h4"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class="flex-1 min-w-0"&gt;&lt;h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate"&gt;Information Security Policy v3.0&lt;/h3&gt;&lt;p class="text-xs text-slate-500 mt-1"&gt;Multiple&lt;!-- --&gt; • &lt;!-- --&gt;890 KB&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between"&gt;&lt;div class="text-xs text-slate-400"&gt;&lt;span&gt;Uploaded &lt;!-- --&gt;2024-01-20&lt;/span&gt;&lt;/div&gt;&lt;div class="flex items-center gap-2"&gt;&lt;button class="text-indigo-600 text-xs font-medium hover:underline"&gt;View&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all group"&gt;&lt;div class="flex items-start gap-4"&gt;&lt;div class="w-10 h-10 rounded-lg flex items-center justify-center bg-violet-100 text-violet-700"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M14 2v4a2 2 0 0 0 2 2h4"&gt;&lt;/path&gt;&lt;path d="M16 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6v12a2 2 0 0 1-2 2z"&gt;&lt;/path&gt;&lt;path d="M12 18v-6"&gt;&lt;/path&gt;&lt;path d="m9 15 3 3 3-3"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class="flex-1 min-w-0"&gt;&lt;h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate"&gt;Penetration Test Report Q4&lt;/h3&gt;&lt;p class="text-xs text-slate-500 mt-1"&gt;SOC 2&lt;!-- --&gt; • &lt;!-- --&gt;4.2 MB&lt;/p&gt;&lt;/div&gt;&lt;span class="text-[10px] font-medium px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded"&gt;Shared&lt;/span&gt;&lt;/div&gt;&lt;div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between"&gt;&lt;div class="text-xs text-slate-400"&gt;&lt;span&gt;Uploaded &lt;!-- --&gt;2024-01-10&lt;/span&gt;&lt;/div&gt;&lt;div class="flex items-center gap-2"&gt;&lt;button class="text-indigo-600 text-xs font-medium hover:underline"&gt;View&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all group"&gt;&lt;div class="flex items-start gap-4"&gt;&lt;div class="w-10 h-10 rounded-lg flex items-center justify-center bg-blue-100 text-blue-700"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"&gt;&lt;/path&gt;&lt;path d="M14 2v4a2 2 0 0 0 2 2h4"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class="flex-1 min-w-0"&gt;&lt;h3 class="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors truncate"&gt;Business Continuity Plan&lt;/h3&gt;&lt;p class="text-xs text-slate-500 mt-1"&gt;ISO 27001&lt;!-- --&gt; • &lt;!-- --&gt;1.1 MB&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between"&gt;&lt;div class="text-xs text-slate-400"&gt;&lt;span&gt;Uploaded &lt;!-- --&gt;2023-12-15&lt;/span&gt;&lt;/div&gt;&lt;div class="flex items-center gap-2"&gt;&lt;button class="text-indigo-600 text-xs font-medium hover:underline"&gt;View&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;!--$--&gt;&lt;!--/$--&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;script id="_R_"&gt;self.__next_r="iWFC5ug755dlu_3ExfgX6"&lt;/script&gt;&lt;script src="/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_956a0d3a._.js" async=""&gt;&lt;/script&gt;&lt;script&gt;(self.__next_f=self.__next_f||[]).push([0])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"7:I[\"[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"SegmentViewNode\"]\n9:\"$Sreact.fragment\"\n1a:I[\"[project]/src/lib/auth-context.tsx [app-client] (ecmascript)\",[\"/_next/static/chunks/_721dd550._.js\",\"/_next/static/chunks/src_app_layout_tsx_1cf6b850._.js\"],\"AuthProvider\"]\n1c:I[\"[project]/node_modules/next/dist/client/components/layout-router.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"default\"]\n1e:I[\"[project]/node_modules/next/dist/client/components/render-from-template-context.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"default\"]\n32:I[\"[project]/node_modules/next/dist/client/components/client-segment.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"ClientSegmentRoot\"]\n33:I[\"[project]/src/app/(protected)/layout.tsx [app-client] (ecmascript)\",[\"/_next/static/chunks/_721dd550._.js\",\"/_next/static/chunks/src_app_layout_tsx_1cf6b850._.js\",\"/_next/static/chunks/src_2269ed12._.js\",\"/_next/static/chunks/node_modules_449676f9._.js\",\"/_next/static/chunks/src_app_(protected)_layout_tsx_f428d876._.js\"],\"default\"]\n48:I[\"[project]/node_modules/next/dist/client/components/client-page.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"ClientPageRoot\"]\n49:I[\"[project]/src/app/(protected)/vault/page.tsx [app-client] (ecmascript)\",[\"/_next/static/chunks/_721dd550._.js\",\"/_next/static/chunks/src_app_layout_tsx_1cf6b850._.js\",\"/_next/static/chunks/src_2269ed12._.js\",\"/_next/static/chunks/node_modules_449676f9._.js\",\"/_next/static/chunks/src_app_(protected)_layout_tsx_f428d876._.js\",\"/_next/static/chunks/src_app_(protected)_vault_page_tsx_85279e20._.js\",\"/_next/static/chunks/src_app_(protected)_vault_page_tsx_ef5019de._.js\"],\"default\"]\n4f:I[\"[project]/node_modules/next/dist/lib/framework/boundary-components.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"OutletBoundary\"]\n51:\"$Sreact.suspense\"\n5a:I[\"[project]/node_modules/next/dist/lib/framework/boundary-components.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"ViewportBoundary\"]\n61:I[\"[project]/node_modules/next/dist/lib/framework/boundary-components.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"MetadataBoundary\"]\n67:I[\"[project]/node_modules/next/dist/client/components/builtin/global-error.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_client_components_builtin_global-error_1cf6b850.js\"],\"default\"]\n6f:I[\"[project]/node_modules/next/dist/lib/metadata/generate/icon-mark.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"IconMark\"]\n:HL[\"/_next/static/chunks/%5Broot-of-the-server%5D__0f0ba101._.css\",\"style\"]\n:HL[\"/_next/static/media/797e433ab948586e-s.p.dbea232f.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/caa3a2e1cccd8315-s.p.853070df.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:N1768106997168.2585\n3:\"$EObject.defineProperty(()=\u003e{ctx.componentMod.preloadStyle(fullHref,ctx.renderOpts.crossOrigin,ctx.nonce)},\\\"name\\\",{value:\\\"\\\"})\"\n4:\"$EObject.defineProperty(()=\u003e{ctx.componentMod.preloadFont(href,type,ctx.renderOpts.crossOrigin,ctx.nonce)},\\\"name\\\",{value:\\\"\\\"})\"\n5:\"$EObject.defineProperty(()=\u003e{ctx.comp"])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"onentMod.preloadFont(href,type,ctx.renderOpts.crossOrigin,ctx.nonce)},\\\"name\\\",{value:\\\"\\\"})\"\n2:{\"name\":\"Preloads\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{\"preloadCallbacks\":[\"$3\",\"$4\",\"$5\"]}}\n6:[]\n8:[]\na:[[\"Array.map\",\"\",0,0,0,0,false]]\nb:[[\"Array.map\",\"\",0,0,0,0,false]]\nc:[[\"Array.map\",\"\",0,0,0,0,false]]\nf:I[\"[project]/node_modules/next/dist/client/components/layout-router.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"default\"]\n12:I[\"[project]/node_modules/next/dist/client/components/render-from-template-context.js [app-client] (ecmascript)\",[\"/_next/static/chunks/node_modules_next_dist_be32b49c._.js\",\"/_next/static/chunks/src_app_favicon_ico_mjs_81d86e48._.js\"],\"default\"]\n13:{}\n14:[[\"Promise.all\",\"\",0,0,0,0,true]]\n11:{\"children\":[\"$\",\"$L12\",null,\"$13\",null,\"$14\",1]}\n15:[[\"Promise.all\",\"\",0,0,0,0,true]]\n10:{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$9\",null,\"$11\",null,\"$15\",0],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$Y\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\",\"segmentViewBoundaries\":\"$Y\"}\n16:[[\"Promise.all\",\"\",0,0,0,0,true]]\ne:{\"name\":\"RootLayout\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{\"children\":[\"$\",\"$Lf\",null,\"$10\",null,\"$16\",1],\"params\":\"$Y\"}}\n17:[[\"RootLayout\",\"/Users/suresh/Desktop/GRC 2/.next/dev/server/chunks/ssr/[root-of-the-server]__aee6a55f._.js\",127,263,126,1,false]]\n18:[[\"RootLayout\",\"/Users/suresh/Desktop/GRC 2/.next/dev/server/chunks/ssr/[root-of-the-server]__aee6a55f._.js\",130,270,126,1,false]]\n19:[[\"RootLayout\",\"/Users/suresh/Desktop/GRC 2/.next/dev/server/chunks/ssr/[root-of-the-server]__aee6a55f._.js\",132,274,126,1,false]]\n1b:[[\"Promise.all\",\"\",0,0,0,0,true]]\n1d:[[\"Promise.all\",\"\",0,0,0,0,true]]\n1f:[]\n21:{\"name\":\"NotFound\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{}}\n22:{\"name\":\"HTTPAccessErrorFallback\",\"key\":null,\"env\":\"Server\",\"owner\":\"$21\",\"stack\":[],\"props\":{\"status\":404,\"message\":\"This page could not be found.\"}}\n23:[]\n24:[]\n25:[]\n26:[]\n27:[]\n28:[]\n29:[]\n2a:[[\"Promise.all\",\"\",0,0,0,0,true]]\n2b:[[\"Promise.all\",\"\",0,0,0,0,true]]\n2c:[[\"Promise.all\",\"\",0,0,0,0,true]]\n2d:[[\"Promise.all\",\"\",0,0,0,0,true]]\n2e:[[\"Array.map\",\"\",0,0,0,0,false],[\"Array.map\",\"\",0,0,0,0,false]]\n2f:[[\"Array.map\",\"\",0,0,0,0,false],[\"Array.map\",\"\",0,0,0,0,false]]\n30:[[\"Array.map\",\"\",0,0,0,0,false],[\"Array.map\",\"\",0,0,0,0,false]]\n31:[[\"Promise.all\",\"\",0,0,0,0,true]]\n34:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n35:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n36:[[\"Promise.all\",\"\",0,0,0,0,true]]\n38:{\"name\":\"NotFound\",\"key\":null,\"env\":\"Server\",\"stack\":[[\"Promise.all\",\"\",0,0,0,0,true]],\"props\":{}}\n39:{\"name\":\"HTTPAccessErrorFallback\",\"key\":null,\"env\":\"Server\",\"owner\":\"$38\",\"stack\":[],\"props\":{\"status\":404,\"message\":\"This page could not be found.\"}}\n3a:[]\n3b:[]\n3c:[]\n3d:[]\n3e:[]\n3f:[]\n40:[]\n41:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n42:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n43:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n44:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n45:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n46:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n47:[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]]\n4a:[[\"Array.map\",\"\",0,0,0,0,false],[\"Array.map\",\"\",0,0,0,0,false],[\"Promise.all\",\"\",0,0,0,0,true]]\n4b:[[\"Array.map\",\"\",0,0,0,0,false],[\"Array.map\",\"\",0,0,0,0,false],[\"Promise.all\",\"\",0,0,0,0,true]]\n4d:{\"name\":\"Next.MetadataOutlet\",\"key\":null,\"env\":\"Server\",\"stack\":[[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true],[\"Promise.all\",\"\",0,0,0,0,true]],\"props\":{}}\n4e:[]\n50:[]\n53:[]\n"])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"56:\"$EObject.defineProperty(function(type,config,children){for(var propName,i=2;i\u003carguments.length;i++)validateChildKeys(arguments[i]);i={};var key=null;if(null!=config)for(propName in didWarnAboutOldJSXRuntime||!(\\\"__self\\\"in config)||\\\"key\\\"in config||(didWarnAboutOldJSXRuntime=!0,console.warn(\\\"Your app (or one of its dependencies) is using an outdated JSX transform. Update to the modern JSX transform for faster performance: https://react.dev/link/new-jsx-transform\\\")),hasValidKey(config)\u0026\u0026(checkKeyStringCoercion(config.key),key=\\\"\\\"+config.key),config)hasOwnProperty.call(config,propName)\u0026\u0026\\\"key\\\"!==propName\u0026\u0026\\\"__self\\\"!==propName\u0026\u0026\\\"__source\\\"!==propName\u0026\u0026(i[propName]=config[propName]);var childrenLength=arguments.length-2;if(1===childrenLength)i.children=children;else if(1\u003cchildrenLength){for(var childArray=Array(childrenLength),_i=0;_i\u003cchildrenLength;_i++)childArray[_i]=arguments[_i+2];Object.freeze\u0026\u0026Object.freeze(childArray),i.children=childArray}if(type\u0026\u0026type.defaultProps)for(propName in childrenLength=type.defaultProps)void 0===i[propName]\u0026\u0026(i[propName]=childrenLength[propName]);return key\u0026\u0026function(props,displayName){function warnAboutAccessingKey(){specialPropKeyWarningShown||(specialPropKeyWarningShown=!0,console.error(\\\"%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)\\\",displayName))}warnAboutAccessingKey.isReactWarning=!0,Object.defineProperty(props,\\\"key\\\",{get:warnAboutAccessingKey,configurable:!0})}(i,\\\"function\\\"==typeof type?type.displayName||type.name||\\\"Unknown\\\":type),(propName=1e4\u003eReactSharedInternals.recentlyCreatedOwnerStacks++)?(childArray=Error.stackTraceLimit,Error.stackTraceLimit=10,childrenLength=Error(\\\"react-stack-top-frame\\\"),Error.stackTraceLimit=childArray):childrenLength=unknownOwnerDebugStack,ReactElement(type,key,i,getOwner(),childrenLength,propName?createTask(getTaskName(type)):unknownOwnerDebugTask)},\\\"name\\\",{value:\\\"\\\"})\"\n"])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"55:{\"name\":\"NonIndex\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{\"createElement\":\"$56\",\"pagePath\":\"/vault\",\"statusCode\":200,\"isPossibleServerAction\":false}}\n58:{\"name\":\"ViewportWrapper\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{}}\n59:[]\n5c:{\"name\":\"Next.Viewport\",\"key\":null,\"env\":\"Server\",\"owner\":\"$58\",\"stack\":[],\"props\":{}}\n5e:{\"name\":\"MetadataWrapper\",\"key\":null,\"env\":\"Server\",\"stack\":[],\"props\":{}}\n5f:[]\n60:[]\n62:[]\n64:{\"name\":\"Next.Metadata\",\"key\":null,\"env\":\"Server\",\"owner\":\"$5e\",\"stack\":[],\"props\":{}}\n65:[]\n68:[]\n69:[]\n6a:[]\n6b:[]\n6c:[]\n6d:[[\"Array.map\",\"\",0,0,0,0,false]]\n6e:[]\n1:D{\"time\":0.17712499998742715}\n1:D\"$2\"\n1:D{\"time\":0.19283399998676032}\n1:null\nd:D{\"time\":0.4258339999942109}\nd:D\"$e\"\nd:D{\"time\":0.48329200001899153}\n20:D{\"time\":0.5659999999916181}\n20:D\"$21\"\n20:D{\"time\":0.591459000017494}\n20:D\"$22\"\n20:D{\"time\":0.6557920000050217}\n20:[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"},\"$22\",\"$23\",1],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}},\"$22\",\"$26\",1],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404},\"$22\",\"$27\",1],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"},\"$22\",\"$29\",1]},\"$22\",\"$28\",1]]},\"$22\",\"$25\",1]},\"$22\",\"$24\",1]]\nd:[\"$\",\"html\",null,{\"lang\":\"en\",\"suppressHydrationWarning\":true,\"children\":[\"$\",\"body\",null,{\"className\":\"geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable\",\"children\":[\"$\",\"$L1a\",null,{\"children\":[\"$\",\"$L1c\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L1e\",null,{},null,\"$1d\",1],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[\"$\",\"$L7\",\"c-not-found\",{\"type\":\"not-found\",\"pagePath\":\"__next_builtin__not-found.js\",\"children\":[\"$20\",[]]},null,\"$1f\",0],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\",\"segmentViewBoundaries\":[[\"$\",\"$L7\",null,{\"type\":\"boundary:not-found\",\"pagePath\":\"__next_builtin__not-found.js@boundary\"},null,\"$2a\",1],\"$undefined\",\"$undefined\",[\"$\",\"$L7\",null,{\"type\":\"boundary:global-error\",\"pagePath\":\"__next_builtin__global-error.js\"},null,\"$2b\",1]]},null,\"$1b\",1]},\"$e\",\"$19\",1]},\"$e\",\"$18\",1]},\"$e\",\"$17\",1]\n37:D{\"time\":0.9081250000162981}\n37:D\"$38\"\n37:D{\"time\":0.9225839999853633}\n37:D\"$39\"\n37:D{\"time\":0.9727919999859296}\n37:[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"},\"$39\",\"$3a\",1],[\"$\",\"div\",null,{\"style\":\"$20:1:props:style\",\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}},\"$39\",\"$3d\",1],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":\"$20:1:props:children:props:children:1:props:style\",\"children\":404},\"$39\",\"$3e\",1],[\"$\",\"div\",null,{\"style\":\"$20:1:props:children:props:children:2:props:style\",\"children\":[\"$\",\"h2\",null,{\"style\":\"$20:1:props:children:props:children:2:props:children:props:style\",\"children\":\"This page could not be found.\"},\"$39\",\"$40\",1]},\"$39\",\"$3f\",1]]},\"$39\",\"$3c\",1]},\"$39\",\"$3b\",1]]\n4c:D{\"time\":1.1915000000153668}\n4c:D\"$4d\"\n4c:D{\"time\":1.848708999"])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"9835007}\n4c:[\"$\",\"$L4f\",null,{\"children\":[\"$\",\"$51\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@52\"},\"$4d\",\"$50\",1]},\"$4d\",\"$4e\",1]\n54:D{\"time\":1.966041999985464}\n54:D\"$55\"\n54:D{\"time\":1.9678749999729916}\n54:null\n57:D{\"time\":1.9830000000074506}\n57:D\"$58\"\n57:D{\"time\":2.004791999992449}\n5b:D{\"time\":2.020542000012938}\n5b:D\"$5c\"\n57:[\"$\",\"$L5a\",null,{\"children\":\"$L5b\"},\"$58\",\"$59\",1]\n5d:D{\"time\":2.2007919999887235}\n5d:D\"$5e\"\n5d:D{\"time\":2.2344169999705628}\n63:D{\"time\":2.264041999995243}\n63:D\"$64\"\n5d:[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$L61\",null,{\"children\":[\"$\",\"$51\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L63\"},\"$5e\",\"$62\",1]},\"$5e\",\"$60\",1]},\"$5e\",\"$5f\",1]\n66:[]\n"])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"0:{\"P\":\"$1\",\"b\":\"development\",\"c\":[\"\",\"vault\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"(protected)\",{\"children\":[\"vault\",{\"children\":[\"__PAGE__\",{}]}]}]},\"$undefined\",\"$undefined\",true],[[\"$\",\"$L7\",\"layout\",{\"type\":\"layout\",\"pagePath\":\"layout.tsx\",\"children\":[\"$\",\"$9\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/%5Broot-of-the-server%5D__0f0ba101._.css\",\"precedence\":\"next_static/chunks/[root-of-the-server]__0f0ba101._.css\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"},null,\"$a\",0],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/_721dd550._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$b\",0],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/src_app_layout_tsx_1cf6b850._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$c\",0]],\"$d\"]},null,\"$8\",1]},null,\"$6\",0],{\"children\":[[\"$\",\"$L7\",\"layout\",{\"type\":\"layout\",\"pagePath\":\"(protected)/layout.tsx\",\"children\":[\"$\",\"$9\",\"c\",{\"children\":[[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/src_2269ed12._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$2e\",0],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/node_modules_449676f9._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$2f\",0],[\"$\",\"script\",\"script-2\",{\"src\":\"/_next/static/chunks/src_app_(protected)_layout_tsx_f428d876._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$30\",0]],[\"$\",\"$L32\",null,{\"Component\":\"$33\",\"slots\":{\"children\":[\"$\",\"$L1c\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L1e\",null,{},null,\"$35\",1],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[\"$\",\"$L7\",\"c-not-found\",{\"type\":\"not-found\",\"pagePath\":\"__next_builtin__not-found.js\",\"children\":[\"$37\",[]]},null,\"$36\",0],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\",\"segmentViewBoundaries\":[[\"$\",\"$L7\",null,{\"type\":\"boundary:not-found\",\"pagePath\":\"__next_builtin__not-found.js@boundary\"},null,\"$41\",1],\"$undefined\",\"$undefined\",\"$undefined\"]},null,\"$34\",0]},\"serverProvidedParams\":{\"params\":{},\"promises\":null}},null,\"$31\",1]]},null,\"$2d\",1]},null,\"$2c\",0],{\"children\":[[\"$\",\"$9\",\"c\",{\"children\":[null,[\"$\",\"$L1c\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L1e\",null,{},null,\"$44\",1],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\",\"segmentViewBoundaries\":[\"$undefined\",\"$undefined\",\"$undefined\",\"$undefined\"]},null,\"$43\",1]]},null,\"$42\",0],{\"children\":[[\"$\",\"$9\",\"c\",{\"children\":[[\"$\",\"$L7\",\"c-page\",{\"type\":\"page\",\"pagePath\":\"(protected)/vault/page.tsx\",\"children\":[\"$\",\"$L48\",null,{\"Component\":\"$49\",\"serverProvidedParams\":{\"searchParams\":{},\"params\":\"$0:f:0:1:1:children:0:props:children:props:children:1:props:serverProvidedParams:params\",\"promises\":null}},null,\"$47\",1]},null,\"$46\",1],[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/src_app_(protected)_vault_page_tsx_85279e20._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$4a\",0],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/src_app_(protected)_vault_page_tsx_ef5019de._.js\",\"async\":true,\"nonce\":\"$undefined\"},null,\"$4b\",0]],\"$4c\"]},null,\"$45\",0],{},null,false,false]},null,false,false]},null,false,false]},null,false,false],[\"$\",\"$9\",\"h\",{\"children\":[\"$54\",\"$57\",\"$5d\",[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"},null,\"$65\",1]]},null,\"$53\",0],false]],\"m\":\"$W66\",\"G\":[\"$67\",[\"$\",\"$L7\",\"ge-svn\",{\"type\":\"global-error\",\"pagePath\":\"__next_builtin__global-error.js\",\"children\":[]},null,\"$68\",0]],\"S\":false}\n"])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"5b:D{\"time\":3.3701250000158325}\n5b:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"},\"$4d\",\"$69\",0],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"},\"$4d\",\"$6a\",0]]\n52:D{\"time\":3.7230839999974705}\n52:null\n63:D{\"time\":3.7253749999799766}\n63:[[\"$\",\"title\",\"0\",{\"children\":\"NeevGRC - GRC Collaboration Platform\"},\"$4d\",\"$6b\",0],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Compliance execution, evidence, and audit collaboration platform.\"},\"$4d\",\"$6c\",0],[\"$\",\"link\",\"2\",{\"rel\":\"icon\",\"href\":\"/favicon.ico?favicon.0b3bf435.ico\",\"sizes\":\"256x256\",\"type\":\"image/x-icon\"},\"$4d\",\"$6d\",0],[\"$\",\"$L6f\",\"3\",{},\"$4d\",\"$6e\",0]]\n"])&lt;/script&gt;&lt;script data-nextjs-dev-overlay="true" style="display: block; position: absolute;"&gt;&lt;nextjs-portal style="--nextjs-dev-tools-scale: 1;"&gt;&lt;/nextjs-portal&gt;&lt;/script&gt;&lt;next-route-announcer style="position: absolute;"&gt;&lt;/next-route-announcer&gt;&lt;/body&gt;&lt;/html&gt;</msg>
+<doc>Logs and returns the HTML source of the current page or frame.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.439086" elapsed="0.003746"/>
+</kw>
+<arg>not ${status}</arg>
+<arg>Log Source</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.438873" elapsed="0.004001"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:57.443404" level="INFO">Executing JavaScript:
+var xpath = "//*[contains(text(),'Error')]"; var match = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; if(match) { console.log("FOUND ERROR:", match.outerHTML); return match.outerHTML; } else { return "Text found but element not found via XPath"; }
+Without any arguments.</msg>
+<arg>var xpath = "//*[contains(text(),'Error')]"; var match = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; if(match) { console.log("FOUND ERROR:", match.outerHTML); return match.outerHTML; } else { return "Text found but element not found via XPath"; }</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.443207" elapsed="0.003220"/>
+</kw>
+<arg>not ${status}</arg>
+<arg>Execute Javascript</arg>
+<arg>var xpath = "//*[contains(text(),'Error')]"; var match = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; if(match) { console.log("FOUND ERROR:", match.outerHTML); return match.outerHTML; } else { return "Text found but element not found via XPath"; }</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.442985" elapsed="0.003486"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<msg time="2026-01-11T10:19:57.446748" level="FAIL">Page contained text 'Error'</msg>
+<arg>${status}</arg>
+<arg>Page contained text 'Error'</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="FAIL" start="2026-01-11T10:19:57.446580" elapsed="0.000207">Page contained text 'Error'</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:57.588021" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.447129" elapsed="0.140940"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-11T10:19:57.447027" elapsed="0.141083"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.446914" elapsed="0.141221"/>
+</kw>
+<doc>Tests that vault page loads correctly</doc>
+<tag>critical</tag>
+<tag>smoke</tag>
+<tag>vault</tag>
+<status status="FAIL" start="2026-01-11T10:19:57.128597" elapsed="0.459586">Page contained text 'Error'</status>
+</test>
+<test id="s1-t2" name="TC-VLT-002: Verify Vault Page URL Is Correct" line="30">
+<kw name="Navigate To Vault" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:57.588652" level="INFO">Opening url 'http://localhost:3000/vault'</msg>
+<arg>${VAULT_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.588602" elapsed="0.099687"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>vault</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.688384" elapsed="0.002096"/>
+</kw>
+<doc>Navigates to the Vault page</doc>
+<status status="PASS" start="2026-01-11T10:19:57.588512" elapsed="0.102030"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:57.692739" level="INFO">Current location contains 'vault'.</msg>
+<arg>vault</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.690702" elapsed="0.002068"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.692904" elapsed="0.000114"/>
+</kw>
+<doc>Verifies the vault page URL</doc>
+<tag>smoke</tag>
+<tag>vault</tag>
+<status status="PASS" start="2026-01-11T10:19:57.588327" elapsed="0.104723"/>
+</test>
+<test id="s1-t3" name="TC-VLT-003: Verify Vault Document List" line="36">
+<kw name="Navigate To Vault" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:19:57.693467" level="INFO">Opening url 'http://localhost:3000/vault'</msg>
+<arg>${VAULT_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.693420" elapsed="0.088425"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>vault</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.781942" elapsed="0.006137"/>
+</kw>
+<doc>Navigates to the Vault page</doc>
+<status status="PASS" start="2026-01-11T10:19:57.693344" elapsed="0.094802"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-01-11T10:19:59.788920" level="INFO">Slept 2 seconds.</msg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-01-11T10:19:57.788296" elapsed="2.000798"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:04.959055" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:04.959145" level="FAIL">Page should have contained element 'css=table, [class*="list"], [class*="card"]' but did not.</msg>
+<arg>css=table, [class*="list"], [class*="card"]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="FAIL" start="2026-01-11T10:19:59.789792" elapsed="5.171180">Page should have contained element 'css=table, [class*="list"], [class*="card"]' but did not.</status>
+</kw>
+<msg time="2026-01-11T10:20:04.961054" level="INFO">${list} = False</msg>
+<var>${list}</var>
+<arg>Page Should Contain Element</arg>
+<arg>css=table, [class*="list"], [class*="card"]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:19:59.789415" elapsed="5.171651"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:04.961340" level="INFO">Document list found: False</msg>
+<arg>Document list found: ${list}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:04.961188" elapsed="0.000172"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:04.961450" elapsed="0.000081"/>
+</kw>
+<doc>Tests that vault documents are listed</doc>
+<tag>listing</tag>
+<tag>vault</tag>
+<status status="PASS" start="2026-01-11T10:19:57.693162" elapsed="7.268398"/>
+</test>
+<test id="s1-t4" name="TC-VLT-004: Verify Vault Document Upload" line="45">
+<kw name="Navigate To Vault" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:04.961973" level="INFO">Opening url 'http://localhost:3000/vault'</msg>
+<arg>${VAULT_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:04.961923" elapsed="0.130695"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>vault</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.092755" elapsed="0.003143"/>
+</kw>
+<doc>Navigates to the Vault page</doc>
+<status status="PASS" start="2026-01-11T10:20:04.961831" elapsed="0.134133"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(text(), "Upload")] | //button[contains(text(), "Add")]</arg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.096357" elapsed="0.004679"/>
+</kw>
+<msg time="2026-01-11T10:20:05.101098" level="INFO">${upload} = True</msg>
+<var>${upload}</var>
+<arg>Wait Until Page Contains Element</arg>
+<arg>xpath=//button[contains(text(), "Upload")] | //button[contains(text(), "Add")]</arg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.096086" elapsed="0.005024"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:05.101363" level="INFO">Upload button: True</msg>
+<arg>Upload button: ${upload}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.101215" elapsed="0.000195"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.101522" elapsed="0.000094"/>
+</kw>
+<doc>Tests that documents can be uploaded to vault</doc>
+<tag>upload</tag>
+<tag>vault</tag>
+<status status="PASS" start="2026-01-11T10:20:04.961654" elapsed="0.139991"/>
+</test>
+<test id="s1-t5" name="TC-VLT-005: Verify Vault Document Categories" line="53">
+<kw name="Navigate To Vault" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.102017" level="INFO">Opening url 'http://localhost:3000/vault'</msg>
+<arg>${VAULT_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.101975" elapsed="0.079518"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>vault</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.181598" elapsed="0.007330"/>
+</kw>
+<doc>Navigates to the Vault page</doc>
+<status status="PASS" start="2026-01-11T10:20:05.101899" elapsed="0.087079"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.199651" level="INFO">Current page contains text 'Certificate'.</msg>
+<arg>Certificate</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.189235" elapsed="0.010482"/>
+</kw>
+<msg time="2026-01-11T10:20:05.199811" level="INFO">${cert} = True</msg>
+<var>${cert}</var>
+<arg>Page Should Contain</arg>
+<arg>Certificate</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.189082" elapsed="0.010747"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.207883" level="INFO">Current page contains text 'Policy'.</msg>
+<arg>Policy</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.200103" elapsed="0.007827"/>
+</kw>
+<msg time="2026-01-11T10:20:05.207992" level="INFO">${policy} = True</msg>
+<var>${policy}</var>
+<arg>Page Should Contain</arg>
+<arg>Policy</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.199949" elapsed="0.008053"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.213339" level="INFO">Current page contains text 'Report'.</msg>
+<arg>Report</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.208256" elapsed="0.005107"/>
+</kw>
+<msg time="2026-01-11T10:20:05.213402" level="INFO">${report} = True</msg>
+<var>${report}</var>
+<arg>Page Should Contain</arg>
+<arg>Report</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.208105" elapsed="0.005305"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:05.213636" level="INFO">Categories - Certificate: True, Policy: True, Report: True</msg>
+<arg>Categories - Certificate: ${cert}, Policy: ${policy}, Report: ${report}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.213473" elapsed="0.000185"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.213763" elapsed="0.000082"/>
+</kw>
+<doc>Tests that vault has document categories</doc>
+<tag>categories</tag>
+<tag>vault</tag>
+<status status="PASS" start="2026-01-11T10:20:05.101727" elapsed="0.112150"/>
+</test>
+<test id="s1-t6" name="TC-VLT-006: Verify Vault Document Sharing" line="62">
+<kw name="Navigate To Vault" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.214268" level="INFO">Opening url 'http://localhost:3000/vault'</msg>
+<arg>${VAULT_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.214228" elapsed="0.088959"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>vault</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.303350" elapsed="0.012628"/>
+</kw>
+<doc>Navigates to the Vault page</doc>
+<status status="PASS" start="2026-01-11T10:20:05.214153" elapsed="0.101890"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.321457" level="INFO">Current page contains element 'xpath=//*[contains(text(), "Share") or contains(@class, "share")]'.</msg>
+<arg>xpath=//*[contains(text(), "Share") or contains(@class, "share")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.316318" elapsed="0.005186"/>
+</kw>
+<msg time="2026-01-11T10:20:05.321570" level="INFO">${share} = True</msg>
+<var>${share}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "Share") or contains(@class, "share")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.316145" elapsed="0.005436"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:05.321860" level="INFO">Sharing functionality: True</msg>
+<arg>Sharing functionality: ${share}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.321671" elapsed="0.000214"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.321994" elapsed="0.000082"/>
+</kw>
+<doc>Tests that documents can be shared</doc>
+<tag>sharing</tag>
+<tag>vault</tag>
+<status status="PASS" start="2026-01-11T10:20:05.213984" elapsed="0.108122"/>
+</test>
+<test id="s1-t7" name="TC-ORG-001: Verify Organization Page Loads Successfully" line="73">
+<kw name="Navigate To Organization" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.322514" level="INFO">Opening url 'http://localhost:3000/organization'</msg>
+<arg>${ORGANIZATION_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.322468" elapsed="0.151939"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>organization</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.474511" elapsed="0.002019"/>
+</kw>
+<doc>Navigates to the Organization page</doc>
+<status status="PASS" start="2026-01-11T10:20:05.322383" elapsed="0.154203"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.476690" elapsed="0.006546"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.631269" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-4.png"&gt;&lt;img src="selenium-screenshot-4.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:05.631336" level="FAIL">Page should not have contained text 'Error'.</msg>
+<arg>Error</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="FAIL" start="2026-01-11T10:20:05.483370" elapsed="0.148229">Page should not have contained text 'Error'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.738718" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-5.png"&gt;&lt;img src="selenium-screenshot-5.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.632051" elapsed="0.106724"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-11T10:20:05.631939" elapsed="0.106881"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.631764" elapsed="0.107075"/>
+</kw>
+<doc>Tests that organization page loads correctly</doc>
+<tag>critical</tag>
+<tag>organization</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T10:20:05.322200" elapsed="0.416684">Page should not have contained text 'Error'.</status>
+</test>
+<test id="s1-t8" name="TC-ORG-002: Verify Organization Page URL Is Correct" line="80">
+<kw name="Navigate To Organization" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.739319" level="INFO">Opening url 'http://localhost:3000/organization'</msg>
+<arg>${ORGANIZATION_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.739265" elapsed="0.078668"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>organization</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.818091" elapsed="0.009910"/>
+</kw>
+<doc>Navigates to the Organization page</doc>
+<status status="PASS" start="2026-01-11T10:20:05.739171" elapsed="0.088886"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.830323" level="INFO">Current location contains 'organization'.</msg>
+<arg>organization</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.828142" elapsed="0.002233"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.830537" elapsed="0.000121"/>
+</kw>
+<doc>Verifies the organization page URL</doc>
+<tag>organization</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-01-11T10:20:05.738994" elapsed="0.091698"/>
+</test>
+<test id="s1-t9" name="TC-ORG-003: Verify Organization Profile Section" line="86">
+<kw name="Navigate To Organization" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.831165" level="INFO">Opening url 'http://localhost:3000/organization'</msg>
+<arg>${ORGANIZATION_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.831116" elapsed="0.076396"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>organization</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.907642" elapsed="0.001725"/>
+</kw>
+<doc>Navigates to the Organization page</doc>
+<status status="PASS" start="2026-01-11T10:20:05.831008" elapsed="0.078400"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.914158" level="INFO">Current page contains element 'xpath=//*[contains(text(), "Profile") or contains(text(), "Organization")]'.</msg>
+<arg>xpath=//*[contains(text(), "Profile") or contains(text(), "Organization")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.909653" elapsed="0.004548"/>
+</kw>
+<msg time="2026-01-11T10:20:05.914262" level="INFO">${profile} = True</msg>
+<var>${profile}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "Profile") or contains(text(), "Organization")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.909497" elapsed="0.004775"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:05.914561" level="INFO">Profile section: True</msg>
+<arg>Profile section: ${profile}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.914370" elapsed="0.000219"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.914703" elapsed="0.000093"/>
+</kw>
+<doc>Tests that organization profile is displayed</doc>
+<tag>organization</tag>
+<tag>profile</tag>
+<status status="PASS" start="2026-01-11T10:20:05.830781" elapsed="0.084042"/>
+</test>
+<test id="s1-t10" name="TC-ORG-004: Verify Organization Users Section" line="94">
+<kw name="Navigate To Organization" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:05.915488" level="INFO">Opening url 'http://localhost:3000/organization'</msg>
+<arg>${ORGANIZATION_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:05.915142" elapsed="0.096007"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>organization</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:06.011250" elapsed="0.002367"/>
+</kw>
+<doc>Navigates to the Organization page</doc>
+<status status="PASS" start="2026-01-11T10:20:05.915056" elapsed="0.098615"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:06.018832" level="INFO">Current page contains element 'xpath=//*[contains(text(), "User") or contains(text(), "Member") or contains(text(), "Team")]'.</msg>
+<arg>xpath=//*[contains(text(), "User") or contains(text(), "Member") or contains(text(), "Team")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:06.013925" elapsed="0.004973"/>
+</kw>
+<msg time="2026-01-11T10:20:06.018974" level="INFO">${users} = True</msg>
+<var>${users}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "User") or contains(text(), "Member") or contains(text(), "Team")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:06.013764" elapsed="0.005221"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:06.019231" level="INFO">Users section: True</msg>
+<arg>Users section: ${users}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:06.019085" elapsed="0.000161"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:06.019343" elapsed="0.000072"/>
+</kw>
+<doc>Tests that organization users section exists</doc>
+<tag>organization</tag>
+<tag>users</tag>
+<status status="PASS" start="2026-01-11T10:20:05.914907" elapsed="0.104535"/>
+</test>
+<test id="s1-t11" name="TC-ORG-005: Verify Add User Button" line="102">
+<kw name="Navigate To Organization" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:06.019817" level="INFO">Opening url 'http://localhost:3000/organization'</msg>
+<arg>${ORGANIZATION_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:06.019776" elapsed="0.080196"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>organization</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:06.100073" elapsed="0.002994"/>
+</kw>
+<doc>Navigates to the Organization page</doc>
+<status status="PASS" start="2026-01-11T10:20:06.019694" elapsed="0.083427"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.461101" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-6.png"&gt;&lt;img src="selenium-screenshot-6.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:11.461173" level="FAIL">Element 'xpath=//button[contains(text(), "Add User")] | //button[contains(text(), "Invite")]' did not appear in 2 seconds.</msg>
+<arg>xpath=//button[contains(text(), "Add User")] | //button[contains(text(), "Invite")]</arg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="FAIL" start="2026-01-11T10:20:06.103396" elapsed="5.359943">Element 'xpath=//button[contains(text(), "Add User")] | //button[contains(text(), "Invite")]' did not appear in 2 seconds.</status>
+</kw>
+<msg time="2026-01-11T10:20:11.463407" level="INFO">${add} = False</msg>
+<var>${add}</var>
+<arg>Wait Until Page Contains Element</arg>
+<arg>xpath=//button[contains(text(), "Add User")] | //button[contains(text(), "Invite")]</arg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:06.103232" elapsed="5.360186"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:11.463656" level="INFO">Add user button: False</msg>
+<arg>Add user button: ${add}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.463516" elapsed="0.000158"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.463759" elapsed="0.000079"/>
+</kw>
+<doc>Tests that users can be added</doc>
+<tag>create</tag>
+<tag>organization</tag>
+<tag>users</tag>
+<status status="PASS" start="2026-01-11T10:20:06.019543" elapsed="5.444323"/>
+</test>
+<test id="s1-t12" name="TC-DPDP-001: Verify DPDP Page Loads Successfully" line="113">
+<kw name="Navigate To DPDP" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.464253" level="INFO">Opening url 'http://localhost:3000/dpdp'</msg>
+<arg>${DPDP_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.464205" elapsed="0.082968"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dpdp</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.547269" elapsed="0.002747"/>
+</kw>
+<doc>Navigates to the DPDP Compliance page</doc>
+<status status="PASS" start="2026-01-11T10:20:11.464120" elapsed="0.085938"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.550150" elapsed="0.008009"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.691564" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-7.png"&gt;&lt;img src="selenium-screenshot-7.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:11.691636" level="FAIL">Page should not have contained text 'Error'.</msg>
+<arg>Error</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="FAIL" start="2026-01-11T10:20:11.558320" elapsed="0.133557">Page should not have contained text 'Error'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.798863" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-8.png"&gt;&lt;img src="selenium-screenshot-8.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.692312" elapsed="0.106599"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-11T10:20:11.692216" elapsed="0.106738"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.692048" elapsed="0.106926"/>
+</kw>
+<doc>Tests that DPDP compliance page loads correctly</doc>
+<tag>critical</tag>
+<tag>dpdp</tag>
+<tag>india</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T10:20:11.463952" elapsed="0.335070">Page should not have contained text 'Error'.</status>
+</test>
+<test id="s1-t13" name="TC-DPDP-002: Verify DPDP Page URL Is Correct" line="120">
+<kw name="Navigate To DPDP" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.799447" level="INFO">Opening url 'http://localhost:3000/dpdp'</msg>
+<arg>${DPDP_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.799398" elapsed="0.078571"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dpdp</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.878061" elapsed="0.001717"/>
+</kw>
+<doc>Navigates to the DPDP Compliance page</doc>
+<status status="PASS" start="2026-01-11T10:20:11.799305" elapsed="0.080513"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.881169" level="INFO">Current location contains 'dpdp'.</msg>
+<arg>dpdp</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.879890" elapsed="0.001317"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.881317" elapsed="0.000119"/>
+</kw>
+<doc>Verifies the DPDP page URL</doc>
+<tag>dpdp</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-01-11T10:20:11.799127" elapsed="0.082340"/>
+</test>
+<test id="s1-t14" name="TC-DPDP-003: Verify DPDP Compliance Dashboard" line="126">
+<kw name="Navigate To DPDP" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.881862" level="INFO">Opening url 'http://localhost:3000/dpdp'</msg>
+<arg>${DPDP_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.881820" elapsed="0.081710"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dpdp</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.963631" elapsed="0.002713"/>
+</kw>
+<doc>Navigates to the DPDP Compliance page</doc>
+<status status="PASS" start="2026-01-11T10:20:11.881738" elapsed="0.084650"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.971643" level="INFO">Current page contains element 'xpath=//*[contains(text(), "DPDP") or contains(text(), "Compliance") or contains(text(), "Data Protection")]'.</msg>
+<arg>xpath=//*[contains(text(), "DPDP") or contains(text(), "Compliance") or contains(text(), "Data Protection")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.966635" elapsed="0.005069"/>
+</kw>
+<msg time="2026-01-11T10:20:11.971777" level="INFO">${dashboard} = True</msg>
+<var>${dashboard}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "DPDP") or contains(text(), "Compliance") or contains(text(), "Data Protection")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.966482" elapsed="0.005305"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:11.972091" level="INFO">DPDP dashboard: True</msg>
+<arg>DPDP dashboard: ${dashboard}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.971900" elapsed="0.000226"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.972264" elapsed="0.000109"/>
+</kw>
+<doc>Tests that DPDP compliance dashboard is displayed</doc>
+<tag>dashboard</tag>
+<tag>dpdp</tag>
+<status status="PASS" start="2026-01-11T10:20:11.881563" elapsed="0.090841"/>
+</test>
+<test id="s1-t15" name="TC-DPDP-004: Verify DSR Requests Section" line="134">
+<kw name="Navigate To DPDP" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:11.972769" level="INFO">Opening url 'http://localhost:3000/dpdp'</msg>
+<arg>${DPDP_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:11.972725" elapsed="0.083567"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dpdp</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.056389" elapsed="0.016820"/>
+</kw>
+<doc>Navigates to the DPDP Compliance page</doc>
+<status status="PASS" start="2026-01-11T10:20:11.972642" elapsed="0.100642"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.078357" level="INFO">Current page contains element 'xpath=//*[contains(text(), "DSR") or contains(text(), "Data Subject") or contains(text(), "Request")]'.</msg>
+<arg>xpath=//*[contains(text(), "DSR") or contains(text(), "Data Subject") or contains(text(), "Request")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.073601" elapsed="0.004795"/>
+</kw>
+<msg time="2026-01-11T10:20:12.078458" level="INFO">${dsr} = True</msg>
+<var>${dsr}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "DSR") or contains(text(), "Data Subject") or contains(text(), "Request")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.073430" elapsed="0.005038"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:12.078660" level="INFO">DSR section: True</msg>
+<arg>DSR section: ${dsr}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.078542" elapsed="0.000133"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.078751" elapsed="0.000066"/>
+</kw>
+<doc>Tests that Data Subject Request section exists</doc>
+<tag>dpdp</tag>
+<tag>dsr</tag>
+<status status="PASS" start="2026-01-11T10:20:11.972484" elapsed="0.106359"/>
+</test>
+<test id="s1-t16" name="TC-DPDP-005: Verify Consent Management Section" line="142">
+<kw name="Navigate To DPDP" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.079181" level="INFO">Opening url 'http://localhost:3000/dpdp'</msg>
+<arg>${DPDP_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.079142" elapsed="0.097184"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dpdp</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.176425" elapsed="0.002755"/>
+</kw>
+<doc>Navigates to the DPDP Compliance page</doc>
+<status status="PASS" start="2026-01-11T10:20:12.079071" elapsed="0.100151"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.183680" level="INFO">Current page contains element 'xpath=//*[contains(text(), "Consent")]'.</msg>
+<arg>xpath=//*[contains(text(), "Consent")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.179465" elapsed="0.004252"/>
+</kw>
+<msg time="2026-01-11T10:20:12.183772" level="INFO">${consent} = True</msg>
+<var>${consent}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "Consent")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.179316" elapsed="0.004466"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:12.184004" level="INFO">Consent section: True</msg>
+<arg>Consent section: ${consent}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.183873" elapsed="0.000153"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.184113" elapsed="0.000084"/>
+</kw>
+<doc>Tests that consent management section exists</doc>
+<tag>consent</tag>
+<tag>dpdp</tag>
+<status status="PASS" start="2026-01-11T10:20:12.078920" elapsed="0.105307"/>
+</test>
+<test id="s1-t17" name="TC-DPDP-006: Verify Data Processing Activities" line="150">
+<kw name="Navigate To DPDP" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.184772" level="INFO">Opening url 'http://localhost:3000/dpdp'</msg>
+<arg>${DPDP_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.184719" elapsed="0.091901"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dpdp</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.276722" elapsed="0.002617"/>
+</kw>
+<doc>Navigates to the DPDP Compliance page</doc>
+<status status="PASS" start="2026-01-11T10:20:12.184576" elapsed="0.094809"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.284298" level="INFO">Current page contains element 'xpath=//*[contains(text(), "Processing") or contains(text(), "Activity")]'.</msg>
+<arg>xpath=//*[contains(text(), "Processing") or contains(text(), "Activity")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.279630" elapsed="0.004712"/>
+</kw>
+<msg time="2026-01-11T10:20:12.284404" level="INFO">${processing} = True</msg>
+<var>${processing}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "Processing") or contains(text(), "Activity")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.279483" elapsed="0.004931"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:12.284668" level="INFO">Processing activities: True</msg>
+<arg>Processing activities: ${processing}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.284511" elapsed="0.000175"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.284795" elapsed="0.000076"/>
+</kw>
+<doc>Tests that data processing activities are shown</doc>
+<tag>dpdp</tag>
+<tag>processing</tag>
+<status status="PASS" start="2026-01-11T10:20:12.184326" elapsed="0.100573"/>
+</test>
+<test id="s1-t18" name="TC-TRUST-001: Verify Trust Center Page Loads Successfully" line="161">
+<kw name="Navigate To Trust Center" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.285293" level="INFO">Opening url 'http://localhost:3000/trust'</msg>
+<arg>${TRUST_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.285248" elapsed="0.093262"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>trust</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.378612" elapsed="0.004684"/>
+</kw>
+<doc>Navigates to the Trust Center</doc>
+<status status="PASS" start="2026-01-11T10:20:12.285173" elapsed="0.098166"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.383420" elapsed="0.009292"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.590321" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-9.png"&gt;&lt;img src="selenium-screenshot-9.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:12.590392" level="FAIL">Page should not have contained text 'Error'.</msg>
+<arg>Error</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="FAIL" start="2026-01-11T10:20:12.392871" elapsed="0.197786">Page should not have contained text 'Error'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.741823" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-10.png"&gt;&lt;img src="selenium-screenshot-10.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.591132" elapsed="0.150749"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-11T10:20:12.591032" elapsed="0.150896"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.590861" elapsed="0.151090"/>
+</kw>
+<doc>Tests that trust center page loads correctly</doc>
+<tag>smoke</tag>
+<tag>trust</tag>
+<status status="FAIL" start="2026-01-11T10:20:12.285003" elapsed="0.456999">Page should not have contained text 'Error'.</status>
+</test>
+<test id="s1-t19" name="TC-TRUST-002: Verify Trust Center URL Is Correct" line="168">
+<kw name="Navigate To Trust Center" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.742458" level="INFO">Opening url 'http://localhost:3000/trust'</msg>
+<arg>${TRUST_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.742391" elapsed="0.082494"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>trust</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.824989" elapsed="0.021989"/>
+</kw>
+<doc>Navigates to the Trust Center</doc>
+<status status="PASS" start="2026-01-11T10:20:12.742291" elapsed="0.104739"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.848914" level="INFO">Current location contains 'trust'.</msg>
+<arg>trust</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.847140" elapsed="0.001796"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.849043" elapsed="0.000098"/>
+</kw>
+<doc>Verifies the trust center page URL</doc>
+<tag>smoke</tag>
+<tag>trust</tag>
+<status status="PASS" start="2026-01-11T10:20:12.742109" elapsed="0.107060"/>
+</test>
+<test id="s1-t20" name="TC-TRUST-003: Verify Trust Center Security Section" line="174">
+<kw name="Navigate To Trust Center" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:12.849570" level="INFO">Opening url 'http://localhost:3000/trust'</msg>
+<arg>${TRUST_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.849531" elapsed="0.069007"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>trust</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.918645" elapsed="0.004743"/>
+</kw>
+<doc>Navigates to the Trust Center</doc>
+<status status="PASS" start="2026-01-11T10:20:12.849442" elapsed="0.073989"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.094623" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-11.png"&gt;&lt;img src="selenium-screenshot-11.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:18.094812" level="FAIL">Page should have contained element 'xpath=//*[contains(text(), "Security")]' but did not.</msg>
+<arg>xpath=//*[contains(text(), "Security")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="FAIL" start="2026-01-11T10:20:12.923667" elapsed="5.171574">Page should have contained element 'xpath=//*[contains(text(), "Security")]' but did not.</status>
+</kw>
+<msg time="2026-01-11T10:20:18.095357" level="INFO">${security} = False</msg>
+<var>${security}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "Security")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:12.923515" elapsed="5.171852"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:18.095789" level="INFO">Security section: False</msg>
+<arg>Security section: ${security}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.095559" elapsed="0.000248"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.095908" elapsed="0.000084"/>
+</kw>
+<doc>Tests that security information is displayed</doc>
+<tag>security</tag>
+<tag>trust</tag>
+<status status="PASS" start="2026-01-11T10:20:12.849272" elapsed="5.246752"/>
+</test>
+<test id="s1-t21" name="TC-TRUST-004: Verify Trust Center Compliance Section" line="182">
+<kw name="Navigate To Trust Center" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.096471" level="INFO">Opening url 'http://localhost:3000/trust'</msg>
+<arg>${TRUST_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.096417" elapsed="0.109342"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>trust</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.205871" elapsed="0.002324"/>
+</kw>
+<doc>Navigates to the Trust Center</doc>
+<status status="PASS" start="2026-01-11T10:20:18.096326" elapsed="0.111933"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.225799" level="INFO">Current page contains element 'xpath=//*[contains(text(), "Compliance") or contains(text(), "Certification")]'.</msg>
+<arg>xpath=//*[contains(text(), "Compliance") or contains(text(), "Certification")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.208605" elapsed="0.017253"/>
+</kw>
+<msg time="2026-01-11T10:20:18.225936" level="INFO">${compliance} = True</msg>
+<var>${compliance}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "Compliance") or contains(text(), "Certification")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.208417" elapsed="0.017530"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:18.226292" level="INFO">Compliance section: True</msg>
+<arg>Compliance section: ${compliance}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.226096" elapsed="0.000221"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.226432" elapsed="0.000090"/>
+</kw>
+<doc>Tests that compliance information is displayed</doc>
+<tag>compliance</tag>
+<tag>trust</tag>
+<status status="PASS" start="2026-01-11T10:20:18.096122" elapsed="0.130437"/>
+</test>
+<test id="s1-t22" name="TC-WIZ-001: Verify Wizard Page Loads Successfully" line="193">
+<kw name="Navigate To Wizard" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.227131" level="INFO">Opening url 'http://localhost:3000/wizard'</msg>
+<arg>${WIZARD_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.227073" elapsed="0.176948"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>wizard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.404145" elapsed="0.005807"/>
+</kw>
+<doc>Navigates to the Compliance Wizard</doc>
+<status status="PASS" start="2026-01-11T10:20:18.226959" elapsed="0.183059"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.410130" elapsed="0.007831"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.582708" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-12.png"&gt;&lt;img src="selenium-screenshot-12.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:18.582794" level="FAIL">Page should not have contained text 'Error'.</msg>
+<arg>Error</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="FAIL" start="2026-01-11T10:20:18.418101" elapsed="0.164984">Page should not have contained text 'Error'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.708306" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-13.png"&gt;&lt;img src="selenium-screenshot-13.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.583585" elapsed="0.124792"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-11T10:20:18.583477" elapsed="0.124961"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.583291" elapsed="0.125172"/>
+</kw>
+<doc>Tests that compliance wizard loads correctly</doc>
+<tag>smoke</tag>
+<tag>wizard</tag>
+<status status="FAIL" start="2026-01-11T10:20:18.226657" elapsed="0.481967">Page should not have contained text 'Error'.</status>
+</test>
+<test id="s1-t23" name="TC-WIZ-002: Verify Wizard Page URL Is Correct" line="200">
+<kw name="Navigate To Wizard" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.709060" level="INFO">Opening url 'http://localhost:3000/wizard'</msg>
+<arg>${WIZARD_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.709008" elapsed="0.079042"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>wizard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.788145" elapsed="0.001959"/>
+</kw>
+<doc>Navigates to the Compliance Wizard</doc>
+<status status="PASS" start="2026-01-11T10:20:18.708914" elapsed="0.081250"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.791860" level="INFO">Current location contains 'wizard'.</msg>
+<arg>wizard</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.790254" elapsed="0.001632"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.791987" elapsed="0.000112"/>
+</kw>
+<doc>Verifies the wizard page URL</doc>
+<tag>smoke</tag>
+<tag>wizard</tag>
+<status status="PASS" start="2026-01-11T10:20:18.708751" elapsed="0.083394"/>
+</test>
+<test id="s1-t24" name="TC-WIZ-003: Verify Wizard Steps Display" line="206">
+<kw name="Navigate To Wizard" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:18.792513" level="INFO">Opening url 'http://localhost:3000/wizard'</msg>
+<arg>${WIZARD_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.792471" elapsed="0.072229"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>wizard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.864806" elapsed="0.010941"/>
+</kw>
+<doc>Navigates to the Compliance Wizard</doc>
+<status status="PASS" start="2026-01-11T10:20:18.792391" elapsed="0.083407"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:24.036194" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-14.png"&gt;&lt;img src="selenium-screenshot-14.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:24.036264" level="FAIL">Page should have contained element 'css=[class*="step"], [class*="wizard"], [class*="progress"]' but did not.</msg>
+<arg>css=[class*="step"], [class*="wizard"], [class*="progress"]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="FAIL" start="2026-01-11T10:20:18.876065" elapsed="5.160503">Page should have contained element 'css=[class*="step"], [class*="wizard"], [class*="progress"]' but did not.</status>
+</kw>
+<msg time="2026-01-11T10:20:24.036630" level="INFO">${steps} = False</msg>
+<var>${steps}</var>
+<arg>Page Should Contain Element</arg>
+<arg>css=[class*="step"], [class*="wizard"], [class*="progress"]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:18.875906" elapsed="5.160735"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:24.036882" level="INFO">Wizard steps: False</msg>
+<arg>Wizard steps: ${steps}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.036738" elapsed="0.000161"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.036994" elapsed="0.000075"/>
+</kw>
+<doc>Tests that wizard steps are displayed</doc>
+<tag>steps</tag>
+<tag>wizard</tag>
+<status status="PASS" start="2026-01-11T10:20:18.792233" elapsed="5.244864"/>
+</test>
+<test id="s1-t25" name="TC-WIZ-004: Verify Wizard Framework Selection" line="214">
+<kw name="Navigate To Wizard" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:24.037470" level="INFO">Opening url 'http://localhost:3000/wizard'</msg>
+<arg>${WIZARD_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.037429" elapsed="0.086078"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>wizard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.123604" elapsed="0.002108"/>
+</kw>
+<doc>Navigates to the Compliance Wizard</doc>
+<status status="PASS" start="2026-01-11T10:20:24.037355" elapsed="0.088408"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:24.136779" level="INFO">Current page contains element 'xpath=//*[contains(text(), "Framework") or contains(text(), "Select")]'.</msg>
+<arg>xpath=//*[contains(text(), "Framework") or contains(text(), "Select")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.126037" elapsed="0.010805"/>
+</kw>
+<msg time="2026-01-11T10:20:24.136918" level="INFO">${framework} = True</msg>
+<var>${framework}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "Framework") or contains(text(), "Select")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.125860" elapsed="0.011071"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:24.137243" level="INFO">Framework selection: True</msg>
+<arg>Framework selection: ${framework}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.137072" elapsed="0.000193"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.137368" elapsed="0.000077"/>
+</kw>
+<doc>Tests that frameworks can be selected in wizard</doc>
+<tag>framework</tag>
+<tag>wizard</tag>
+<status status="PASS" start="2026-01-11T10:20:24.037193" elapsed="0.100280"/>
+</test>
+<test id="s1-t26" name="TC-WIZ-005: Verify Wizard Next Button" line="222">
+<kw name="Navigate To Wizard" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:24.137840" level="INFO">Opening url 'http://localhost:3000/wizard'</msg>
+<arg>${WIZARD_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.137792" elapsed="0.124820"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>wizard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.262716" elapsed="0.002240"/>
+</kw>
+<doc>Navigates to the Compliance Wizard</doc>
+<status status="PASS" start="2026-01-11T10:20:24.137710" elapsed="0.127289"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:29.619519" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-15.png"&gt;&lt;img src="selenium-screenshot-15.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:29.619599" level="FAIL">Element 'xpath=//button[contains(text(), "Next")] | //button[contains(text(), "Continue")]' did not appear in 2 seconds.</msg>
+<arg>xpath=//button[contains(text(), "Next")] | //button[contains(text(), "Continue")]</arg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="FAIL" start="2026-01-11T10:20:24.265249" elapsed="5.354733">Element 'xpath=//button[contains(text(), "Next")] | //button[contains(text(), "Continue")]' did not appear in 2 seconds.</status>
+</kw>
+<msg time="2026-01-11T10:20:29.620042" level="INFO">${next} = False</msg>
+<var>${next}</var>
+<arg>Wait Until Page Contains Element</arg>
+<arg>xpath=//button[contains(text(), "Next")] | //button[contains(text(), "Continue")]</arg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:24.265091" elapsed="5.354961"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:29.620289" level="INFO">Next button: False</msg>
+<arg>Next button: ${next}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:29.620152" elapsed="0.000153"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:29.620395" elapsed="0.000071"/>
+</kw>
+<doc>Tests that wizard has navigation buttons</doc>
+<tag>navigation</tag>
+<tag>wizard</tag>
+<status status="PASS" start="2026-01-11T10:20:24.137554" elapsed="5.482951"/>
+</test>
+<test id="s1-t27" name="TC-CLOUD-001: Verify Cloud Security Page Loads Successfully" line="233">
+<kw name="Navigate To Cloud Security" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:29.620896" level="INFO">Opening url 'http://localhost:3000/cloud'</msg>
+<arg>${CLOUD_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:29.620857" elapsed="0.088789"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>cloud</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:29.709748" elapsed="0.005578"/>
+</kw>
+<doc>Navigates to Cloud Security page</doc>
+<status status="PASS" start="2026-01-11T10:20:29.620783" elapsed="0.094597"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:20:29.715477" elapsed="0.006669"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:29.870846" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-16.png"&gt;&lt;img src="selenium-screenshot-16.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:29.870918" level="FAIL">Page should not have contained text 'Error'.</msg>
+<arg>Error</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="FAIL" start="2026-01-11T10:20:29.722211" elapsed="0.148961">Page should not have contained text 'Error'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:29.993386" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-17.png"&gt;&lt;img src="selenium-screenshot-17.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-11T10:20:29.871618" elapsed="0.121820"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-11T10:20:29.871509" elapsed="0.121972"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:29.871345" elapsed="0.122158"/>
+</kw>
+<doc>Tests that cloud security page loads correctly</doc>
+<tag>cloud</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T10:20:29.620607" elapsed="0.372941">Page should not have contained text 'Error'.</status>
+</test>
+<test id="s1-t28" name="TC-CLOUD-002: Verify Cloud Security URL Is Correct" line="240">
+<kw name="Navigate To Cloud Security" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:29.994049" level="INFO">Opening url 'http://localhost:3000/cloud'</msg>
+<arg>${CLOUD_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:29.993997" elapsed="0.080818"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>cloud</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.074918" elapsed="0.001787"/>
+</kw>
+<doc>Navigates to Cloud Security page</doc>
+<status status="PASS" start="2026-01-11T10:20:29.993896" elapsed="0.082846"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.082179" level="INFO">Current location contains 'cloud'.</msg>
+<arg>cloud</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.076816" elapsed="0.005406"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.082356" elapsed="0.000134"/>
+</kw>
+<doc>Verifies the cloud security page URL</doc>
+<tag>cloud</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-01-11T10:20:29.993661" elapsed="0.088861"/>
+</test>
+<test id="s1-t29" name="TC-CLOUD-003: Verify Cloud Posture Display" line="246">
+<kw name="Navigate To Cloud Security" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.082881" level="INFO">Opening url 'http://localhost:3000/cloud'</msg>
+<arg>${CLOUD_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.082837" elapsed="0.075550"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>cloud</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.158482" elapsed="0.004839"/>
+</kw>
+<doc>Navigates to Cloud Security page</doc>
+<status status="PASS" start="2026-01-11T10:20:30.082761" elapsed="0.080615"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.167720" level="INFO">Current page contains element 'xpath=//*[contains(text(), "Posture") or contains(text(), "Security") or contains(text(), "Cloud")]'.</msg>
+<arg>xpath=//*[contains(text(), "Posture") or contains(text(), "Security") or contains(text(), "Cloud")]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.163633" elapsed="0.004112"/>
+</kw>
+<msg time="2026-01-11T10:20:30.167790" level="INFO">${posture} = True</msg>
+<var>${posture}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[contains(text(), "Posture") or contains(text(), "Security") or contains(text(), "Cloud")]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.163475" elapsed="0.004324"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:30.168009" level="INFO">Cloud posture: True</msg>
+<arg>Cloud posture: ${posture}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.167870" elapsed="0.000165"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.168148" elapsed="0.000081"/>
+</kw>
+<doc>Tests that cloud security posture is displayed</doc>
+<tag>cloud</tag>
+<tag>posture</tag>
+<status status="PASS" start="2026-01-11T10:20:30.082610" elapsed="0.085649"/>
+</test>
+<test id="s1-t30" name="TC-TEST-001: Verify Tests Page Loads Successfully" line="257">
+<kw name="Navigate To Tests" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.168704" level="INFO">Opening url 'http://localhost:3000/tests'</msg>
+<arg>${TESTS_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.168660" elapsed="0.088513"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>tests</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.257266" elapsed="0.002192"/>
+</kw>
+<doc>Navigates to Automated Tests page</doc>
+<status status="PASS" start="2026-01-11T10:20:30.168579" elapsed="0.090929"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.259608" elapsed="0.005204"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.411009" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-18.png"&gt;&lt;img src="selenium-screenshot-18.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T10:20:30.411081" level="FAIL">Page should not have contained text 'Error'.</msg>
+<arg>Error</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="FAIL" start="2026-01-11T10:20:30.265021" elapsed="0.146355">Page should not have contained text 'Error'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.578720" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-19.png"&gt;&lt;img src="selenium-screenshot-19.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.411947" elapsed="0.166841"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-11T10:20:30.411848" elapsed="0.166992"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.411671" elapsed="0.167194"/>
+</kw>
+<doc>Tests that automated tests page loads correctly</doc>
+<tag>smoke</tag>
+<tag>tests</tag>
+<status status="FAIL" start="2026-01-11T10:20:30.168388" elapsed="0.410530">Page should not have contained text 'Error'.</status>
+</test>
+<test id="s1-t31" name="TC-TEST-002: Verify Tests Page URL Is Correct" line="264">
+<kw name="Navigate To Tests" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.579394" level="INFO">Opening url 'http://localhost:3000/tests'</msg>
+<arg>${TESTS_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.579338" elapsed="0.082377"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>tests</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.661825" elapsed="0.005382"/>
+</kw>
+<doc>Navigates to Automated Tests page</doc>
+<status status="PASS" start="2026-01-11T10:20:30.579227" elapsed="0.088024"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.668981" level="INFO">Current location contains 'tests'.</msg>
+<arg>tests</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.667344" elapsed="0.001666"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.669129" elapsed="0.000106"/>
+</kw>
+<doc>Verifies the tests page URL</doc>
+<tag>smoke</tag>
+<tag>tests</tag>
+<status status="PASS" start="2026-01-11T10:20:30.579037" elapsed="0.090229"/>
+</test>
+<test id="s1-t32" name="TC-TEST-003: Verify Test List Display" line="270">
+<kw name="Navigate To Tests" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.669662" level="INFO">Opening url 'http://localhost:3000/tests'</msg>
+<arg>${TESTS_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.669619" elapsed="0.070392"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>tests</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.740115" elapsed="0.014042"/>
+</kw>
+<doc>Navigates to Automated Tests page</doc>
+<status status="PASS" start="2026-01-11T10:20:30.669538" elapsed="0.084682"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.757903" level="INFO">Current page contains element 'css=table, [class*="list"], [class*="card"]'.</msg>
+<arg>css=table, [class*="list"], [class*="card"]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.754522" elapsed="0.003418"/>
+</kw>
+<msg time="2026-01-11T10:20:30.757998" level="INFO">${tests} = True</msg>
+<var>${tests}</var>
+<arg>Page Should Contain Element</arg>
+<arg>css=table, [class*="list"], [class*="card"]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.754347" elapsed="0.003660"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:30.758216" level="INFO">Tests list: True</msg>
+<arg>Tests list: ${tests}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.758097" elapsed="0.000133"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.758318" elapsed="0.000066"/>
+</kw>
+<doc>Tests that automated tests are listed</doc>
+<tag>listing</tag>
+<tag>tests</tag>
+<status status="PASS" start="2026-01-11T10:20:30.669376" elapsed="0.089038"/>
+</test>
+<test id="s1-t33" name="TC-TEST-004: Verify Test Status Indicators" line="278">
+<kw name="Navigate To Tests" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.758779" level="INFO">Opening url 'http://localhost:3000/tests'</msg>
+<arg>${TESTS_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.758740" elapsed="0.074261"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>tests</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.833102" elapsed="0.001817"/>
+</kw>
+<doc>Navigates to Automated Tests page</doc>
+<status status="PASS" start="2026-01-11T10:20:30.758670" elapsed="0.076285"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.840084" level="INFO">Current page contains text 'Passed'.</msg>
+<arg>Passed</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.835187" elapsed="0.004939"/>
+</kw>
+<msg time="2026-01-11T10:20:30.840223" level="INFO">${passed} = True</msg>
+<var>${passed}</var>
+<arg>Page Should Contain</arg>
+<arg>Passed</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.835040" elapsed="0.005198"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.849409" level="INFO">Current page contains text 'Failed'.</msg>
+<arg>Failed</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.840526" elapsed="0.008916"/>
+</kw>
+<msg time="2026-01-11T10:20:30.849494" level="INFO">${failed} = True</msg>
+<var>${failed}</var>
+<arg>Page Should Contain</arg>
+<arg>Failed</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.840318" elapsed="0.009185"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.856387" level="INFO">Current page contains text 'Pending'.</msg>
+<arg>Pending</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.849702" elapsed="0.006742"/>
+</kw>
+<msg time="2026-01-11T10:20:30.856509" level="INFO">${pending} = True</msg>
+<var>${pending}</var>
+<arg>Page Should Contain</arg>
+<arg>Pending</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.849584" elapsed="0.006934"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:30.856715" level="INFO">Status indicators - Passed: True, Failed: True, Pending: True</msg>
+<arg>Status indicators - Passed: ${passed}, Failed: ${failed}, Pending: ${pending}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.856590" elapsed="0.000142"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.856807" elapsed="0.000068"/>
+</kw>
+<doc>Tests that test status is displayed</doc>
+<tag>status</tag>
+<tag>tests</tag>
+<status status="PASS" start="2026-01-11T10:20:30.758508" elapsed="0.098392"/>
+</test>
+<test id="s1-t34" name="TC-TEST-005: Verify Run Test Button" line="287">
+<kw name="Navigate To Tests" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T10:20:30.857548" level="INFO">Opening url 'http://localhost:3000/tests'</msg>
+<arg>${TESTS_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.857507" elapsed="0.074119"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>tests</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.931727" elapsed="0.005322"/>
+</kw>
+<doc>Navigates to Automated Tests page</doc>
+<status status="PASS" start="2026-01-11T10:20:30.857129" elapsed="0.079961"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(text(), "Run")]</arg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.937326" elapsed="0.004402"/>
+</kw>
+<msg time="2026-01-11T10:20:30.941780" level="INFO">${run} = True</msg>
+<var>${run}</var>
+<arg>Wait Until Page Contains Element</arg>
+<arg>xpath=//button[contains(text(), "Run")]</arg>
+<arg>${SHORT_WAIT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.937177" elapsed="0.004614"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-11T10:20:30.942025" level="INFO">Run button: True</msg>
+<arg>Run button: ${run}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.941861" elapsed="0.000196"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.942183" elapsed="0.000101"/>
+</kw>
+<doc>Tests that tests can be manually run</doc>
+<tag>run</tag>
+<tag>tests</tag>
+<status status="PASS" start="2026-01-11T10:20:30.856981" elapsed="0.085332"/>
+</test>
+<kw name="Close GRC Application" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-01-11T10:20:30.942710" elapsed="0.172331"/>
+</kw>
+<doc>Closes all browser windows</doc>
+<status status="PASS" start="2026-01-11T10:20:30.942642" elapsed="0.172477"/>
+</kw>
+<doc>Additional Modules Tests for GRC Platform
+Tests Vault, Organization, DPDP, Trust Center, and other modules</doc>
+<status status="FAIL" start="2026-01-11T10:19:54.679066" elapsed="36.436081"/>
+</suite>
+<statistics>
+<total>
+<stat pass="27" fail="7" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">categories</stat>
+<stat pass="2" fail="1" skip="0">cloud</stat>
+<stat pass="1" fail="0" skip="0">compliance</stat>
+<stat pass="1" fail="0" skip="0">consent</stat>
+<stat pass="1" fail="0" skip="0">create</stat>
+<stat pass="0" fail="3" skip="0">critical</stat>
+<stat pass="1" fail="0" skip="0">dashboard</stat>
+<stat pass="5" fail="1" skip="0">dpdp</stat>
+<stat pass="1" fail="0" skip="0">dsr</stat>
+<stat pass="1" fail="0" skip="0">framework</stat>
+<stat pass="0" fail="1" skip="0">india</stat>
+<stat pass="2" fail="0" skip="0">listing</stat>
+<stat pass="1" fail="0" skip="0">navigation</stat>
+<stat pass="4" fail="1" skip="0">organization</stat>
+<stat pass="1" fail="0" skip="0">posture</stat>
+<stat pass="1" fail="0" skip="0">processing</stat>
+<stat pass="1" fail="0" skip="0">profile</stat>
+<stat pass="1" fail="0" skip="0">run</stat>
+<stat pass="1" fail="0" skip="0">security</stat>
+<stat pass="1" fail="0" skip="0">sharing</stat>
+<stat pass="7" fail="7" skip="0">smoke</stat>
+<stat pass="1" fail="0" skip="0">status</stat>
+<stat pass="1" fail="0" skip="0">steps</stat>
+<stat pass="4" fail="1" skip="0">tests</stat>
+<stat pass="3" fail="1" skip="0">trust</stat>
+<stat pass="1" fail="0" skip="0">upload</stat>
+<stat pass="2" fail="0" skip="0">users</stat>
+<stat pass="5" fail="1" skip="0">vault</stat>
+<stat pass="4" fail="1" skip="0">wizard</stat>
+</tag>
+<suite>
+<stat name="Additional Modules Tests" id="s1" pass="27" fail="7" skip="0">Additional Modules Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

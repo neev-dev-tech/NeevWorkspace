@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.0 on darwin)" generated="2026-01-11T12:41:03.826130" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests">
+<suite id="s1-s1" name="Modules" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules">
+<suite id="s1-s1-s1" name="Audits Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/audits_tests.robot">
+<kw name="Setup Audit Tests" type="SETUP">
+<kw name="Open GRC Application" owner="common">
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-01-11T12:41:04.099409" level="INFO">${headless} = true</msg>
+<var>${headless}</var>
+<arg>${HEADLESS}</arg>
+<arg>false</arg>
+<doc>Returns variable value or ``default`` if the variable does not exist.</doc>
+<status status="PASS" start="2026-01-11T12:41:04.099249" elapsed="0.000180"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Open GRC Application Headless" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:04.099861" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>headlesschrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-11T12:41:04.099771" elapsed="2.118773"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1920</arg>
+<arg>1080</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-01-11T12:41:06.218894" elapsed="0.028360"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-01-11T12:41:06.247411" elapsed="0.000766"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>${IMPLICIT_WAIT}</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-01-11T12:41:06.248263" elapsed="0.000590"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-01-11T12:41:08.249637" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-01-11T12:41:06.248924" elapsed="2.000817"/>
+</kw>
+<doc>Opens browser in headless mode for CI/CD</doc>
+<status status="PASS" start="2026-01-11T12:41:04.099693" elapsed="4.150151"/>
+</kw>
+<arg>'${headless}' == 'true'</arg>
+<arg>Open GRC Application Headless</arg>
+<arg>ELSE</arg>
+<arg>Open GRC Application Normal</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:04.099503" elapsed="4.150396"/>
+</kw>
+<doc>Opens browser and navigates to the GRC application.
+Automatically uses headless mode if HEADLESS variable is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:04.098915" elapsed="4.151029"/>
+</kw>
+<kw name="Login To GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:08.327772" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-20.png"&gt;&lt;img src="selenium-screenshot-20.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T12:41:08.327885" level="FAIL">Location should have contained 'login' but it was 'http://localhost:3000/'.</msg>
+<arg>login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="FAIL" start="2026-01-11T12:41:08.251127" elapsed="0.080640">Location should have contained 'login' but it was 'http://localhost:3000/'.</status>
+</kw>
+<msg time="2026-01-11T12:41:08.331850" level="INFO">${is_login_page} = False</msg>
+<var>${is_login_page}</var>
+<arg>Location Should Contain</arg>
+<arg>login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T12:41:08.250889" elapsed="0.080976"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Logout From GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:13.430363" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-21.png"&gt;&lt;img src="selenium-screenshot-21.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T12:41:13.430456" level="FAIL">Element with locator 'css=[data-testid="user-menu-trigger"]' not found.</msg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-11T12:41:08.332698" elapsed="5.102879">Element with locator 'css=[data-testid="user-menu-trigger"]' not found.</status>
+</kw>
+<msg time="2026-01-11T12:41:13.435682" level="INFO">${profile_visible} = False</msg>
+<var>${profile_visible}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T12:41:08.332583" elapsed="5.103116"/>
+</kw>
+<kw name="Return From Keyword If" owner="BuiltIn">
+<msg time="2026-01-11T12:41:13.435977" level="INFO">Returning from the enclosing user keyword.</msg>
+<arg>not ${profile_visible}</arg>
+<doc>Returns from the enclosing user keyword if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.435786" elapsed="0.000226"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-11T12:41:13.436079" elapsed="0.000012"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SIGNOUT_BUTTON}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-01-11T12:41:13.436130" elapsed="0.000016"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${SIGNOUT_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-11T12:41:13.436182" elapsed="0.000008"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>login</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-11T12:41:13.436222" elapsed="0.000009"/>
+</kw>
+<doc>Logs out from the application</doc>
+<status status="PASS" start="2026-01-11T12:41:08.332502" elapsed="5.103760"/>
+</kw>
+<arg>not ${is_login_page}</arg>
+<arg>Logout From GRC</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:08.331949" elapsed="5.104333"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:13.436383" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.436321" elapsed="0.206876"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.643373" elapsed="0.014435"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.657913" elapsed="0.020123"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:13.678299" level="INFO">Typing text 'admin@acme.com' into text field 'css=input[name="email"]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.678154" elapsed="0.137929"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:13.825929" level="INFO">Element 'css=input[name="password"]' is displayed.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.818095" elapsed="0.007893"/>
+</kw>
+<msg time="2026-01-11T12:41:13.826067" level="INFO">${password_exists} = True</msg>
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.816192" elapsed="0.009886"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.826161" elapsed="0.000513"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:13.826832" level="INFO">Clicking button 'css=button[type="submit"]'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.826736" elapsed="0.050822"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T12:41:13.877988" elapsed="0.206371"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="PASS" start="2026-01-11T12:41:08.250144" elapsed="5.834284"/>
+</kw>
+<status status="PASS" start="2026-01-11T12:41:04.098741" elapsed="9.985718"/>
+</kw>
+<test id="s1-s1-s1-t1" name="TC-AUD-001: Verify Audits Page Loads Successfully" line="20">
+<kw name="Navigate To Audits" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:14.085240" level="INFO">Opening url 'http://localhost:3000/audits'</msg>
+<arg>${AUDITS_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T12:41:14.085182" elapsed="0.214070"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>audits</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T12:41:14.299355" elapsed="0.002015"/>
+</kw>
+<doc>Navigates to the Audits page</doc>
+<status status="PASS" start="2026-01-11T12:41:14.085043" elapsed="0.216380"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T12:41:14.301530" elapsed="0.008478"/>
+</kw>
+<kw name="Element Should Not Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:19.324270" level="INFO">Element 'xpath=//*[contains(text(), "Error") and not(self::script)]' did not exist.</msg>
+<arg>xpath=//*[contains(text(), "Error") and not(self::script)]</arg>
+<doc>Verifies that the element identified by ``locator`` is NOT visible.</doc>
+<status status="PASS" start="2026-01-11T12:41:14.310132" elapsed="5.014394"/>
+</kw>
+<kw name="Page Should Not Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:24.352292" level="INFO">Current page does not contain element 'xpath=//h1[contains(text(), "404")]'.</msg>
+<arg>xpath=//h1[contains(text(), "404")]</arg>
+<doc>Verifies that element ``locator`` is not found on the current page.</doc>
+<status status="PASS" start="2026-01-11T12:41:19.324910" elapsed="5.027456"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T12:41:24.353119" elapsed="0.000372"/>
+</kw>
+<doc>Tests that audits page loads correctly</doc>
+<tag>audits</tag>
+<tag>critical</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-01-11T12:41:14.084541" elapsed="10.269015"/>
+</test>
+<kw name="Close GRC Application" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-01-11T12:41:24.354265" elapsed="0.120823"/>
+</kw>
+<doc>Closes all browser windows</doc>
+<status status="PASS" start="2026-01-11T12:41:24.354137" elapsed="0.121018"/>
+</kw>
+<doc>Audits Module Tests for GRC Platform
+Tests internal audits, external audits, and audit management</doc>
+<status status="PASS" start="2026-01-11T12:41:03.862227" elapsed="20.612950"/>
+</suite>
+<suite id="s1-s1-s2" name="Controls Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/controls_tests.robot">
+<kw name="Setup Controls Tests" type="SETUP">
+<kw name="Open GRC Application" owner="common">
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-01-11T12:41:24.478411" level="INFO">${headless} = true</msg>
+<var>${headless}</var>
+<arg>${HEADLESS}</arg>
+<arg>false</arg>
+<doc>Returns variable value or ``default`` if the variable does not exist.</doc>
+<status status="PASS" start="2026-01-11T12:41:24.478274" elapsed="0.000152"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Open GRC Application Headless" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:24.478799" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>headlesschrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-11T12:41:24.478722" elapsed="1.127652"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1920</arg>
+<arg>1080</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-01-11T12:41:25.606648" elapsed="0.017627"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-01-11T12:41:25.624396" elapsed="0.000634"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>${IMPLICIT_WAIT}</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-01-11T12:41:25.625086" elapsed="0.000374"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-01-11T12:41:27.627634" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-01-11T12:41:25.625510" elapsed="2.002285"/>
+</kw>
+<doc>Opens browser in headless mode for CI/CD</doc>
+<status status="PASS" start="2026-01-11T12:41:24.478651" elapsed="3.149263"/>
+</kw>
+<arg>'${headless}' == 'true'</arg>
+<arg>Open GRC Application Headless</arg>
+<arg>ELSE</arg>
+<arg>Open GRC Application Normal</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:24.478478" elapsed="3.149494"/>
+</kw>
+<doc>Opens browser and navigates to the GRC application.
+Automatically uses headless mode if HEADLESS variable is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:24.478201" elapsed="3.149817"/>
+</kw>
+<kw name="Login To GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:27.700155" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-22.png"&gt;&lt;img src="selenium-screenshot-22.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T12:41:27.700272" level="FAIL">Location should have contained 'login' but it was 'http://localhost:3000/'.</msg>
+<arg>login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="FAIL" start="2026-01-11T12:41:27.629392" elapsed="0.071301">Location should have contained 'login' but it was 'http://localhost:3000/'.</status>
+</kw>
+<msg time="2026-01-11T12:41:27.700795" level="INFO">${is_login_page} = False</msg>
+<var>${is_login_page}</var>
+<arg>Location Should Contain</arg>
+<arg>login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T12:41:27.629108" elapsed="0.071700"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Logout From GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:32.824796" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-23.png"&gt;&lt;img src="selenium-screenshot-23.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-11T12:41:32.824880" level="FAIL">Element with locator 'css=[data-testid="user-menu-trigger"]' not found.</msg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-11T12:41:27.701372" elapsed="5.124016">Element with locator 'css=[data-testid="user-menu-trigger"]' not found.</status>
+</kw>
+<msg time="2026-01-11T12:41:32.825461" level="INFO">${profile_visible} = False</msg>
+<var>${profile_visible}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T12:41:27.701257" elapsed="5.124217"/>
+</kw>
+<kw name="Return From Keyword If" owner="BuiltIn">
+<msg time="2026-01-11T12:41:32.825745" level="INFO">Returning from the enclosing user keyword.</msg>
+<arg>not ${profile_visible}</arg>
+<doc>Returns from the enclosing user keyword if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:32.825560" elapsed="0.000220"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-11T12:41:32.825843" elapsed="0.000014"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SIGNOUT_BUTTON}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-01-11T12:41:32.825905" elapsed="0.000010"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${SIGNOUT_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-11T12:41:32.825957" elapsed="0.000008"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>login</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-11T12:41:32.826000" elapsed="0.000009"/>
+</kw>
+<doc>Logs out from the application</doc>
+<status status="PASS" start="2026-01-11T12:41:27.701175" elapsed="5.124864"/>
+</kw>
+<arg>not ${is_login_page}</arg>
+<arg>Logout From GRC</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:27.700892" elapsed="5.125169"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:32.826157" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T12:41:32.826098" elapsed="0.083321"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T12:41:32.909526" elapsed="0.007809"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T12:41:32.917434" elapsed="0.015215"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:32.932887" level="INFO">Typing text 'admin@acme.com' into text field 'css=input[name="email"]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T12:41:32.932756" elapsed="0.065249"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:33.006227" level="INFO">Element 'css=input[name="password"]' is displayed.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T12:41:32.998291" elapsed="0.007992"/>
+</kw>
+<msg time="2026-01-11T12:41:33.006355" level="INFO">${password_exists} = True</msg>
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T12:41:32.998116" elapsed="0.008250"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T12:41:33.006439" elapsed="0.000492"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:33.007073" level="INFO">Clicking button 'css=button[type="submit"]'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T12:41:33.006990" elapsed="0.032057"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T12:41:33.039149" elapsed="0.207292"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="PASS" start="2026-01-11T12:41:27.628229" elapsed="5.618276"/>
+</kw>
+<status status="PASS" start="2026-01-11T12:41:24.478113" elapsed="8.768416"/>
+</kw>
+<test id="s1-s1-s2-t1" name="TC-CTRL-001: Verify Controls Page Loads Successfully" line="20">
+<kw name="Navigate To Controls" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:33.247575" level="INFO">Opening url 'http://localhost:3000/controls'</msg>
+<arg>${CONTROLS_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T12:41:33.247519" elapsed="0.223560"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>controls</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T12:41:33.471186" elapsed="0.008165"/>
+</kw>
+<doc>Navigates to the Controls page</doc>
+<status status="PASS" start="2026-01-11T12:41:33.246933" elapsed="0.232481"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//body</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T12:41:33.479521" elapsed="0.007056"/>
+</kw>
+<kw name="Element Should Not Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:38.514944" level="INFO">Element 'xpath=//*[contains(text(), "Error") and not(self::script)]' did not exist.</msg>
+<arg>xpath=//*[contains(text(), "Error") and not(self::script)]</arg>
+<doc>Verifies that the element identified by ``locator`` is NOT visible.</doc>
+<status status="PASS" start="2026-01-11T12:41:33.486752" elapsed="5.028321"/>
+</kw>
+<kw name="Page Should Not Contain Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T12:41:43.538634" level="INFO">Current page does not contain element 'xpath=//h1[contains(text(), "404")]'.</msg>
+<arg>xpath=//h1[contains(text(), "404")]</arg>
+<doc>Verifies that element ``locator`` is not found on the current page.</doc>
+<status status="PASS" start="2026-01-11T12:41:38.515349" elapsed="5.023462"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T12:41:43.539548" elapsed="0.000391"/>
+</kw>
+<doc>Tests that controls page loads correctly</doc>
+<tag>controls</tag>
+<tag>critical</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-01-11T12:41:33.246594" elapsed="10.293454"/>
+</test>
+<kw name="Close GRC Application" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-01-11T12:41:43.540797" elapsed="0.135589"/>
+</kw>
+<doc>Closes all browser windows</doc>
+<status status="PASS" start="2026-01-11T12:41:43.540589" elapsed="0.135867"/>
+</kw>
+<doc>Controls Module Tests for GRC Platform
+Tests control listing, creation, status management, and evidence linking</doc>
+<status status="PASS" start="2026-01-11T12:41:24.475535" elapsed="19.200942"/>
+</suite>
+<status status="PASS" start="2026-01-11T12:41:03.861875" elapsed="39.815005"/>
+</suite>
+<status status="PASS" start="2026-01-11T12:41:03.829130" elapsed="39.847924"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">audits</stat>
+<stat pass="1" fail="0" skip="0">controls</stat>
+<stat pass="2" fail="0" skip="0">critical</stat>
+<stat pass="2" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="2" fail="0" skip="0">Tests</stat>
+<stat name="Modules" id="s1-s1" pass="2" fail="0" skip="0">Tests.Modules</stat>
+<stat name="Audits Tests" id="s1-s1-s1" pass="1" fail="0" skip="0">Tests.Modules.Audits Tests</stat>
+<stat name="Controls Tests" id="s1-s1-s2" pass="1" fail="0" skip="0">Tests.Modules.Controls Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: grc-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: grc_user
+      POSTGRES_PASSWORD: grc_password
+      POSTGRES_DB: grc_db
+    ports:
+      - "5436:5432"
+    volumes:
+      - grc_data:/var/lib/postgresql/data
+
+volumes:
+  grc_data:

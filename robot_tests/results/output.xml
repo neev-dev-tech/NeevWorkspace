@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.0 on darwin)" generated="2026-01-09T19:01:50.141744" rpa="false" schemaversion="5">
+<suite id="s1" name="Authentication" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/authentication">
+<suite id="s1-s1" name="Auth Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/authentication/auth_tests.robot">
+<kw name="Open GRC Application" owner="common" type="SETUP">
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-01-09T19:01:50.463827" level="INFO">${headless} = true</msg>
+<var>${headless}</var>
+<arg>${HEADLESS}</arg>
+<arg>false</arg>
+<doc>Returns variable value or ``default`` if the variable does not exist.</doc>
+<status status="PASS" start="2026-01-09T19:01:50.463655" elapsed="0.000192"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Open GRC Application Headless" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:01:50.464289" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>headlesschrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:01:50.464199" elapsed="1.928196"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1920</arg>
+<arg>1080</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-01-09T19:01:52.392682" elapsed="0.062879"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-01-09T19:01:52.455670" elapsed="0.000664"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>${IMPLICIT_WAIT}</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-01-09T19:01:52.456391" elapsed="0.000466"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-01-09T19:01:54.457607" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-01-09T19:01:52.456912" elapsed="2.000785"/>
+</kw>
+<doc>Opens browser in headless mode for CI/CD</doc>
+<status status="PASS" start="2026-01-09T19:01:50.464113" elapsed="3.993673"/>
+</kw>
+<arg>'${headless}' == 'true'</arg>
+<arg>Open GRC Application Headless</arg>
+<arg>ELSE</arg>
+<arg>Open GRC Application Normal</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-09T19:01:50.463918" elapsed="3.993909"/>
+</kw>
+<doc>Opens browser and navigates to the GRC application.
+Automatically uses headless mode if HEADLESS variable is true.</doc>
+<status status="PASS" start="2026-01-09T19:01:50.463279" elapsed="3.994577"/>
+</kw>
+<test id="s1-s1-t1" name="TC-AUTH-001: Verify Login Page Loads Correctly" line="15">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:01:54.458359" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:01:54.458283" elapsed="0.095127"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:10.308686" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-82.png"&gt;&lt;img src="selenium-screenshot-82.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-09T19:02:10.308815" level="FAIL">Element 'css=input[name="email"]' not visible after 15 seconds.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-09T19:01:54.553552" elapsed="15.763398">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:10.317100" elapsed="0.000019"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:10.317465" elapsed="0.000012"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:10.317530" elapsed="0.000010"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<arg>Sign In</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:10.317587" elapsed="0.000011"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<arg>Namaste GRC</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:10.317642" elapsed="0.000008"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:10.401398" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-83.png"&gt;&lt;img src="selenium-screenshot-83.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-09T19:02:10.318111" elapsed="0.083347"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-09T19:02:10.317991" elapsed="0.083521"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-09T19:02:10.317772" elapsed="0.083766"/>
+</kw>
+<doc>Verifies the login page loads with all required elements</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-09T19:01:54.457930" elapsed="15.943665">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</test>
+<test id="s1-s1-t2" name="TC-AUTH-002: Successful Login With Valid Credentials" line="26">
+<kw name="Login To GRC" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:10.402496" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:02:10.402440" elapsed="0.078054"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:26.253113" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-84.png"&gt;&lt;img src="selenium-screenshot-84.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-09T19:02:26.253199" level="FAIL">Element 'css=input[name="email"]' not visible after 15 seconds.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-09T19:02:10.480589" elapsed="15.773058">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.253749" elapsed="0.000018"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.253825" elapsed="0.000010"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.253885" elapsed="0.000010"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.253956" elapsed="0.000010"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.254006" elapsed="0.000010"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.254053" elapsed="0.000009"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="FAIL" start="2026-01-09T19:02:10.401973" elapsed="15.852149">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Verify User Is Logged In" owner="common">
+<doc>Verifies that a user is currently logged in</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.254239" elapsed="0.000014"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.254311" elapsed="0.000012"/>
+</kw>
+<kw name="Logout From GRC" owner="common">
+<doc>Logs out from the application</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:26.254387" elapsed="0.000011"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:26.350129" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-85.png"&gt;&lt;img src="selenium-screenshot-85.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-09T19:02:26.254771" elapsed="0.095418"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-09T19:02:26.254658" elapsed="0.095583"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-09T19:02:26.254498" elapsed="0.095776"/>
+</kw>
+<doc>Tests successful login with valid user credentials</doc>
+<tag>authentication</tag>
+<tag>critical</tag>
+<tag>login</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-09T19:02:10.401742" elapsed="15.948587">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</test>
+<test id="s1-s1-t3" name="TC-AUTH-003: Login Fails With Invalid Email" line="34">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:26.350735" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:02:26.350658" elapsed="0.081913"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:42.188145" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-86.png"&gt;&lt;img src="selenium-screenshot-86.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-09T19:02:42.188234" level="FAIL">Element 'css=input[name="email"]' not visible after 15 seconds.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-09T19:02:26.432701" elapsed="15.755950">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>invalid@nonexistent.com</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:42.188781" elapsed="0.000018"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:42.188856" elapsed="0.000010"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGIN_ERROR}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:42.188921" elapsed="0.000011"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<arg>${LOGIN_ERROR}</arg>
+<arg>User not found</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:42.189054" elapsed="0.000036"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:42.276682" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-87.png"&gt;&lt;img src="selenium-screenshot-87.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-09T19:02:42.189519" elapsed="0.087225"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-09T19:02:42.189393" elapsed="0.087399"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-09T19:02:42.189210" elapsed="0.087619"/>
+</kw>
+<doc>Tests that login fails with non-existent email</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>negative</tag>
+<status status="FAIL" start="2026-01-09T19:02:26.350472" elapsed="15.926404">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</test>
+<test id="s1-s1-t4" name="TC-AUTH-004: Login Fails With Empty Email" line="44">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:42.277416" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:02:42.277316" elapsed="0.084423"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:58.181807" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-88.png"&gt;&lt;img src="selenium-screenshot-88.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-09T19:02:58.181891" level="FAIL">Element 'css=input[name="email"]' not visible after 15 seconds.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-09T19:02:42.361860" elapsed="15.820466">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:58.182470" elapsed="0.000019"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:58.182563" elapsed="0.000013"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:58.182634" elapsed="0.000013"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${current_url}</arg>
+<arg>login</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-09T19:02:58.182706" elapsed="0.000013"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:58.246881" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-89.png"&gt;&lt;img src="selenium-screenshot-89.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-09T19:02:58.183170" elapsed="0.063762"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-09T19:02:58.183036" elapsed="0.063940"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-09T19:02:58.182849" elapsed="0.064152"/>
+</kw>
+<doc>Tests that login fails when email is empty</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>negative</tag>
+<tag>validation</tag>
+<status status="FAIL" start="2026-01-09T19:02:42.276999" elapsed="15.970058">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</test>
+<test id="s1-s1-t5" name="TC-AUTH-005: Login With Different User Roles" line="55">
+<kw name="Login To GRC" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:02:58.247946" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:02:58.247879" elapsed="0.100002"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:14.131992" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-90.png"&gt;&lt;img src="selenium-screenshot-90.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-09T19:03:14.132239" level="FAIL">Element 'css=input[name="email"]' not visible after 15 seconds.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-09T19:02:58.348012" elapsed="15.784777">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133028" elapsed="0.000027"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133110" elapsed="0.000013"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133183" elapsed="0.000010"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133242" elapsed="0.000010"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133296" elapsed="0.000009"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133340" elapsed="0.000009"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="FAIL" start="2026-01-09T19:02:58.247381" elapsed="15.886043">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Verify User Is Logged In" owner="common">
+<doc>Verifies that a user is currently logged in</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133593" elapsed="0.000018"/>
+</kw>
+<kw name="Logout From GRC" owner="common">
+<doc>Logs out from the application</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133691" elapsed="0.000014"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${status}</var>
+<arg>Login To GRC</arg>
+<arg>${CONTROL_OWNER_EMAIL}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133763" elapsed="0.000010"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>Logout From GRC</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:14.133825" elapsed="0.000010"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:14.219061" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-91.png"&gt;&lt;img src="selenium-screenshot-91.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-09T19:03:14.134400" elapsed="0.084727"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-09T19:03:14.134219" elapsed="0.084971"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-09T19:03:14.133958" elapsed="0.085257"/>
+</kw>
+<doc>Tests login with different user roles</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-09T19:02:58.247169" elapsed="15.972097">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</test>
+<test id="s1-s1-t6" name="TC-AUTH-006: Verify Session Persists On Page Refresh" line="67">
+<kw name="Login To GRC" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:14.220182" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:03:14.220123" elapsed="0.090612"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:30.038089" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-92.png"&gt;&lt;img src="selenium-screenshot-92.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-09T19:03:30.038192" level="FAIL">Element 'css=input[name="email"]' not visible after 15 seconds.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-09T19:03:14.310833" elapsed="15.727816">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.038753" elapsed="0.000019"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.038820" elapsed="0.000011"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.038907" elapsed="0.000011"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.038962" elapsed="0.000011"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.039014" elapsed="0.000009"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.039063" elapsed="0.000011"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="FAIL" start="2026-01-09T19:03:14.219658" elapsed="15.819465">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Navigate To Dashboard" owner="common">
+<doc>Navigates to the Dashboard page</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.039237" elapsed="0.000013"/>
+</kw>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.039311" elapsed="0.000013"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.039379" elapsed="0.000010"/>
+</kw>
+<kw name="Logout From GRC" owner="common">
+<doc>Logs out from the application</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:30.039459" elapsed="0.000012"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:30.131168" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-93.png"&gt;&lt;img src="selenium-screenshot-93.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-09T19:03:30.039865" elapsed="0.091365"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-09T19:03:30.039753" elapsed="0.091528"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-09T19:03:30.039577" elapsed="0.091730"/>
+</kw>
+<doc>Tests that user session persists after page refresh</doc>
+<tag>authentication</tag>
+<tag>session</tag>
+<status status="FAIL" start="2026-01-09T19:03:14.219420" elapsed="15.911935">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</test>
+<test id="s1-s1-t7" name="TC-AUTH-007: Verify Session Persists Across Modules" line="77">
+<kw name="Login To GRC" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:30.132231" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:03:30.132168" elapsed="0.087517"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:46.016532" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-94.png"&gt;&lt;img src="selenium-screenshot-94.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-09T19:03:46.016618" level="FAIL">Element 'css=input[name="email"]' not visible after 15 seconds.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-09T19:03:30.219794" elapsed="15.797249">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017146" elapsed="0.000019"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017211" elapsed="0.000010"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017271" elapsed="0.000011"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017325" elapsed="0.000011"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017376" elapsed="0.000009"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017420" elapsed="0.000009"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="FAIL" start="2026-01-09T19:03:30.131710" elapsed="15.885769">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</kw>
+<kw name="Navigate To Dashboard" owner="common">
+<doc>Navigates to the Dashboard page</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017587" elapsed="0.000014"/>
+</kw>
+<kw name="Navigate To Frameworks" owner="common">
+<doc>Navigates to the Frameworks page</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017668" elapsed="0.000013"/>
+</kw>
+<kw name="Navigate To Controls" owner="common">
+<doc>Navigates to the Controls page</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017748" elapsed="0.000012"/>
+</kw>
+<kw name="Navigate To Risks" owner="common">
+<doc>Navigates to the Risks page</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017879" elapsed="0.000025"/>
+</kw>
+<kw name="Navigate To Vendors" owner="common">
+<doc>Navigates to the Vendors page</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.017999" elapsed="0.000017"/>
+</kw>
+<kw name="Location Should Not Contain">
+<arg>login</arg>
+<status status="NOT RUN" start="2026-01-09T19:03:46.018176" elapsed="0.000017"/>
+</kw>
+<kw name="Logout From GRC" owner="common">
+<doc>Logs out from the application</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:46.018271" elapsed="0.000012"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:46.102053" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-95.png"&gt;&lt;img src="selenium-screenshot-95.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-01-09T19:03:46.018677" elapsed="0.083434"/>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="PASS" start="2026-01-09T19:03:46.018566" elapsed="0.083608"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-09T19:03:46.018397" elapsed="0.083816"/>
+</kw>
+<doc>Tests that user session persists when navigating between modules</doc>
+<tag>authentication</tag>
+<tag>navigation</tag>
+<tag>session</tag>
+<status status="FAIL" start="2026-01-09T19:03:30.131482" elapsed="15.970788">Element 'css=input[name="email"]' not visible after 15 seconds.</status>
+</test>
+<test id="s1-s1-t8" name="TC-AUTH-008: Successful Logout" line="93">
+<kw name="Login To GRC" owner="common">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:46.103092" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-09T19:03:46.103033" elapsed="0.091642"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:53.532795" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.533996" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.535293" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.536417" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-01-09T19:03:46.194773" elapsed="7.341865">Execution terminated by signal</status>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.536866" elapsed="0.000145"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.537280" elapsed="0.000027"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.537487" elapsed="0.000056"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.537624" elapsed="0.000019"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.537687" elapsed="0.000010"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.537769" elapsed="0.000018"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="FAIL" start="2026-01-09T19:03:46.102592" elapsed="7.435299">Execution terminated by signal</status>
+</kw>
+<kw name="Verify User Is Logged In" owner="common">
+<doc>Verifies that a user is currently logged in</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.538346" elapsed="0.000019"/>
+</kw>
+<kw name="Logout From GRC" owner="common">
+<doc>Logs out from the application</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.538553" elapsed="0.000011"/>
+</kw>
+<kw name="Verify User Is Logged Out" owner="common">
+<doc>Verifies that the user is logged out</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.539017" elapsed="0.000020"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<arg>login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-01-09T19:03:53.539118" elapsed="0.000013"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:53.542266" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.542944" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.543952" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.554673" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.560521" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.561847" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.562732" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<msg time="2026-01-09T19:03:53.562974" level="FAIL">MaxRetryError: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="FAIL" start="2026-01-09T19:03:53.540528" elapsed="0.093611">MaxRetryError: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</status>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="FAIL" start="2026-01-09T19:03:53.540308" elapsed="0.093932">MaxRetryError: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</status>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2026-01-09T19:03:53.539398" elapsed="0.094873">MaxRetryError: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</status>
+</kw>
+<doc>Tests successful logout functionality</doc>
+<tag>authentication</tag>
+<tag>critical</tag>
+<tag>logout</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-09T19:03:46.102379" elapsed="7.531951">Execution terminated by signal
+
+Also teardown failed:
+MaxRetryError: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</status>
+</test>
+<test id="s1-s1-t9" name="TC-AUTH-009: Cannot Access Protected Pages After Logout" line="102">
+<doc>Tests that protected pages are not accessible after logout</doc>
+<tag>authentication</tag>
+<tag>logout</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.634451" elapsed="0.000175">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t10" name="TC-AUTH-010: Verify Signup Page Loads Correctly" line="117">
+<doc>Verifies the signup page loads with all required elements</doc>
+<tag>authentication</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.634699" elapsed="0.000138">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t11" name="TC-AUTH-011: Navigate From Login To Signup" line="127">
+<doc>Tests navigation from login page to signup page</doc>
+<tag>authentication</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.634908" elapsed="0.000230">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t12" name="TC-AUTH-012: Signup Fails With Missing Required Fields" line="136">
+<doc>Tests that signup fails when required fields are empty</doc>
+<tag>authentication</tag>
+<tag>negative</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<tag>validation</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.635208" elapsed="0.000137">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t13" name="TC-AUTH-013: Signup Fails With Invalid Email Format" line="146">
+<doc>Tests that signup fails with invalid email format</doc>
+<tag>authentication</tag>
+<tag>negative</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<tag>validation</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.635413" elapsed="0.000127">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t14" name="TC-AUTH-014: Signup Fails With Duplicate Email" line="159">
+<doc>Tests that signup fails when email already exists</doc>
+<tag>authentication</tag>
+<tag>negative</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.635608" elapsed="0.000122">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t15" name="TC-AUTH-015: Verify Login Button Is Disabled During Submission" line="175">
+<doc>Tests that login button shows loading state during submission</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.635793" elapsed="0.000134">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t16" name="TC-AUTH-016: Verify Password Field Is Masked" line="187">
+<doc>Tests that password field properly masks input</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.635994" elapsed="0.000121">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t17" name="TC-AUTH-017: Verify Login Page Has Proper Branding" line="195">
+<doc>Tests that login page displays proper branding</doc>
+<tag>authentication</tag>
+<tag>branding</tag>
+<tag>login</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.636180" elapsed="0.000124">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t18" name="TC-AUTH-018: Verify Protected Routes Require Authentication" line="205">
+<doc>Tests that protected routes require authentication</doc>
+<tag>authentication</tag>
+<tag>critical</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.636372" elapsed="0.000128">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t19" name="TC-AUTH-019: Verify Cookie Is Set After Login" line="216">
+<doc>Tests that authentication cookie is set after login</doc>
+<tag>authentication</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<tag>session</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.636566" elapsed="0.000122">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-t20" name="TC-AUTH-020: Verify Cookie Is Cleared After Logout" line="225">
+<doc>Tests that authentication cookie is cleared after logout</doc>
+<tag>authentication</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<tag>session</tag>
+<status status="FAIL" start="2026-01-09T19:03:53.636753" elapsed="0.000124">Test execution stopped due to a fatal error.</status>
+</test>
+<kw name="Close GRC Application" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<msg time="2026-01-09T19:03:53.638204" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a</msg>
+<msg time="2026-01-09T19:03:53.639445" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a</msg>
+<msg time="2026-01-09T19:03:53.641965" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a</msg>
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-01-09T19:03:53.637330" elapsed="0.005309"/>
+</kw>
+<doc>Closes all browser windows</doc>
+<status status="PASS" start="2026-01-09T19:03:53.637230" elapsed="0.005468"/>
+</kw>
+<doc>Authentication Tests for GRC Platform
+Tests login, logout, signup, and session management functionality</doc>
+<status status="FAIL" start="2026-01-09T19:01:50.189244" elapsed="123.453472"/>
+</suite>
+<status status="FAIL" start="2026-01-09T19:01:50.145810" elapsed="123.497431"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="20" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat info="combined" combined="NOT robot:exit" pass="0" fail="8" skip="0">NOT robot:exit</stat>
+<stat pass="0" fail="20" skip="0">authentication</stat>
+<stat pass="0" fail="1" skip="0">branding</stat>
+<stat pass="0" fail="3" skip="0">critical</stat>
+<stat pass="0" fail="8" skip="0">login</stat>
+<stat pass="0" fail="2" skip="0">logout</stat>
+<stat pass="0" fail="2" skip="0">navigation</stat>
+<stat pass="0" fail="5" skip="0">negative</stat>
+<stat pass="0" fail="1" skip="0">roles</stat>
+<stat pass="0" fail="5" skip="0">security</stat>
+<stat pass="0" fail="4" skip="0">session</stat>
+<stat pass="0" fail="5" skip="0">signup</stat>
+<stat pass="0" fail="4" skip="0">smoke</stat>
+<stat pass="0" fail="3" skip="0">ui</stat>
+<stat pass="0" fail="3" skip="0">validation</stat>
+</tag>
+<suite>
+<stat name="Authentication" id="s1" pass="0" fail="20" skip="0">Authentication</stat>
+<stat name="Auth Tests" id="s1-s1" pass="0" fail="20" skip="0">Authentication.Auth Tests</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-01-09T19:03:53.532795" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.533996" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.535293" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.536417" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<msg time="2026-01-09T19:03:53.542266" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.542944" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.543952" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.554673" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.560521" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.561847" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a/screenshot</msg>
+<msg time="2026-01-09T19:03:53.562732" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: HTTPConnectionPool(host='localhost', port=62184): Max retries exceeded with url: /session/199ed4ebed0e196878293ebd742d262a/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<msg time="2026-01-09T19:03:53.638204" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a</msg>
+<msg time="2026-01-09T19:03:53.639445" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a</msg>
+<msg time="2026-01-09T19:03:53.641965" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=62184): Failed to establish a new connection: [Errno 61] Connection refused")': /session/199ed4ebed0e196878293ebd742d262a</msg>
+</errors>
+</robot>

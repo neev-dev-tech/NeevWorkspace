@@ -1,0 +1,613 @@
+// Prisma Schema for Production GRC Platform
+// PostgreSQL with full relational integrity
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =========================================================
+// 1. ORGANIZATION & USER MANAGEMENT
+// =========================================================
+
+model Organization {
+  id        String   @id @default(uuid())
+  name      String
+  industry  String?
+  domain    String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  users       User[]
+  policies    Policy[]
+  evidences   Evidence[]
+  audits      Audit[]
+  risks       Risk[]
+  reports     Report[]
+  vendors     Vendor[]
+  tasks       Task[]
+  alertRules  AlertRule[]
+  alerts      Alert[]
+  notifications Notification[]
+
+  @@map("organizations")
+}
+
+enum UserRole {
+  ORG_ADMIN
+  CONTROL_OWNER
+  INTERNAL_AUDITOR
+  EXTERNAL_AUDITOR
+  VIEWER
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  fullName     String   @map("full_name")
+  role         UserRole
+  isActive     Boolean  @default(true) @map("is_active")
+  mfaEnabled   Boolean  @default(false) @map("mfa_enabled")
+  mfaSecret    String?  @map("mfa_secret")
+
+  organizationId String       @map("org_id")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  uploadedEvidences Evidence[]
+  uploadedPolicies  Policy[]
+  createdTemplates  PolicyTemplate[] @relation("PolicyTemplateCreator")
+  createdReports    Report[]
+  reviews           Review[]
+  auditLogs         AuditLog[]
+  assignedRisks     Risk[]
+  tasks             Task[]   @relation("AssignedTasks")
+  notifications     Notification[]
+
+  @@map("users")
+}
+
+// =========================================================
+// 2. FRAMEWORKS & CONTROLS
+// =========================================================
+
+model Framework {
+  id          String  @id @default(uuid())
+  name        String  // e.g., "ISO 27001", "SOC 2"
+  version     String
+  description String?
+
+  controls Control[]
+  audits   Audit[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("frameworks")
+}
+
+model Control {
+  id               String  @id @default(uuid())
+  controlCode      String  @map("control_code") // e.g., "A.5.1.1"
+  title            String
+  description      String
+  objective        String?
+  evidenceRequired String? @map("evidence_required")
+  reviewFrequency  String? @map("review_frequency") // QUARTERLY, ANNUAL, etc.
+
+  frameworkId String    @map("framework_id")
+  framework   Framework @relation(fields: [frameworkId], references: [id])
+
+  evidences Evidence[]
+
+  // Cross-Framework Mappings
+  sourceMappings ControlMapping[] @relation("SourceControl")
+  targetMappings ControlMapping[] @relation("TargetControl")
+
+  // Linked Risks (many-to-many)
+  linkedRisks RiskControlMapping[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([frameworkId, controlCode])
+  @@map("controls")
+}
+
+// =========================================================
+// 3. POLICIES (Client + Auditor Guidance)
+// =========================================================
+
+enum PolicyType {
+  CLIENT
+  AUDITOR_GUIDANCE
+}
+
+model Policy {
+  id        String     @id @default(uuid())
+  title     String
+  version   String
+  type      PolicyType
+  fileUrl   String     @map("file_url")
+  fileHash  String?    @map("file_hash")
+
+  organizationId String       @map("org_id")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  uploadedById String @map("uploaded_by")
+  uploadedBy   User   @relation(fields: [uploadedById], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("policies")
+}
+
+model PolicyTemplate {
+  id               String   @id @default(uuid())
+  name             String
+  description      String?
+  category         String   // e.g., "Security", "Privacy", "Compliance"
+  framework        String   // e.g., "ISO_27001", "HIPAA", "GDPR"
+  templateContent  String   // JSON or markdown template
+  sections         String[] // Array of section names
+  isPublished      Boolean  @default(false)
+  version          String   @default("1.0")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+  createdById      String?  @map("created_by_id")
+  createdBy        User?    @relation("PolicyTemplateCreator", fields: [createdById], references: [id])
+
+  @@index([framework])
+  @@index([category])
+  @@map("policy_templates")
+}
+
+// =========================================================
+// 4. EVIDENCE VAULT
+// =========================================================
+
+enum EvidenceStatus {
+  SUBMITTED
+  INTERNAL_APPROVED
+  INTERNAL_REJECTED
+  EXTERNAL_ACCEPTED
+  NON_COMPLIANT
+}
+
+model Evidence {
+  id       String         @id @default(uuid())
+  title    String
+  fileUrl  String         @map("file_url")
+  fileHash String         @map("file_hash")
+  status   EvidenceStatus @default(SUBMITTED)
+
+  controlId String  @map("control_id")
+  control   Control @relation(fields: [controlId], references: [id])
+
+  organizationId String       @map("org_id")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  uploadedById String @map("uploaded_by")
+  uploadedBy   User   @relation(fields: [uploadedById], references: [id])
+
+  reviews Review[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("evidences")
+}
+
+// =========================================================
+// 5. AUDITS (Internal & External)
+// =========================================================
+
+enum AuditType {
+  INTERNAL
+  EXTERNAL
+}
+
+enum AuditStatus {
+  PLANNING
+  FIELDWORK
+  REPORTING
+  CLOSED
+}
+
+model Audit {
+  id        String      @id @default(uuid())
+  title     String
+  type      AuditType
+  status    AuditStatus @default(PLANNING)
+  startDate DateTime    @map("start_date")
+  endDate   DateTime?   @map("end_date")
+
+  organizationId String       @map("org_id")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  frameworkId String    @map("framework_id")
+  framework   Framework @relation(fields: [frameworkId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("audits")
+}
+
+// =========================================================
+// 6. REVIEWS (Human Validation Layer)
+// =========================================================
+
+enum ReviewDecision {
+  APPROVE
+  REJECT
+}
+
+model Review {
+  id       String         @id @default(uuid())
+  decision ReviewDecision
+  comments String
+
+  evidenceId String   @map("evidence_id")
+  evidence   Evidence @relation(fields: [evidenceId], references: [id])
+
+  reviewerId String @map("reviewer_id")
+  reviewer   User   @relation(fields: [reviewerId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("reviews")
+}
+
+// =========================================================
+// 7. IMMUTABLE AUDIT LOGS
+// =========================================================
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  action    String   // e.g., "EVIDENCE_UPLOADED", "STATUS_CHANGED"
+  entity    String   // e.g., "Evidence", "Control"
+  entityId  String   @map("entity_id")
+  metadata  Json?
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  timestamp DateTime @default(now())
+
+  actorId String @map("actor_id")
+  actor   User   @relation(fields: [actorId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([timestamp])
+  @@map("audit_logs")
+}
+
+// =========================================================
+// 8. RISK MANAGEMENT
+// =========================================================
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model Risk {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  category    String    // e.g., "Operational", "Cyber", "Legal"
+  
+  // Inherent Risk
+  impact      Int       // 1-5
+  likelihood  Int       // 1-5
+  score       Int       // impact * likelihood (1-25)
+  level       RiskLevel
+
+  // Treatment & Mitigation
+  treatmentType  String?   @map("treatment_type")   // "MITIGATE", "ACCEPT", "TRANSFER", "AVOID"
+  treatmentStatus String?   @map("treatment_status") @default("OPEN") // "OPEN", "IN_PROGRESS", "CLOSED"
+  mitigationPlan String?    @map("mitigation_plan")
+  
+  // Residual Risk
+  residualImpact Int?      @map("residual_impact")     // After mitigation (1-5)
+  residualLikelihood Int?  @map("residual_likelihood") // After mitigation (1-5)
+  residualScore Int?       @map("residual_score")      // residualImpact * residualLikelihood
+
+  ownerId     String    @map("owner_id")
+  owner       User      @relation(fields: [ownerId], references: [id])
+
+  organizationId String       @map("org_id")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  // Mitigating Controls (many-to-many)
+  mitigatingControls RiskControlMapping[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("risks")
+}
+
+// =========================================================
+// 8B. RISK-CONTROL MAPPING (Many-to-Many)
+// =========================================================
+
+model RiskControlMapping {
+  id        String  @id @default(uuid())
+  
+  riskId    String  @map("risk_id")
+  risk      Risk    @relation(fields: [riskId], references: [id], onDelete: Cascade)
+  
+  controlId String  @map("control_id")
+  control   Control @relation(fields: [controlId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  
+  @@unique([riskId, controlId])
+  @@map("risk_control_mappings")
+}
+
+// =========================================================
+// 9. VENDOR RISK MANAGEMENT
+// =========================================================
+
+model Vendor {
+  id          String   @id @default(uuid())
+  name        String
+  category    String   // e.g., "SaaS", "Hosting", "Consultant"
+  contactName String?  @map("contact_name")
+  contactEmail String? @map("contact_email")
+  
+  riskScore   Int      @default(0) // 0-100
+  status      String   @default("ACTIVE") // ACTIVE, INACTIVE, ASSESSING
+
+  organizationId String       @map("org_id")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("vendors")
+}
+
+// =========================================================
+// 10. CROSS-FRAMEWORK MAPPINGS (MANY-TO-MANY)
+// =========================================================
+
+enum MappingType {
+  EQUIVALENT
+  PARTIAL
+  RELATED
+}
+
+model ControlMapping {
+  id              String      @id @default(uuid())
+  sourceControlId String      @map("source_control_id")
+  targetControlId String      @map("target_control_id")
+  type            MappingType
+  
+  sourceControl   Control     @relation("SourceControl", fields: [sourceControlId], references: [id])
+  targetControl   Control     @relation("TargetControl", fields: [targetControlId], references: [id])
+
+  createdAt       DateTime    @default(now()) @map("created_at")
+
+  @@unique([sourceControlId, targetControlId])
+  @@map("control_mappings")
+}
+
+// =========================================================
+// 11. TASK MANAGEMENT (WORKFLOW ENGINE)
+// =========================================================
+
+enum TaskType {
+  EVIDENCE_REVIEW
+  RISK_MITIGATION
+  POLICY_APPROVAL
+  AUDIT_RESPONSE
+  GENERAL
+  EVIDENCE_REQUEST
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  OVERDUE
+}
+
+model Task {
+  id          String      @id @default(uuid())
+  title       String
+  description String?
+  type        TaskType
+  status      TaskStatus  @default(PENDING)
+  priority    String      @default("MEDIUM") // LOW, MEDIUM, HIGH, CRITICAL
+  
+  dueDate     DateTime?
+  completedAt DateTime?
+
+  assigneeId  String
+  assignee    User        @relation("AssignedTasks", fields: [assigneeId], references: [id])
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  // Polymorphic-like references (optional)
+  entityId    String?     // ID of Evidence, Risk, Policy, etc.
+  entityType  String?     // "Evidence", "Risk", "Policy"
+
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  @@map("tasks")
+}
+
+model Report {
+  id              String   @id @default(uuid())
+  type            String   // "EXECUTIVE_SUMMARY", "AUDIT_TRAIL", "COMPLIANCE_STATUS", "RISK_ASSESSMENT"
+  title           String
+  description     String?
+  organizationId  String   @map("org_id")
+  createdById     String?  @map("created_by_id")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+  
+  // Report metadata
+  period          String?
+  status          String   @default("DRAFT") // DRAFT, FINALIZED, ARCHIVED
+  isConfidential  Boolean  @default(false) @map("is_confidential")
+  
+  // Content storage
+  content         String?
+  fileUrl         String?  @map("file_url")
+  fileFormat      String?  @map("file_format")
+  
+  // Audit trail
+  generatedAt     DateTime? @map("generated_at")
+  approvedBy      String?  @map("approved_by")
+  approvedAt      DateTime? @map("approved_at")
+  
+  // Relations
+  organization    Organization @relation(fields: [organizationId], references: [id])
+  createdBy       User?         @relation(fields: [createdById], references: [id])
+  
+  @@index([organizationId])
+  @@index([type])
+  @@index([createdAt])
+  @@map("reports")
+}
+
+// =========================================================
+// 12. ALERTS & NOTIFICATIONS
+// =========================================================
+
+enum AlertSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum AlertStatus {
+  ACTIVE
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+enum AlertTriggerType {
+  COMPLIANCE_THRESHOLD
+  RISK_SCORE
+  EVIDENCE_DUE
+  POLICY_REVIEW
+  AUDIT_FINDING
+  CUSTOM
+}
+
+model AlertRule {
+  id              String          @id @default(uuid())
+  name            String
+  description     String?
+  triggerType     AlertTriggerType
+  severity        AlertSeverity   @default(MEDIUM)
+  isEnabled       Boolean         @default(true) @map("is_enabled")
+  
+  // Rule configuration (stored as JSON for flexibility)
+  config          Json            // e.g., { threshold: 50, metric: "compliance_score" }
+  
+  // Notification settings
+  notifyEmail     Boolean         @default(true) @map("notify_email")
+  notifyInApp     Boolean         @default(true) @map("notify_in_app")
+  notifyWebhook   Boolean         @default(false) @map("notify_webhook")
+  webhookUrl      String?         @map("webhook_url")
+  
+  organizationId  String          @map("org_id")
+  organization    Organization    @relation(fields: [organizationId], references: [id])
+  
+  alerts          Alert[]
+  
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+  
+  @@index([organizationId])
+  @@index([triggerType])
+  @@map("alert_rules")
+}
+
+model Alert {
+  id              String          @id @default(uuid())
+  title           String
+  description     String?
+  severity        AlertSeverity
+  status          AlertStatus     @default(ACTIVE)
+  
+  // Alert metadata
+  source          String          // e.g., "COMPLIANCE_CHECK", "RISK_ASSESSMENT"
+  sourceId        String?         @map("source_id")   // ID of related entity
+  sourceType      String?         @map("source_type") // Type of related entity
+  
+  // Timeline
+  triggeredAt     DateTime        @default(now()) @map("triggered_at")
+  acknowledgedAt  DateTime?       @map("acknowledged_at")
+  acknowledgedBy  String?         @map("acknowledged_by")
+  resolvedAt      DateTime?       @map("resolved_at")
+  
+  // Relations
+  ruleId          String          @map("rule_id")
+  rule            AlertRule       @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  
+  organizationId  String          @map("org_id")
+  organization    Organization    @relation(fields: [organizationId], references: [id])
+  
+  notifications   Notification[]
+  
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+  
+  @@index([organizationId])
+  @@index([status])
+  @@index([severity])
+  @@index([triggeredAt])
+  @@map("alerts")
+}
+
+model Notification {
+  id              String          @id @default(uuid())
+  type            String          // "EMAIL", "IN_APP", "WEBHOOK"
+  status          String          @default("PENDING") // "PENDING", "SENT", "FAILED"
+  
+  // Recipient
+  recipientEmail  String?         @map("recipient_email")
+  recipientId     String?         @map("recipient_id")
+  recipient       User?           @relation(fields: [recipientId], references: [id])
+  
+  // Content
+  subject         String?
+  message         String?
+  
+  // Delivery info
+  sentAt          DateTime?       @map("sent_at")
+  failureReason   String?         @map("failure_reason")
+  
+  // Relations
+  alertId         String          @map("alert_id")
+  alert           Alert           @relation(fields: [alertId], references: [id], onDelete: Cascade)
+  
+  organizationId  String          @map("org_id")
+  organization    Organization    @relation(fields: [organizationId], references: [id])
+  
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+  
+  @@index([status])
+  @@index([type])
+  @@index([recipientId])
+  @@index([organizationId])
+  @@map("notifications")
+}
+

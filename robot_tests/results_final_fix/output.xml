@@ -1,0 +1,2780 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.0 on darwin)" generated="2026-01-11T11:56:27.065401" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests">
+<suite id="s1-s1" name="Authentication" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/authentication">
+<suite id="s1-s1-s1" name="Auth Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/authentication/auth_tests.robot">
+<kw name="Open GRC Application" owner="common" type="SETUP">
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-01-11T11:56:27.412296" level="INFO">${headless} = true</msg>
+<var>${headless}</var>
+<arg>${HEADLESS}</arg>
+<arg>false</arg>
+<doc>Returns variable value or ``default`` if the variable does not exist.</doc>
+<status status="PASS" start="2026-01-11T11:56:27.412109" elapsed="0.000207"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Open GRC Application Headless" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:27.412809" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>headlesschrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-11T11:56:27.412708" elapsed="1.428297"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1920</arg>
+<arg>1080</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-01-11T11:56:28.841358" elapsed="0.017249"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-01-11T11:56:28.858770" elapsed="0.000860"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>${IMPLICIT_WAIT}</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-01-11T11:56:28.859717" elapsed="0.000536"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-01-11T11:56:30.862174" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-01-11T11:56:28.860315" elapsed="2.002064"/>
+</kw>
+<doc>Opens browser in headless mode for CI/CD</doc>
+<status status="PASS" start="2026-01-11T11:56:27.412614" elapsed="3.449979"/>
+</kw>
+<arg>'${headless}' == 'true'</arg>
+<arg>Open GRC Application Headless</arg>
+<arg>ELSE</arg>
+<arg>Open GRC Application Normal</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:27.412394" elapsed="3.450301"/>
+</kw>
+<doc>Opens browser and navigates to the GRC application.
+Automatically uses headless mode if HEADLESS variable is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:27.411684" elapsed="3.451105"/>
+</kw>
+<test id="s1-s1-s1-t1" name="TC-AUTH-001: Verify Login Page Loads Correctly" line="15">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:30.864171" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.863938" elapsed="0.090755"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.954839" elapsed="0.012032"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:30.972372" level="INFO">Element 'css=input[name="email"]' is displayed.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.967023" elapsed="0.005384"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:30.978846" level="INFO">Element 'css=input[name="password"]' is displayed.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.972511" elapsed="0.006385"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:30.985690" level="INFO">Element 'css=button[type="submit"]' is displayed.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.979028" elapsed="0.006702"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:30.990235" level="INFO">Current page contains text 'Sign In'.</msg>
+<arg>Sign In</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.985834" elapsed="0.004425"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:30.994615" level="INFO">Current page contains text 'Namaste GRC'.</msg>
+<arg>Namaste GRC</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.990327" elapsed="0.004312"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.994772" elapsed="0.000132"/>
+</kw>
+<doc>Verifies the login page loads with all required elements</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-01-11T11:56:30.863039" elapsed="0.131902"/>
+</test>
+<test id="s1-s1-s1-t2" name="TC-AUTH-002: Successful Login With Valid Credentials" line="26">
+<kw name="Login To GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:30.997533" level="INFO">Current location contains 'login'.</msg>
+<arg>login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.995867" elapsed="0.001685"/>
+</kw>
+<msg time="2026-01-11T11:56:30.997601" level="INFO">${is_login_page} = True</msg>
+<var>${is_login_page}</var>
+<arg>Location Should Contain</arg>
+<arg>login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.995755" elapsed="0.001855"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>not ${is_login_page}</arg>
+<arg>Logout From GRC</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.997657" elapsed="0.000130"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:30.997861" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T11:56:30.997823" elapsed="0.065110"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.063026" elapsed="0.005454"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.068574" elapsed="0.014922"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:31.083756" level="INFO">Typing text 'admin@acme.com' into text field 'css=input[name="email"]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.083606" elapsed="0.064761"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:31.153595" level="INFO">Element 'css=input[name="password"]' is displayed.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.148702" elapsed="0.004920"/>
+</kw>
+<msg time="2026-01-11T11:56:31.153666" level="INFO">${password_exists} = True</msg>
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.148491" elapsed="0.005183"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.153722" elapsed="0.000412"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:31.154245" level="INFO">Clicking button 'css=button[type="submit"]'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.154178" elapsed="0.027808"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.182097" elapsed="0.204809"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="PASS" start="2026-01-11T11:56:30.995333" elapsed="0.391637"/>
+</kw>
+<kw name="Verify User Is Logged In" owner="common">
+<kw name="Wait Until Location Does Not Contain" owner="SeleniumLibrary">
+<arg>login</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL does not contains ``location``.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.387506" elapsed="0.001911"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.454153" level="INFO">Current page does not contain text 'Sign In'.</msg>
+<arg>Sign In</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="PASS" start="2026-01-11T11:56:31.389474" elapsed="10.064717"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>"${expected_name}" != "${EMPTY}"</arg>
+<arg>Page Should Contain</arg>
+<arg>${expected_name}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.454279" elapsed="0.000441"/>
+</kw>
+<doc>Verifies that a user is currently logged in</doc>
+<status status="PASS" start="2026-01-11T11:56:31.387101" elapsed="10.067652"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.456591" level="INFO">Current location contains 'dashboard'.</msg>
+<arg>dashboard</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.454838" elapsed="0.001776"/>
+</kw>
+<kw name="Logout From GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.463240" level="INFO">Element 'css=[data-testid="user-menu-trigger"]' is displayed.</msg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.456898" elapsed="0.006373"/>
+</kw>
+<msg time="2026-01-11T11:56:41.463319" level="INFO">${profile_visible} = True</msg>
+<var>${profile_visible}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.456801" elapsed="0.006527"/>
+</kw>
+<kw name="Return From Keyword If" owner="BuiltIn">
+<arg>not ${profile_visible}</arg>
+<doc>Returns from the enclosing user keyword if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.463381" elapsed="0.000134"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.463631" level="INFO">Clicking element 'css=[data-testid="user-menu-trigger"]'.</msg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.463560" elapsed="0.023324"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SIGNOUT_BUTTON}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.487000" elapsed="0.007461"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.494679" level="INFO">Clicking element 'xpath=//button[contains(text(), "Sign Out")] | //a[contains(text(), "Sign Out")]'.</msg>
+<arg>${SIGNOUT_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.494560" elapsed="0.104270"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>login</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.598932" elapsed="0.001655"/>
+</kw>
+<doc>Logs out from the application</doc>
+<status status="PASS" start="2026-01-11T11:56:41.456710" elapsed="0.143931"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.600781" elapsed="0.000127"/>
+</kw>
+<doc>Tests successful login with valid user credentials</doc>
+<tag>authentication</tag>
+<tag>critical</tag>
+<tag>login</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-01-11T11:56:30.995085" elapsed="10.605859"/>
+</test>
+<test id="s1-s1-s1-t3" name="TC-AUTH-003: Login Fails With Invalid Email" line="34">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.601263" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.601205" elapsed="0.066204"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.667595" elapsed="0.005577"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.673359" level="INFO">Typing text 'invalid@nonexistent.com' into text field 'css=input[name="email"]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>invalid@nonexistent.com</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.673272" elapsed="0.026441"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.699973" level="INFO">Clicking button 'css=button[type="submit"]'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.699848" elapsed="0.025933"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGIN_ERROR}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.725917" elapsed="0.059830"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.792785" level="INFO">Element 'css=.bg-red-50' contains text 'User not found'.</msg>
+<arg>${LOGIN_ERROR}</arg>
+<arg>User not found</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.785879" elapsed="0.006943"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.792958" elapsed="0.000133"/>
+</kw>
+<doc>Tests that login fails with non-existent email</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>negative</tag>
+<status status="PASS" start="2026-01-11T11:56:41.601049" elapsed="0.192075"/>
+</test>
+<test id="s1-s1-s1-t4" name="TC-AUTH-004: Login Fails With Empty Email" line="44">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.793442" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.793396" elapsed="0.066146"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.859687" elapsed="0.005626"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.865435" elapsed="0.009948"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.875610" level="INFO">Clicking button 'css=button[type="submit"]'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.875497" elapsed="0.026440"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.905376" level="INFO">${current_url} = http://localhost:3000/login</msg>
+<var>${current_url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.902084" elapsed="0.003315"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${current_url}</arg>
+<arg>login</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.905535" elapsed="0.000252"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.905890" elapsed="0.000089"/>
+</kw>
+<doc>Tests that login fails when email is empty</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>negative</tag>
+<tag>validation</tag>
+<status status="PASS" start="2026-01-11T11:56:41.793236" elapsed="0.112778"/>
+</test>
+<test id="s1-s1-s1-t5" name="TC-AUTH-005: Login With Different User Roles" line="55">
+<kw name="Login To GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.908299" level="INFO">Current location contains 'login'.</msg>
+<arg>login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.906788" elapsed="0.001552"/>
+</kw>
+<msg time="2026-01-11T11:56:41.908401" level="INFO">${is_login_page} = True</msg>
+<var>${is_login_page}</var>
+<arg>Location Should Contain</arg>
+<arg>login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.906691" elapsed="0.001721"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>not ${is_login_page}</arg>
+<arg>Logout From GRC</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.908480" elapsed="0.000151"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.908719" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.908673" elapsed="0.068980"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.977892" elapsed="0.006272"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.984268" elapsed="0.009367"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:41.993825" level="INFO">Typing text 'admin@acme.com' into text field 'css=input[name="email"]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:41.993718" elapsed="0.031432"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:42.030837" level="INFO">Element 'css=input[name="password"]' is displayed.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:42.025420" elapsed="0.005497"/>
+</kw>
+<msg time="2026-01-11T11:56:42.030989" level="INFO">${password_exists} = True</msg>
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T11:56:42.025257" elapsed="0.005742"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:42.031074" elapsed="0.000499"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:42.031702" level="INFO">Clicking button 'css=button[type="submit"]'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:42.031623" elapsed="0.024547"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:42.056249" elapsed="0.204964"/>
+</kw>
+<arg>${ORG_ADMIN_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="PASS" start="2026-01-11T11:56:41.906306" elapsed="0.354967"/>
+</kw>
+<kw name="Verify User Is Logged In" owner="common">
+<kw name="Wait Until Location Does Not Contain" owner="SeleniumLibrary">
+<arg>login</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL does not contains ``location``.</doc>
+<status status="PASS" start="2026-01-11T11:56:42.261837" elapsed="0.001763"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.308617" level="INFO">Current page does not contain text 'Sign In'.</msg>
+<arg>Sign In</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="PASS" start="2026-01-11T11:56:42.263670" elapsed="10.045099"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>"${expected_name}" != "${EMPTY}"</arg>
+<arg>Page Should Contain</arg>
+<arg>${expected_name}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.309123" elapsed="0.001565"/>
+</kw>
+<doc>Verifies that a user is currently logged in</doc>
+<status status="PASS" start="2026-01-11T11:56:42.261411" elapsed="10.049397"/>
+</kw>
+<kw name="Logout From GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.323506" level="INFO">Element 'css=[data-testid="user-menu-trigger"]' is displayed.</msg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.311697" elapsed="0.011890"/>
+</kw>
+<msg time="2026-01-11T11:56:52.323677" level="INFO">${profile_visible} = True</msg>
+<var>${profile_visible}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.311368" elapsed="0.012328"/>
+</kw>
+<kw name="Return From Keyword If" owner="BuiltIn">
+<arg>not ${profile_visible}</arg>
+<doc>Returns from the enclosing user keyword if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.323793" elapsed="0.000231"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.324245" level="INFO">Clicking element 'css=[data-testid="user-menu-trigger"]'.</msg>
+<arg>${PROFILE_DROPDOWN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.324116" elapsed="0.032416"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SIGNOUT_BUTTON}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.356649" elapsed="0.006358"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.363234" level="INFO">Clicking element 'xpath=//button[contains(text(), "Sign Out")] | //a[contains(text(), "Sign Out")]'.</msg>
+<arg>${SIGNOUT_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.363115" elapsed="0.144079"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>login</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.507296" elapsed="0.001621"/>
+</kw>
+<doc>Logs out from the application</doc>
+<status status="PASS" start="2026-01-11T11:56:52.311096" elapsed="0.197860"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Login To GRC" owner="common">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.512497" level="INFO">Current location contains 'login'.</msg>
+<arg>login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.509727" elapsed="0.002794"/>
+</kw>
+<msg time="2026-01-11T11:56:52.512562" level="INFO">${is_login_page} = True</msg>
+<var>${is_login_page}</var>
+<arg>Location Should Contain</arg>
+<arg>login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.509635" elapsed="0.002938"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>not ${is_login_page}</arg>
+<arg>Logout From GRC</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.512618" elapsed="0.000126"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.512819" level="INFO">Opening url 'http://localhost:3000/login'</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.512781" elapsed="0.065083"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.577962" elapsed="0.006514"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.584568" elapsed="0.010481"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.595200" level="INFO">Typing text 'owner@acme.com' into text field 'css=input[name="email"]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.595108" elapsed="0.024241"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.624650" level="INFO">Element 'css=input[name="password"]' is displayed.</msg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.619600" elapsed="0.005093"/>
+</kw>
+<msg time="2026-01-11T11:56:52.624750" level="INFO">${password_exists} = True</msg>
+<var>${password_exists}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.619450" elapsed="0.005310"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${password_exists} and "${password}" != "${EMPTY}"</arg>
+<arg>Input Text</arg>
+<arg>${PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.624822" elapsed="0.000432"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:56:52.625363" level="INFO">Clicking button 'css=button[type="submit"]'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-11T11:56:52.625296" elapsed="0.023917"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:57:03.898235" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectionResetError(54, 'Connection reset by peer')': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.901782" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.903415" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.904263" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<arg>dashboard</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="FAIL" start="2026-01-11T11:56:52.649339" elapsed="11.255200">Execution terminated by signal</status>
+</kw>
+<arg>${CONTROL_OWNER_EMAIL}</arg>
+<doc>Logs in with provided credentials</doc>
+<status status="FAIL" start="2026-01-11T11:56:52.509221" elapsed="11.395505">Execution terminated by signal</status>
+</kw>
+<var>${status}</var>
+<arg>Login To GRC</arg>
+<arg>${CONTROL_OWNER_EMAIL}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="FAIL" start="2026-01-11T11:56:52.509043" elapsed="11.395732">Execution terminated by signal</status>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>Logout From GRC</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" start="2026-01-11T11:57:03.904903" elapsed="0.000023"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:57:03.907533" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.908841" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.909551" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.911015" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.911758" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.914417" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.915321" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<msg time="2026-01-11T11:57:03.915460" level="FAIL">MaxRetryError: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.906007" elapsed="0.026052">MaxRetryError: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</status>
+</kw>
+<doc>Takes a screenshot when a test fails</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.905782" elapsed="0.026390">MaxRetryError: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</status>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.905548" elapsed="0.026660">MaxRetryError: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</status>
+</kw>
+<doc>Tests login with different user roles</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-11T11:56:41.906115" elapsed="22.026157">Execution terminated by signal
+
+Also teardown failed:
+MaxRetryError: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</status>
+</test>
+<test id="s1-s1-s1-t6" name="TC-AUTH-006: Verify Session Persists On Page Refresh" line="67">
+<doc>Tests that user session persists after page refresh</doc>
+<tag>authentication</tag>
+<tag>robot:exit</tag>
+<tag>session</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.932411" elapsed="0.000192">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t7" name="TC-AUTH-007: Verify Session Persists Across Modules" line="77">
+<doc>Tests that user session persists when navigating between modules</doc>
+<tag>authentication</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>session</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.932683" elapsed="0.000162">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t8" name="TC-AUTH-008: Successful Logout" line="94">
+<doc>Tests successful logout functionality</doc>
+<tag>authentication</tag>
+<tag>critical</tag>
+<tag>logout</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.932928" elapsed="0.000131">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t9" name="TC-AUTH-009: Cannot Access Protected Pages After Logout" line="103">
+<doc>Tests that protected pages are not accessible after logout</doc>
+<tag>authentication</tag>
+<tag>logout</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.933133" elapsed="0.000149">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t10" name="TC-AUTH-010: Verify Signup Page Loads Correctly" line="118">
+<doc>Verifies the signup page loads with all required elements</doc>
+<tag>authentication</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.933357" elapsed="0.000145">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t11" name="TC-AUTH-011: Navigate From Login To Signup" line="128">
+<doc>Tests navigation from login page to signup page</doc>
+<tag>authentication</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.933582" elapsed="0.000139">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t12" name="TC-AUTH-012: Signup Fails With Missing Required Fields" line="137">
+<doc>Tests that signup fails when required fields are empty</doc>
+<tag>authentication</tag>
+<tag>negative</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<tag>validation</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.933843" elapsed="0.000179">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t13" name="TC-AUTH-013: Signup Fails With Invalid Email Format" line="147">
+<doc>Tests that signup fails with invalid email format</doc>
+<tag>authentication</tag>
+<tag>negative</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<tag>validation</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.934167" elapsed="0.000186">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t14" name="TC-AUTH-014: Signup Fails With Duplicate Email" line="160">
+<doc>Tests that signup fails when email already exists</doc>
+<tag>authentication</tag>
+<tag>negative</tag>
+<tag>robot:exit</tag>
+<tag>signup</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.934446" elapsed="0.000145">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t15" name="TC-AUTH-015: Verify Login Button Is Disabled During Submission" line="176">
+<doc>Tests that login button shows loading state during submission</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.934672" elapsed="0.000198">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t16" name="TC-AUTH-016: Verify Password Field Is Masked" line="188">
+<doc>Tests that password field properly masks input</doc>
+<tag>authentication</tag>
+<tag>login</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.934965" elapsed="0.000154">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t17" name="TC-AUTH-017: Verify Login Page Has Proper Branding" line="196">
+<doc>Tests that login page displays proper branding</doc>
+<tag>authentication</tag>
+<tag>branding</tag>
+<tag>login</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.935206" elapsed="0.000260">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t18" name="TC-AUTH-018: Verify Protected Routes Require Authentication" line="206">
+<doc>Tests that protected routes require authentication</doc>
+<tag>authentication</tag>
+<tag>critical</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.935583" elapsed="0.000557">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t19" name="TC-AUTH-019: Verify Cookie Is Set After Login" line="217">
+<doc>Tests that authentication cookie is set after login</doc>
+<tag>authentication</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<tag>session</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.936281" elapsed="0.000160">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s1-s1-t20" name="TC-AUTH-020: Verify Cookie Is Cleared After Logout" line="226">
+<doc>Tests that authentication cookie is cleared after logout</doc>
+<tag>authentication</tag>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<tag>session</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.936524" elapsed="0.000139">Test execution stopped due to a fatal error.</status>
+</test>
+<kw name="Close GRC Application" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<msg time="2026-01-11T11:57:03.937935" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1</msg>
+<msg time="2026-01-11T11:57:03.938495" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1</msg>
+<msg time="2026-01-11T11:57:03.939126" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1</msg>
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-01-11T11:57:03.937047" elapsed="0.002665"/>
+</kw>
+<doc>Closes all browser windows</doc>
+<status status="PASS" start="2026-01-11T11:57:03.936944" elapsed="0.002816"/>
+</kw>
+<doc>Authentication Tests for GRC Platform
+Tests login, logout, signup, and session management functionality</doc>
+<status status="FAIL" start="2026-01-11T11:56:27.102130" elapsed="36.837652"/>
+</suite>
+<status status="FAIL" start="2026-01-11T11:56:27.101720" elapsed="36.838461"/>
+</suite>
+<suite id="s1-s2" name="Modules" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules">
+<suite id="s1-s2-s1" name="Additional Modules Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/additional_modules_tests.robot">
+<test id="s1-s2-s1-t1" name="TC-VLT-001: Verify Vault Page Loads Successfully" line="20">
+<doc>Tests that vault page loads correctly</doc>
+<tag>critical</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>vault</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.940614" elapsed="0.000133">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t2" name="TC-VLT-002: Verify Vault Page URL Is Correct" line="27">
+<doc>Verifies the vault page URL</doc>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>vault</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.940811" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t3" name="TC-VLT-003: Verify Vault Document List" line="33">
+<doc>Tests that vault documents are listed</doc>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<tag>vault</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.940979" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t4" name="TC-VLT-004: Verify Vault Document Upload" line="42">
+<doc>Tests that documents can be uploaded to vault</doc>
+<tag>robot:exit</tag>
+<tag>upload</tag>
+<tag>vault</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.941147" elapsed="0.000109">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t5" name="TC-VLT-005: Verify Vault Document Categories" line="50">
+<doc>Tests that vault has document categories</doc>
+<tag>categories</tag>
+<tag>robot:exit</tag>
+<tag>vault</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.941313" elapsed="0.000110">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t6" name="TC-VLT-006: Verify Vault Document Sharing" line="59">
+<doc>Tests that documents can be shared</doc>
+<tag>robot:exit</tag>
+<tag>sharing</tag>
+<tag>vault</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.941478" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t7" name="TC-ORG-001: Verify Organization Page Loads Successfully" line="70">
+<doc>Tests that organization page loads correctly</doc>
+<tag>critical</tag>
+<tag>organization</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.941672" elapsed="0.000147">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t8" name="TC-ORG-002: Verify Organization Page URL Is Correct" line="77">
+<doc>Verifies the organization page URL</doc>
+<tag>organization</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.941886" elapsed="0.000121">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t9" name="TC-ORG-003: Verify Organization Profile Section" line="83">
+<doc>Tests that organization profile is displayed</doc>
+<tag>organization</tag>
+<tag>profile</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.942075" elapsed="0.000118">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t10" name="TC-ORG-004: Verify Organization Users Section" line="91">
+<doc>Tests that organization users section exists</doc>
+<tag>organization</tag>
+<tag>robot:exit</tag>
+<tag>users</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.942251" elapsed="0.000113">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t11" name="TC-ORG-005: Verify Add User Button" line="99">
+<doc>Tests that users can be added</doc>
+<tag>create</tag>
+<tag>organization</tag>
+<tag>robot:exit</tag>
+<tag>users</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.942420" elapsed="0.000101">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t12" name="TC-DPDP-001: Verify DPDP Page Loads Successfully" line="110">
+<doc>Tests that DPDP compliance page loads correctly</doc>
+<tag>critical</tag>
+<tag>dpdp</tag>
+<tag>india</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.942592" elapsed="0.000120">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t13" name="TC-DPDP-002: Verify DPDP Page URL Is Correct" line="117">
+<doc>Verifies the DPDP page URL</doc>
+<tag>dpdp</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.942770" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t14" name="TC-DPDP-003: Verify DPDP Compliance Dashboard" line="123">
+<doc>Tests that DPDP compliance dashboard is displayed</doc>
+<tag>dashboard</tag>
+<tag>dpdp</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.942929" elapsed="0.000116">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t15" name="TC-DPDP-004: Verify DSR Requests Section" line="131">
+<doc>Tests that Data Subject Request section exists</doc>
+<tag>dpdp</tag>
+<tag>dsr</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.943106" elapsed="0.000112">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t16" name="TC-DPDP-005: Verify Consent Management Section" line="139">
+<doc>Tests that consent management section exists</doc>
+<tag>consent</tag>
+<tag>dpdp</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.943275" elapsed="0.000112">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t17" name="TC-DPDP-006: Verify Data Processing Activities" line="147">
+<doc>Tests that data processing activities are shown</doc>
+<tag>dpdp</tag>
+<tag>processing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.943444" elapsed="0.000110">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t18" name="TC-TRUST-001: Verify Trust Center Page Loads Successfully" line="158">
+<doc>Tests that trust center page loads correctly</doc>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>trust</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.943609" elapsed="0.000116">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t19" name="TC-TRUST-002: Verify Trust Center URL Is Correct" line="165">
+<doc>Verifies the trust center page URL</doc>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>trust</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.943785" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t20" name="TC-TRUST-003: Verify Trust Center Security Section" line="171">
+<doc>Tests that security information is displayed</doc>
+<tag>robot:exit</tag>
+<tag>security</tag>
+<tag>trust</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.943947" elapsed="0.000112">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t21" name="TC-TRUST-004: Verify Trust Center Compliance Section" line="179">
+<doc>Tests that compliance information is displayed</doc>
+<tag>compliance</tag>
+<tag>robot:exit</tag>
+<tag>trust</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.944115" elapsed="0.000171">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t22" name="TC-WIZ-001: Verify Wizard Page Loads Successfully" line="190">
+<doc>Tests that compliance wizard loads correctly</doc>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>wizard</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.944365" elapsed="0.000134">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t23" name="TC-WIZ-002: Verify Wizard Page URL Is Correct" line="197">
+<doc>Verifies the wizard page URL</doc>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>wizard</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.944562" elapsed="0.000169">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t24" name="TC-WIZ-003: Verify Wizard Steps Display" line="203">
+<doc>Tests that wizard steps are displayed</doc>
+<tag>robot:exit</tag>
+<tag>steps</tag>
+<tag>wizard</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.944798" elapsed="0.000115">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t25" name="TC-WIZ-004: Verify Wizard Framework Selection" line="211">
+<doc>Tests that frameworks can be selected in wizard</doc>
+<tag>framework</tag>
+<tag>robot:exit</tag>
+<tag>wizard</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.944970" elapsed="0.000118">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t26" name="TC-WIZ-005: Verify Wizard Next Button" line="219">
+<doc>Tests that wizard has navigation buttons</doc>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>wizard</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.945148" elapsed="0.000118">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t27" name="TC-CLOUD-001: Verify Cloud Security Page Loads Successfully" line="230">
+<doc>Tests that cloud security page loads correctly</doc>
+<tag>cloud</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.945325" elapsed="0.000122">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t28" name="TC-CLOUD-002: Verify Cloud Security URL Is Correct" line="237">
+<doc>Verifies the cloud security page URL</doc>
+<tag>cloud</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.945506" elapsed="0.000160">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t29" name="TC-CLOUD-003: Verify Cloud Posture Display" line="243">
+<doc>Tests that cloud security posture is displayed</doc>
+<tag>cloud</tag>
+<tag>posture</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.945738" elapsed="0.000126">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t30" name="TC-TEST-001: Verify Tests Page Loads Successfully" line="254">
+<doc>Tests that automated tests page loads correctly</doc>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>tests</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.945927" elapsed="0.000119">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t31" name="TC-TEST-002: Verify Tests Page URL Is Correct" line="261">
+<doc>Verifies the tests page URL</doc>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>tests</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.946102" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t32" name="TC-TEST-003: Verify Test List Display" line="267">
+<doc>Tests that automated tests are listed</doc>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<tag>tests</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.946265" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t33" name="TC-TEST-004: Verify Test Status Indicators" line="275">
+<doc>Tests that test status is displayed</doc>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<tag>tests</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.946423" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s1-t34" name="TC-TEST-005: Verify Run Test Button" line="284">
+<doc>Tests that tests can be manually run</doc>
+<tag>robot:exit</tag>
+<tag>run</tag>
+<tag>tests</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.946580" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Additional Modules Tests for GRC Platform
+Tests Vault, Organization, DPDP, Trust Center, and other modules</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.940467" elapsed="0.006320"/>
+</suite>
+<suite id="s1-s2-s2" name="Audits Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/audits_tests.robot">
+<test id="s1-s2-s2-t1" name="TC-AUD-001: Verify Audits Page Loads Successfully" line="20">
+<doc>Tests that audits page loads correctly</doc>
+<tag>audits</tag>
+<tag>critical</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.947171" elapsed="0.000118">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t2" name="TC-AUD-002: Verify Audits Page URL Is Correct" line="28">
+<doc>Verifies the audits page URL</doc>
+<tag>audits</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.947349" elapsed="0.000114">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t3" name="TC-AUD-003: Verify Audits Page Has Title" line="34">
+<doc>Tests that audits page displays a title</doc>
+<tag>audits</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.947548" elapsed="0.000114">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t4" name="TC-AUD-004: Verify Internal Audits Tab/Section" line="45">
+<doc>Tests that internal audits section exists</doc>
+<tag>audits</tag>
+<tag>internal</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.947720" elapsed="0.000115">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t5" name="TC-AUD-005: Verify Navigate To Internal Audits" line="53">
+<doc>Tests navigation to internal audits page</doc>
+<tag>audits</tag>
+<tag>internal</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.947893" elapsed="0.000112">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t6" name="TC-AUD-006: Verify Internal Audit List Is Displayed" line="60">
+<doc>Tests that internal audits are listed</doc>
+<tag>audits</tag>
+<tag>internal</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.948062" elapsed="0.000112">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t7" name="TC-AUD-007: Verify Create Internal Audit Button" line="69">
+<doc>Tests that create internal audit button exists</doc>
+<tag>audits</tag>
+<tag>create</tag>
+<tag>internal</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.948232" elapsed="0.000117">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t8" name="TC-AUD-008: Verify External Audits Tab/Section" line="80">
+<doc>Tests that external audits section exists</doc>
+<tag>audits</tag>
+<tag>external</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.948405" elapsed="0.000109">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t9" name="TC-AUD-009: Verify Navigate To External Audits" line="88">
+<doc>Tests navigation to external audits page</doc>
+<tag>audits</tag>
+<tag>external</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.948574" elapsed="0.000115">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t10" name="TC-AUD-010: Verify External Audit List Is Displayed" line="95">
+<doc>Tests that external audits are listed</doc>
+<tag>audits</tag>
+<tag>external</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.948745" elapsed="0.000119">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t11" name="TC-AUD-011: Verify Create External Audit Button" line="104">
+<doc>Tests that create external audit button exists</doc>
+<tag>audits</tag>
+<tag>create</tag>
+<tag>external</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.948921" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t12" name="TC-AUD-012: Verify Audit Status Display" line="115">
+<doc>Tests that audit status is displayed</doc>
+<tag>audits</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.949088" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t13" name="TC-AUD-013: Verify Audit Status Values" line="123">
+<doc>Tests that valid audit status values exist</doc>
+<tag>audits</tag>
+<tag>data</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.949251" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t14" name="TC-AUD-014: Verify Audit Status Update" line="134">
+<doc>Tests that audit status can be updated</doc>
+<tag>audits</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.949414" elapsed="0.000103">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t15" name="TC-AUD-015: Verify Audit Type Display" line="145">
+<doc>Tests that audit type is displayed</doc>
+<tag>audits</tag>
+<tag>robot:exit</tag>
+<tag>type</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.949574" elapsed="0.000142">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t16" name="TC-AUD-016: Verify Audit Execution Type" line="153">
+<doc>Tests that audit execution type (manual/automated) is shown</doc>
+<tag>audits</tag>
+<tag>execution</tag>
+<tag>robot:exit</tag>
+<tag>type</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.949801" elapsed="0.000177">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t17" name="TC-AUD-017: Verify Audit Start Date" line="164">
+<doc>Tests that audit start date is displayed</doc>
+<tag>audits</tag>
+<tag>dates</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.950216" elapsed="0.004729">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t18" name="TC-AUD-018: Verify Audit End Date" line="172">
+<doc>Tests that audit end date is displayed</doc>
+<tag>audits</tag>
+<tag>dates</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.955015" elapsed="0.000108">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t19" name="TC-AUD-019: Verify Audit Findings Section" line="183">
+<doc>Tests that audit findings are accessible</doc>
+<tag>audits</tag>
+<tag>findings</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.955182" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t20" name="TC-AUD-020: Verify Non-Conformance Tracking" line="191">
+<doc>Tests that non-conformances can be tracked</doc>
+<tag>audits</tag>
+<tag>findings</tag>
+<tag>nonconformance</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.955342" elapsed="0.000108">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t21" name="TC-AUD-021: Verify Auditor Assignment" line="202">
+<doc>Tests that auditor can be assigned</doc>
+<tag>assignment</tag>
+<tag>audits</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.955507" elapsed="0.000105">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t22" name="TC-AUD-022: Verify Audit Firm Field" line="210">
+<doc>Tests that external audit firm can be specified</doc>
+<tag>assignment</tag>
+<tag>audits</tag>
+<tag>external</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.955667" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t23" name="TC-AUD-023: Verify Audit Evidence Link" line="221">
+<doc>Tests that audit is linked to evidence</doc>
+<tag>audits</tag>
+<tag>evidence</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.955827" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t24" name="TC-AUD-024: Verify Audit Control Coverage" line="229">
+<doc>Tests that audit shows control coverage</doc>
+<tag>audits</tag>
+<tag>controls</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.955982" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s2-t25" name="TC-AUD-025: Verify Audit Report Generation" line="240">
+<doc>Tests that audit report can be generated</doc>
+<tag>audits</tag>
+<tag>report</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.956150" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Audits Module Tests for GRC Platform
+Tests internal audits, external audits, and audit management</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.947004" elapsed="0.009355"/>
+</suite>
+<suite id="s1-s2-s3" name="Controls Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/controls_tests.robot">
+<test id="s1-s2-s3-t1" name="TC-CTRL-001: Verify Controls Page Loads Successfully" line="20">
+<doc>Tests that controls page loads correctly</doc>
+<tag>controls</tag>
+<tag>critical</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.956699" elapsed="0.000114">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t2" name="TC-CTRL-002: Verify Controls Page URL Is Correct" line="28">
+<doc>Verifies the controls page URL</doc>
+<tag>controls</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.956868" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t3" name="TC-CTRL-003: Verify Controls Page Has Title" line="34">
+<doc>Tests that controls page displays a title</doc>
+<tag>controls</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.957025" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t4" name="TC-CTRL-004: Verify Controls Table Is Displayed" line="45">
+<doc>Tests that controls are displayed in a table</doc>
+<tag>controls</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<tag>table</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.957186" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t5" name="TC-CTRL-005: Verify Controls Table Has Headers" line="54">
+<doc>Tests that controls table has proper headers</doc>
+<tag>controls</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<tag>table</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.957352" elapsed="0.000110">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t6" name="TC-CTRL-006: Verify Controls Show ID Column" line="63">
+<doc>Tests that control ID is displayed</doc>
+<tag>controls</tag>
+<tag>data</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.957517" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t7" name="TC-CTRL-007: Verify Controls Show Status Column" line="72">
+<doc>Tests that control status is displayed</doc>
+<tag>controls</tag>
+<tag>data</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.957673" elapsed="0.000105">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t8" name="TC-CTRL-008: Verify Controls Show Framework Column" line="81">
+<doc>Tests that framework association is displayed</doc>
+<tag>controls</tag>
+<tag>data</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.957832" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t9" name="TC-CTRL-009: Verify Add Control Button Exists" line="93">
+<doc>Tests that add control button is present</doc>
+<tag>controls</tag>
+<tag>create</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.957996" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t10" name="TC-CTRL-010: Verify Add Control Modal Opens" line="101">
+<doc>Tests that clicking add opens control creation form</doc>
+<tag>controls</tag>
+<tag>create</tag>
+<tag>modal</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.958154" elapsed="0.000108">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s3-t11" name="TC-CTRL-011: Verify Control Form Has Required Fields" line="109">
+<doc>Tests that control creation form has all required fields</doc>
+<tag>controls</tag>
+<tag>create</tag>
+<tag>form</tag>
+<tag>robot:exit</tag>
+<tag>validation</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.958317" elapsed="0.000120">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Controls Module Tests for GRC Platform
+Tests control listing, creation, status management, and evidence linking</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.956543" elapsed="0.001973"/>
+</suite>
+<suite id="s1-s2-s4" name="Dashboard Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/dashboard_tests.robot">
+<test id="s1-s2-s4-t1" name="TC-DASH-001: Verify Dashboard Page Loads Successfully" line="20">
+<doc>Tests that dashboard page loads with all key elements</doc>
+<tag>critical</tag>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.959074" elapsed="0.000154">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t2" name="TC-DASH-002: Verify Dashboard URL Is Correct" line="28">
+<doc>Verifies the dashboard URL is correct</doc>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.959295" elapsed="0.000113">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t3" name="TC-DASH-003: Verify Dashboard Displays User Name" line="34">
+<doc>Tests that dashboard shows the logged-in user's name</doc>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>user</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.959470" elapsed="0.000114">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t4" name="TC-DASH-004: Verify Compliance Score Widget Exists" line="45">
+<doc>Tests that compliance score widget is displayed</doc>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>widgets</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.959637" elapsed="0.000115">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t5" name="TC-DASH-005: Verify Risk Overview Widget Exists" line="54">
+<doc>Tests that risk overview widget is displayed</doc>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>widgets</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.959906" elapsed="0.000116">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t6" name="TC-DASH-006: Verify Dashboard Has Metrics Cards" line="63">
+<doc>Tests that dashboard displays metrics cards</doc>
+<tag>dashboard</tag>
+<tag>metrics</tag>
+<tag>robot:exit</tag>
+<tag>widgets</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.960084" elapsed="0.000113">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t7" name="TC-DASH-007: Verify Activity Log Widget Exists" line="72">
+<doc>Tests that activity/audit log widget is displayed</doc>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>widgets</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.960251" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t8" name="TC-DASH-008: Verify Framework Progress Widget Exists" line="80">
+<doc>Tests that framework progress widget is displayed</doc>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>widgets</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.960417" elapsed="0.000112">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t9" name="TC-DASH-009: Verify Quick Links Navigate Correctly" line="91">
+<doc>Tests that dashboard quick links work</doc>
+<tag>dashboard</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.960581" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t10" name="TC-DASH-010: Verify Sidebar Navigation From Dashboard" line="99">
+<doc>Tests navigation to all modules from dashboard sidebar</doc>
+<tag>dashboard</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>sidebar</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.960750" elapsed="0.000122">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t11" name="TC-DASH-011: Verify Dashboard Cards Are Clickable" line="111">
+<doc>Tests that dashboard metric cards are interactive</doc>
+<tag>dashboard</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.960930" elapsed="0.000119">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t12" name="TC-DASH-012: Verify Dashboard Loads Real-Time Data" line="121">
+<doc>Tests that dashboard displays current data</doc>
+<tag>dashboard</tag>
+<tag>data</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.961106" elapsed="0.000109">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t13" name="TC-DASH-013: Verify Dashboard Metrics Are Numeric" line="131">
+<doc>Tests that dashboard metrics display numbers</doc>
+<tag>dashboard</tag>
+<tag>data</tag>
+<tag>robot:exit</tag>
+<tag>validation</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.961272" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t14" name="TC-DASH-014: Verify Dashboard Shows Control Status Distribution" line="140">
+<doc>Tests that dashboard shows control status breakdown</doc>
+<tag>controls</tag>
+<tag>dashboard</tag>
+<tag>data</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.961437" elapsed="0.000125">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t15" name="TC-DASH-015: Verify Dashboard Responsive Layout" line="151">
+<doc>Tests dashboard responsive design</doc>
+<tag>dashboard</tag>
+<tag>responsive</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.961618" elapsed="0.000105">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t16" name="TC-DASH-016: Verify Dashboard Uses Proper Color Scheme" line="163">
+<doc>Tests that dashboard uses the branded color scheme</doc>
+<tag>branding</tag>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.961779" elapsed="0.000113">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t17" name="TC-DASH-017: Verify Dashboard Has Proper Spacing" line="171">
+<doc>Tests that dashboard elements are properly spaced</doc>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.961947" elapsed="0.000110">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t18" name="TC-DASH-018: Verify Dashboard Refreshes Data" line="183">
+<doc>Tests that dashboard data can be refreshed</doc>
+<tag>dashboard</tag>
+<tag>refresh</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.962112" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t19" name="TC-DASH-019: Verify Dashboard Data After Navigation" line="193">
+<doc>Tests that dashboard data persists after navigation</doc>
+<tag>dashboard</tag>
+<tag>data</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.962275" elapsed="0.000117">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s4-t20" name="TC-DASH-020: Verify Export Button Exists On Dashboard" line="206">
+<doc>Tests that export functionality exists on dashboard</doc>
+<tag>dashboard</tag>
+<tag>export</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.962448" elapsed="0.000113">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Dashboard Module Tests for GRC Platform
+Tests dashboard widgets, metrics, navigation, and functionality</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.958680" elapsed="0.003980"/>
+</suite>
+<suite id="s1-s2-s5" name="Evidence Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/evidence_tests.robot">
+<test id="s1-s2-s5-t1" name="TC-EVD-001: Verify Evidence Page Loads Successfully" line="20">
+<doc>Tests that evidence page loads correctly</doc>
+<tag>critical</tag>
+<tag>evidence</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.963005" elapsed="0.000119">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t2" name="TC-EVD-002: Verify Evidence Page URL Is Correct" line="27">
+<doc>Verifies the evidence page URL</doc>
+<tag>evidence</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.963184" elapsed="0.000101">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t3" name="TC-EVD-003: Verify Evidence Page Has Title" line="33">
+<doc>Tests that evidence page displays a title</doc>
+<tag>evidence</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.963339" elapsed="0.000103">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t4" name="TC-EVD-004: Verify Evidence List Is Displayed" line="44">
+<doc>Tests that evidence items are listed</doc>
+<tag>evidence</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.963498" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t5" name="TC-EVD-005: Verify Evidence Title Column" line="53">
+<doc>Tests that evidence title is displayed</doc>
+<tag>data</tag>
+<tag>evidence</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.963658" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t6" name="TC-EVD-006: Verify Evidence Status Column" line="61">
+<doc>Tests that evidence status is displayed</doc>
+<tag>data</tag>
+<tag>evidence</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.963812" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t7" name="TC-EVD-007: Verify Evidence Control Link Column" line="69">
+<doc>Tests that evidence shows linked control</doc>
+<tag>controls</tag>
+<tag>evidence</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.963971" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t8" name="TC-EVD-008: Verify Upload Evidence Button Exists" line="80">
+<doc>Tests that upload evidence button is present</doc>
+<tag>evidence</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<tag>upload</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.964136" elapsed="0.000112">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t9" name="TC-EVD-009: Verify Upload Evidence Modal Opens" line="88">
+<doc>Tests that clicking upload opens modal/form</doc>
+<tag>evidence</tag>
+<tag>modal</tag>
+<tag>robot:exit</tag>
+<tag>upload</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.964304" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s5-t10" name="TC-EVD-010: Verify Upload Form Has File Input" line="96">
+<doc>Tests that upload form has file input field</doc>
+<tag>evidence</tag>
+<tag>form</tag>
+<tag>robot:exit</tag>
+<tag>upload</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.964466" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Evidence Module Tests for GRC Platform
+Tests evidence upload, review, and approval workflow</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.962850" elapsed="0.001801"/>
+</suite>
+<suite id="s1-s2-s6" name="Frameworks Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/frameworks_tests.robot">
+<test id="s1-s2-s6-t1" name="TC-FW-001: Verify Frameworks Page Loads Successfully" line="20">
+<doc>Tests that frameworks page loads correctly</doc>
+<tag>critical</tag>
+<tag>frameworks</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.964963" elapsed="0.000119">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t2" name="TC-FW-002: Verify Frameworks Page URL Is Correct" line="28">
+<doc>Verifies the frameworks page URL</doc>
+<tag>frameworks</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.965139" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t3" name="TC-FW-003: Verify Frameworks Page Has Title" line="34">
+<doc>Tests that frameworks page displays a title</doc>
+<tag>frameworks</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.965303" elapsed="0.000110">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t4" name="TC-FW-004: Verify Frameworks Are Listed" line="43">
+<doc>Tests that frameworks are displayed on the page</doc>
+<tag>frameworks</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.965466" elapsed="0.000103">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t5" name="TC-FW-005: Verify Common Frameworks Are Available" line="51">
+<doc>Tests that common frameworks like ISO 27001, SOC 2 are listed</doc>
+<tag>data</tag>
+<tag>frameworks</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.965620" elapsed="0.000115">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t6" name="TC-FW-006: Verify Framework Cards Display Key Information" line="62">
+<doc>Tests that framework cards show essential information</doc>
+<tag>frameworks</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.965791" elapsed="0.000117">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t7" name="TC-FW-007: Verify Framework Details Page Opens" line="74">
+<doc>Tests that clicking a framework opens its details</doc>
+<tag>details</tag>
+<tag>frameworks</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.965964" elapsed="0.000113">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t8" name="TC-FW-008: Verify Framework Details Shows Control Count" line="86">
+<doc>Tests that framework details show number of controls</doc>
+<tag>data</tag>
+<tag>details</tag>
+<tag>frameworks</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.966133" elapsed="0.000113">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t9" name="TC-FW-009: Verify Framework Details Shows Compliance Status" line="96">
+<doc>Tests that framework shows compliance progress/status</doc>
+<tag>data</tag>
+<tag>details</tag>
+<tag>frameworks</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.966301" elapsed="0.000117">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t10" name="TC-FW-010: Verify Add Framework Button Exists" line="108">
+<doc>Tests that add framework button is present</doc>
+<tag>create</tag>
+<tag>frameworks</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.966473" elapsed="0.000109">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t11" name="TC-FW-011: Verify Add Framework Modal Opens" line="116">
+<doc>Tests that clicking add opens a modal/form</doc>
+<tag>create</tag>
+<tag>frameworks</tag>
+<tag>modal</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.966637" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s6-t12" name="TC-FW-012: Verify Framework Creation Form Has Required Fields" line="124">
+<doc>Tests that framework creation form has all required fields</doc>
+<tag>create</tag>
+<tag>form</tag>
+<tag>frameworks</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.966797" elapsed="0.000120">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Frameworks Module Tests for GRC Platform
+Tests framework listing, creation, viewing, and management</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.964810" elapsed="0.002185"/>
+</suite>
+<suite id="s1-s2-s7" name="Integrations Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/integrations_tests.robot">
+<test id="s1-s2-s7-t1" name="TC-INT-001: Verify Integrations Page Loads Successfully" line="20">
+<doc>Tests that integrations page loads correctly</doc>
+<tag>critical</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.967296" elapsed="0.000114">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t2" name="TC-INT-002: Verify Integrations Page URL Is Correct" line="27">
+<doc>Verifies the integrations page URL</doc>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.967464" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t3" name="TC-INT-003: Verify Integrations Page Has Title" line="33">
+<doc>Tests that integrations page displays a title</doc>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.967622" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t4" name="TC-INT-004: Verify Cloud Providers Category" line="44">
+<doc>Tests that cloud providers section exists</doc>
+<tag>category</tag>
+<tag>cloud</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.967781" elapsed="0.000103">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t5" name="TC-INT-005: Verify Identity Providers Category" line="52">
+<doc>Tests that identity providers section exists</doc>
+<tag>category</tag>
+<tag>identity</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.967932" elapsed="0.000097">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t6" name="TC-INT-006: Verify Version Control Category" line="60">
+<doc>Tests that version control section exists</doc>
+<tag>category</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>vcs</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.968079" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t7" name="TC-INT-007: Verify Communication Tools Category" line="68">
+<doc>Tests that communication tools section exists</doc>
+<tag>category</tag>
+<tag>communication</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.968222" elapsed="0.000205">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t8" name="TC-INT-008: Verify Connect Button Exists" line="79">
+<doc>Tests that connect buttons exist for integrations</doc>
+<tag>connect</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.968507" elapsed="0.000165">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t9" name="TC-INT-009: Verify Connection Status Display" line="87">
+<doc>Tests that connection status is displayed</doc>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.968743" elapsed="0.000168">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t10" name="TC-INT-010: Verify Integration Configuration Modal" line="95">
+<doc>Tests that clicking connect opens configuration modal</doc>
+<tag>configure</tag>
+<tag>integrations</tag>
+<tag>modal</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.968978" elapsed="0.000105">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t11" name="TC-INT-011: Verify Connected Status Indicator" line="107">
+<doc>Tests that connected integrations have visual indicator</doc>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.969142" elapsed="0.000110">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t12" name="TC-INT-012: Verify Disconnected Status Indicator" line="115">
+<doc>Tests that disconnected integrations have visual indicator</doc>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.969303" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t13" name="TC-INT-013: Verify Error Status Indicator" line="123">
+<doc>Tests that errored integrations have visual indicator</doc>
+<tag>error</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.969458" elapsed="0.000097">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t14" name="TC-INT-014: Verify Last Sync Time Display" line="134">
+<doc>Tests that last sync time is displayed</doc>
+<tag>data</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>sync</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.969603" elapsed="0.000092">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t15" name="TC-INT-015: Verify Manual Sync Button" line="142">
+<doc>Tests that manual sync button exists</doc>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>sync</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.969746" elapsed="0.000090">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t16" name="TC-INT-016: Verify Disconnect Button Exists" line="153">
+<doc>Tests that disconnect button exists</doc>
+<tag>disconnect</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.969887" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t17" name="TC-INT-017: Verify AWS Integration Card" line="164">
+<doc>Tests that AWS integration option exists</doc>
+<tag>aws</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.970085" elapsed="0.000131">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t18" name="TC-INT-018: Verify Azure Integration Card" line="172">
+<doc>Tests that Azure integration option exists</doc>
+<tag>azure</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.970274" elapsed="0.000109">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t19" name="TC-INT-019: Verify GCP Integration Card" line="180">
+<doc>Tests that GCP integration option exists</doc>
+<tag>gcp</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.970440" elapsed="0.000530">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t20" name="TC-INT-020: Verify Slack Integration Card" line="188">
+<doc>Tests that Slack integration option exists</doc>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<tag>slack</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.971031" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t21" name="TC-INT-021: Verify Jira Integration Card" line="196">
+<doc>Tests that Jira integration option exists</doc>
+<tag>integrations</tag>
+<tag>jira</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.971198" elapsed="0.000105">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s7-t22" name="TC-INT-022: Verify GitHub Integration Card" line="204">
+<doc>Tests that GitHub integration option exists</doc>
+<tag>github</tag>
+<tag>integrations</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.971356" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Integrations Module Tests for GRC Platform
+Tests third-party integrations, connection status, and sync</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.967162" elapsed="0.004395"/>
+</suite>
+<suite id="s1-s2-s8" name="Policies Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/policies_tests.robot">
+<test id="s1-s2-s8-t1" name="TC-POL-001: Verify Policies Page Loads Successfully" line="20">
+<doc>Tests that policies page loads correctly</doc>
+<tag>critical</tag>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.971886" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t2" name="TC-POL-002: Verify Policies Page URL Is Correct" line="27">
+<doc>Verifies the policies page URL</doc>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.972051" elapsed="0.000101">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t3" name="TC-POL-003: Verify Policies Page Has Title" line="33">
+<doc>Tests that policies page displays a title</doc>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.972204" elapsed="0.000103">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t4" name="TC-POL-004: Verify Policy List Is Displayed" line="44">
+<doc>Tests that policies are listed</doc>
+<tag>listing</tag>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.972360" elapsed="0.000099">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t5" name="TC-POL-005: Verify Policy Name Column" line="53">
+<doc>Tests that policy name is displayed</doc>
+<tag>data</tag>
+<tag>listing</tag>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.972512" elapsed="0.000098">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t6" name="TC-POL-006: Verify Policy Status Column" line="61">
+<doc>Tests that policy status is displayed</doc>
+<tag>data</tag>
+<tag>listing</tag>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.972669" elapsed="0.000103">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t7" name="TC-POL-007: Verify Policy Version Column" line="69">
+<doc>Tests that policy version is displayed</doc>
+<tag>listing</tag>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<tag>versioning</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.972828" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t8" name="TC-POL-008: Verify Add Policy Button Exists" line="80">
+<doc>Tests that add policy button is present</doc>
+<tag>create</tag>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.972984" elapsed="0.000105">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t9" name="TC-POL-009: Verify Add Policy Modal Opens" line="88">
+<doc>Tests that clicking add opens policy creation form</doc>
+<tag>create</tag>
+<tag>modal</tag>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.973143" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s8-t10" name="TC-POL-010: Verify Policy Form Has Required Fields" line="96">
+<doc>Tests that policy creation form has all required fields</doc>
+<tag>create</tag>
+<tag>form</tag>
+<tag>policies</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.973302" elapsed="0.000114">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Policies Module Tests for GRC Platform
+Tests policy management, versioning, and approval workflow</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.971741" elapsed="0.001753"/>
+</suite>
+<suite id="s1-s2-s9" name="Risks Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/risks_tests.robot">
+<test id="s1-s2-s9-t1" name="TC-RISK-001: Verify Risks Page Loads Successfully" line="20">
+<doc>Tests that risks page loads correctly</doc>
+<tag>critical</tag>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.973876" elapsed="0.000126">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s9-t2" name="TC-RISK-002: Verify Risks Page URL Is Correct" line="28">
+<doc>Verifies the risks page URL</doc>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.974062" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s9-t3" name="TC-RISK-003: Verify Risks Page Has Title" line="34">
+<doc>Tests that risks page displays a title</doc>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.974224" elapsed="0.000104">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s9-t4" name="TC-RISK-004: Verify Risk Register Table Is Displayed" line="45">
+<doc>Tests that risk register table is displayed</doc>
+<tag>register</tag>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<tag>table</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.974384" elapsed="0.000119">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s9-t5" name="TC-RISK-005: Verify Risk Table Headers" line="54">
+<doc>Tests that risk table has proper headers</doc>
+<tag>register</tag>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<tag>table</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.974558" elapsed="0.000123">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s9-t6" name="TC-RISK-006: Verify Risk ID Column" line="64">
+<doc>Tests that risk ID is displayed</doc>
+<tag>data</tag>
+<tag>register</tag>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.974743" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s9-t7" name="TC-RISK-007: Verify Add Risk Button Exists" line="75">
+<doc>Tests that add risk button is present</doc>
+<tag>create</tag>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.974901" elapsed="0.000106">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s9-t8" name="TC-RISK-008: Verify Add Risk Modal Opens" line="83">
+<doc>Tests that clicking add opens risk creation form</doc>
+<tag>create</tag>
+<tag>modal</tag>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.975063" elapsed="0.000108">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s9-t9" name="TC-RISK-009: Verify Risk Form Has Required Fields" line="91">
+<doc>Tests that risk creation form has all required fields</doc>
+<tag>create</tag>
+<tag>form</tag>
+<tag>risks</tag>
+<tag>robot:exit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.975225" elapsed="0.000116">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Risks Module Tests for GRC Platform
+Tests risk register, risk assessment, and risk management functionality</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.973719" elapsed="0.001744"/>
+</suite>
+<suite id="s1-s2-s10" name="Ui Buttons Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/ui_buttons_tests.robot">
+<test id="s1-s2-s10-t1" name="TC-UI-NAV-001: Verify Sidebar Navigation Buttons" line="20">
+<doc>Tests all sidebar navigation buttons</doc>
+<tag>buttons</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>sidebar</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.975796" elapsed="0.000116">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t2" name="TC-UI-NAV-002: Verify Sidebar Active State" line="40">
+<doc>Tests that active navigation item is highlighted</doc>
+<tag>active</tag>
+<tag>buttons</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.975979" elapsed="0.000111">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t3" name="TC-UI-NAV-003: Verify Sidebar Collapse/Expand" line="53">
+<doc>Tests sidebar collapse and expand functionality</doc>
+<tag>buttons</tag>
+<tag>robot:exit</tag>
+<tag>sidebar</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.976142" elapsed="0.000101">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t4" name="TC-UI-BTN-001: Verify Primary Action Buttons" line="64">
+<doc>Tests primary action buttons (Add, Create, Save)</doc>
+<tag>actions</tag>
+<tag>buttons</tag>
+<tag>primary</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.976294" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t5" name="TC-UI-BTN-002: Verify Secondary Action Buttons" line="77">
+<doc>Tests secondary action buttons (Cancel, Reset)</doc>
+<tag>actions</tag>
+<tag>buttons</tag>
+<tag>robot:exit</tag>
+<tag>secondary</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.976445" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t6" name="TC-UI-BTN-003: Verify Danger Buttons" line="90">
+<doc>Tests danger/destructive action buttons (Delete, Remove)</doc>
+<tag>actions</tag>
+<tag>buttons</tag>
+<tag>danger</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.976596" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t7" name="TC-UI-BTN-004: Verify Icon Buttons" line="98">
+<doc>Tests icon-only buttons</doc>
+<tag>buttons</tag>
+<tag>icons</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.976747" elapsed="0.000085">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t8" name="TC-UI-BTN-005: Verify Button Loading States" line="105">
+<doc>Tests button loading/disabled states during operations</doc>
+<tag>buttons</tag>
+<tag>robot:exit</tag>
+<tag>states</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.976882" elapsed="0.000101">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t9" name="TC-UI-DROP-001: Verify Dropdown Menus" line="119">
+<doc>Tests dropdown menus open and close correctly</doc>
+<tag>dropdown</tag>
+<tag>menu</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.977032" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t10" name="TC-UI-DROP-002: Verify Select Options Load" line="127">
+<doc>Tests that select options are properly loaded</doc>
+<tag>dropdown</tag>
+<tag>robot:exit</tag>
+<tag>select</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.977176" elapsed="0.000097">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t11" name="TC-UI-DROP-003: Verify Filter Dropdowns" line="140">
+<doc>Tests filter dropdown functionality</doc>
+<tag>dropdown</tag>
+<tag>filter</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.977322" elapsed="0.000091">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t12" name="TC-UI-MODAL-001: Verify Modal Opens" line="151">
+<doc>Tests that modals open when triggered</doc>
+<tag>modal</tag>
+<tag>open</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.977465" elapsed="0.000090">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t13" name="TC-UI-MODAL-002: Verify Modal Close Button" line="160">
+<doc>Tests that modal close button works</doc>
+<tag>close</tag>
+<tag>modal</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.977608" elapsed="0.000093">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t14" name="TC-UI-MODAL-003: Verify Modal Overlay Click Close" line="169">
+<doc>Tests that clicking modal overlay closes modal</doc>
+<tag>modal</tag>
+<tag>overlay</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.977757" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t15" name="TC-UI-MODAL-004: Verify Modal Form Validation" line="181">
+<doc>Tests modal form validation messages</doc>
+<tag>modal</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<tag>validation</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.977914" elapsed="0.000096">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t16" name="TC-UI-TABLE-001: Verify Table Sort Buttons" line="196">
+<doc>Tests table column sort functionality</doc>
+<tag>robot:exit</tag>
+<tag>sort</tag>
+<tag>table</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.978059" elapsed="0.000093">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t17" name="TC-UI-TABLE-002: Verify Table Pagination Buttons" line="204">
+<doc>Tests table pagination buttons</doc>
+<tag>pagination</tag>
+<tag>robot:exit</tag>
+<tag>table</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.978201" elapsed="0.000101">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t18" name="TC-UI-TABLE-003: Verify Table Row Selection" line="214">
+<doc>Tests table row selection checkboxes</doc>
+<tag>robot:exit</tag>
+<tag>selection</tag>
+<tag>table</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.978351" elapsed="0.000093">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t19" name="TC-UI-TABLE-004: Verify Table Row Actions" line="222">
+<doc>Tests table row action buttons (Edit, Delete, View)</doc>
+<tag>actions</tag>
+<tag>robot:exit</tag>
+<tag>table</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.978493" elapsed="0.000098">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t20" name="TC-UI-INPUT-001: Verify Text Input Fields" line="233">
+<doc>Tests text input fields</doc>
+<tag>form</tag>
+<tag>input</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.978639" elapsed="0.000085">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t21" name="TC-UI-INPUT-002: Verify Textarea Fields" line="245">
+<doc>Tests textarea fields</doc>
+<tag>form</tag>
+<tag>robot:exit</tag>
+<tag>textarea</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.978773" elapsed="0.000083">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t22" name="TC-UI-INPUT-003: Verify File Upload Inputs" line="257">
+<doc>Tests file upload input fields</doc>
+<tag>form</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<tag>upload</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.978904" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t23" name="TC-UI-INPUT-004: Verify Date Picker Inputs" line="270">
+<doc>Tests date picker input fields</doc>
+<tag>datepicker</tag>
+<tag>form</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.979060" elapsed="0.000088">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t24" name="TC-UI-NOTIF-001: Verify Success Notifications" line="281">
+<doc>Tests success notification display</doc>
+<tag>notification</tag>
+<tag>robot:exit</tag>
+<tag>success</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.979196" elapsed="0.000092">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t25" name="TC-UI-NOTIF-002: Verify Error Notifications" line="288">
+<doc>Tests error notification display</doc>
+<tag>error</tag>
+<tag>notification</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.979336" elapsed="0.000090">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t26" name="TC-UI-TOGGLE-001: Verify Toggle Switches" line="302">
+<doc>Tests toggle/switch components</doc>
+<tag>robot:exit</tag>
+<tag>switch</tag>
+<tag>toggle</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.979473" elapsed="0.000087">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t27" name="TC-UI-TOGGLE-002: Verify Checkbox Components" line="310">
+<doc>Tests checkbox components</doc>
+<tag>checkbox</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.979604" elapsed="0.000091">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t28" name="TC-UI-BADGE-001: Verify Status Badges" line="321">
+<doc>Tests status badge components</doc>
+<tag>badge</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.979744" elapsed="0.000085">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t29" name="TC-UI-BADGE-002: Verify Color-Coded Badges" line="328">
+<doc>Tests that badges have appropriate colors</doc>
+<tag>badge</tag>
+<tag>color</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.979878" elapsed="0.000093">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t30" name="TC-UI-RESP-001: Verify Desktop Layout" line="339">
+<doc>Tests UI at desktop resolution</doc>
+<tag>desktop</tag>
+<tag>responsive</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.980032" elapsed="0.000145">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t31" name="TC-UI-RESP-002: Verify Tablet Layout" line="348">
+<doc>Tests UI at tablet resolution</doc>
+<tag>responsive</tag>
+<tag>robot:exit</tag>
+<tag>tablet</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.980244" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s10-t32" name="TC-UI-RESP-003: Verify Mobile Layout" line="358">
+<doc>Tests UI at mobile resolution</doc>
+<tag>mobile</tag>
+<tag>responsive</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.980399" elapsed="0.000098">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Button and UI Element Tests for GRC Platform
+Tests all interactive elements, buttons, and UI components</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.975648" elapsed="0.004966"/>
+</suite>
+<suite id="s1-s2-s11" name="Vendors Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/modules/vendors_tests.robot">
+<test id="s1-s2-s11-t1" name="TC-VND-001: Verify Vendors Page Loads Successfully" line="20">
+<doc>Tests that vendors page loads correctly</doc>
+<tag>critical</tag>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.980920" elapsed="0.000103">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s11-t2" name="TC-VND-002: Verify Vendors Page URL Is Correct" line="28">
+<doc>Verifies the vendors page URL</doc>
+<tag>robot:exit</tag>
+<tag>smoke</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.981074" elapsed="0.000090">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s11-t3" name="TC-VND-003: Verify Vendors Page Has Title" line="34">
+<doc>Tests that vendors page displays a title</doc>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.981214" elapsed="0.000091">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s11-t4" name="TC-VND-004: Verify Vendor Table Is Displayed" line="45">
+<doc>Tests that vendor list/table is displayed</doc>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<tag>table</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.981354" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s11-t5" name="TC-VND-005: Verify Vendor Table Headers" line="54">
+<doc>Tests that vendor table has proper headers</doc>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<tag>table</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.981506" elapsed="0.000095">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s11-t6" name="TC-VND-006: Verify Vendor Risk Level Column" line="64">
+<doc>Tests that vendor risk level is displayed</doc>
+<tag>data</tag>
+<tag>listing</tag>
+<tag>robot:exit</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.981651" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s11-t7" name="TC-VND-007: Verify Add Vendor Button Exists" line="75">
+<doc>Tests that add vendor button is present</doc>
+<tag>create</tag>
+<tag>robot:exit</tag>
+<tag>ui</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.981795" elapsed="0.000093">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s11-t8" name="TC-VND-008: Verify Add Vendor Modal Opens" line="83">
+<doc>Tests that clicking add opens vendor creation form</doc>
+<tag>create</tag>
+<tag>modal</tag>
+<tag>robot:exit</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.981938" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s2-s11-t9" name="TC-VND-009: Verify Vendor Form Has Required Fields" line="91">
+<doc>Tests that vendor creation form has all required fields</doc>
+<tag>create</tag>
+<tag>form</tag>
+<tag>robot:exit</tag>
+<tag>vendors</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.982081" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Vendors Module Tests for GRC Platform
+Tests vendor management, risk assessment, and due diligence</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.980791" elapsed="0.001460"/>
+</suite>
+<status status="FAIL" start="2026-01-11T11:57:03.940330" elapsed="0.042191"/>
+</suite>
+<suite id="s1-s3" name="Roles" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/roles">
+<suite id="s1-s3-s1" name="Rbac Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/roles/rbac_tests.robot">
+<test id="s1-s3-s1-t1" name="TC-ROLE-ADMIN-001: Org Admin Can Access Dashboard" line="15">
+<doc>Tests that Org Admin can access dashboard</doc>
+<tag>dashboard</tag>
+<tag>org_admin</tag>
+<tag>robot:exit</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.982985" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s3-s1-t2" name="TC-ROLE-ADMIN-002: Org Admin Can Access All Modules" line="25">
+<doc>Tests that Org Admin has access to all modules</doc>
+<tag>access</tag>
+<tag>critical</tag>
+<tag>org_admin</tag>
+<tag>robot:exit</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.983135" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s3-s1-t3" name="TC-ROLE-ADMIN-003: Org Admin Can Create Records" line="59">
+<doc>Tests that Org Admin can create new records</doc>
+<tag>create</tag>
+<tag>org_admin</tag>
+<tag>robot:exit</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.983286" elapsed="0.000096">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s3-s1-t4" name="TC-ROLE-ADMIN-004: Org Admin Can Manage Organization" line="76">
+<doc>Tests that Org Admin can access organization management</doc>
+<tag>org_admin</tag>
+<tag>organization</tag>
+<tag>robot:exit</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.983431" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s3-s1-t5" name="TC-ROLE-ADMIN-005: Org Admin Can Approve Evidence" line="89">
+<doc>Tests that Org Admin can approve/reject evidence</doc>
+<tag>approval</tag>
+<tag>evidence</tag>
+<tag>org_admin</tag>
+<tag>robot:exit</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.983582" elapsed="0.000099">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s3-s1-t6" name="TC-ROLE-OWNER-001: Control Owner Can Access Dashboard" line="104">
+<doc>Tests that Control Owner can access dashboard</doc>
+<tag>control_owner</tag>
+<tag>dashboard</tag>
+<tag>robot:exit</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.983730" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s3-s1-t7" name="TC-ROLE-OWNER-002: Control Owner Can View Assigned Controls" line="113">
+<doc>Tests that Control Owner can view their assigned controls</doc>
+<tag>control_owner</tag>
+<tag>controls</tag>
+<tag>robot:exit</tag>
+<tag>roles</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.983878" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s3-s1-t8" name="TC-ROLE-OWNER-003: Control Owner Can Submit Evidence" line="122">
+<doc>Tests that Control Owner can submit evidence</doc>
+<tag>control_owner</tag>
+<tag>evidence</tag>
+<tag>robot:exit</tag>
+<tag>roles</tag>
+<tag>submit</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.984035" elapsed="0.000100">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Role-Based Access Control Tests for GRC Platform
+Tests different user roles and their permissions across modules</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.982872" elapsed="0.001334"/>
+</suite>
+<status status="FAIL" start="2026-01-11T11:57:03.982793" elapsed="0.001575"/>
+</suite>
+<suite id="s1-s4" name="Workflows" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/workflows">
+<suite id="s1-s4-s1" name="Workflow Tests" source="/Users/suresh/Desktop/GRC 2/robot_tests/tests/workflows/workflow_tests.robot">
+<test id="s1-s4-s1-t1" name="TC-WF-EVD-001: Complete Evidence Submission Workflow Overview" line="20">
+<doc>Tests the complete evidence submission workflow</doc>
+<tag>critical</tag>
+<tag>evidence</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.984662" elapsed="0.000107">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t2" name="TC-WF-EVD-002: Navigate From Control To Evidence" line="30">
+<doc>Tests navigation from control to associated evidence</doc>
+<tag>evidence</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.984818" elapsed="0.000098">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t3" name="TC-WF-EVD-003: Evidence Status Transition Workflow" line="44">
+<doc>Tests evidence status transition from pending to approved</doc>
+<tag>evidence</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.984966" elapsed="0.000099">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t4" name="TC-WF-CTRL-001: Control Creation To Approval Workflow" line="58">
+<doc>Tests control lifecycle from creation to approval</doc>
+<tag>controls</tag>
+<tag>lifecycle</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.985114" elapsed="0.000098">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t5" name="TC-WF-CTRL-002: Control Status Progression" line="70">
+<doc>Tests control status can progress through stages</doc>
+<tag>controls</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.985261" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t6" name="TC-WF-CTRL-003: Control Assignment Workflow" line="81">
+<doc>Tests assigning controls to owners</doc>
+<tag>assignment</tag>
+<tag>controls</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.985404" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t7" name="TC-WF-AUD-001: Internal Audit Readiness Workflow" line="92">
+<doc>Tests internal audit readiness workflow</doc>
+<tag>audit</tag>
+<tag>internal</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.985545" elapsed="0.000093">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t8" name="TC-WF-AUD-002: External Audit Certification Workflow" line="103">
+<doc>Tests external audit certification workflow</doc>
+<tag>audit</tag>
+<tag>external</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.985690" elapsed="0.000099">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t9" name="TC-WF-AUD-003: Audit Status Progression" line="114">
+<doc>Tests audit status progression through stages</doc>
+<tag>audit</tag>
+<tag>robot:exit</tag>
+<tag>status</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.985838" elapsed="0.000093">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t10" name="TC-WF-RISK-001: Risk Identification To Mitigation Workflow" line="128">
+<doc>Tests risk management workflow</doc>
+<tag>risk</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.985980" elapsed="0.000095">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t11" name="TC-WF-RISK-002: Risk Assessment Score Calculation" line="141">
+<doc>Tests that risk score is calculated from likelihood and impact</doc>
+<tag>calculation</tag>
+<tag>risk</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.986123" elapsed="0.000102">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t12" name="TC-WF-VND-001: Vendor Onboarding Workflow" line="156">
+<doc>Tests vendor onboarding and assessment workflow</doc>
+<tag>robot:exit</tag>
+<tag>vendor</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.986278" elapsed="0.000092">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t13" name="TC-WF-VND-002: Vendor Risk Assessment Workflow" line="167">
+<doc>Tests vendor risk assessment workflow</doc>
+<tag>risk</tag>
+<tag>robot:exit</tag>
+<tag>vendor</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.986418" elapsed="0.000280">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t14" name="TC-WF-POL-001: Policy Creation To Approval Workflow" line="180">
+<doc>Tests policy creation and approval workflow</doc>
+<tag>policy</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.986749" elapsed="0.000098">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t15" name="TC-WF-POL-002: Policy Version Management Workflow" line="190">
+<doc>Tests policy versioning workflow</doc>
+<tag>policy</tag>
+<tag>robot:exit</tag>
+<tag>versioning</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.986896" elapsed="0.000094">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t16" name="TC-WF-WIZ-001: Compliance Setup Wizard Workflow" line="203">
+<doc>Tests compliance setup wizard workflow</doc>
+<tag>onboarding</tag>
+<tag>robot:exit</tag>
+<tag>wizard</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.987039" elapsed="0.000092">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t17" name="TC-WF-WIZ-002: Framework Selection Workflow" line="213">
+<doc>Tests framework selection in wizard</doc>
+<tag>framework</tag>
+<tag>robot:exit</tag>
+<tag>wizard</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.987179" elapsed="0.000089">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t18" name="TC-WF-INT-001: Integration Connection Workflow" line="226">
+<doc>Tests integration connection workflow</doc>
+<tag>integration</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.987318" elapsed="0.000090">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t19" name="TC-WF-NAV-001: Dashboard Quick Actions Workflow" line="239">
+<doc>Tests dashboard quick actions lead to correct modules</doc>
+<tag>dashboard</tag>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.987456" elapsed="0.000097">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t20" name="TC-WF-NAV-002: Cross-Module Navigation Workflow" line="249">
+<doc>Tests seamless navigation between related modules</doc>
+<tag>navigation</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.987601" elapsed="0.000095">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t21" name="TC-WF-E2E-001: Complete Compliance Cycle Overview" line="265">
+<doc>Tests overview of complete compliance cycle</doc>
+<tag>critical</tag>
+<tag>e2e</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.987745" elapsed="0.000096">Test execution stopped due to a fatal error.</status>
+</test>
+<test id="s1-s4-s1-t22" name="TC-WF-E2E-002: Framework To Certification Workflow" line="283">
+<doc>Tests workflow from framework selection to certification</doc>
+<tag>certification</tag>
+<tag>e2e</tag>
+<tag>robot:exit</tag>
+<tag>workflow</tag>
+<status status="FAIL" start="2026-01-11T11:57:03.987890" elapsed="0.000101">Test execution stopped due to a fatal error.</status>
+</test>
+<doc>Workflow Tests for GRC Platform
+Tests end-to-end workflows including evidence submission, control approval, and audit workflows</doc>
+<status status="FAIL" start="2026-01-11T11:57:03.984539" elapsed="0.003528"/>
+</suite>
+<status status="FAIL" start="2026-01-11T11:57:03.984462" elapsed="0.003795"/>
+</suite>
+<status status="FAIL" start="2026-01-11T11:56:27.067948" elapsed="36.920590"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="240" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat info="combined" combined="NOT robot:exit" pass="4" fail="1" skip="0">NOT robot:exit</stat>
+<stat pass="0" fail="1" skip="0">access</stat>
+<stat pass="0" fail="4" skip="0">actions</stat>
+<stat pass="0" fail="1" skip="0">active</stat>
+<stat pass="0" fail="1" skip="0">approval</stat>
+<stat pass="0" fail="3" skip="0">assignment</stat>
+<stat pass="0" fail="3" skip="0">audit</stat>
+<stat pass="0" fail="25" skip="0">audits</stat>
+<stat pass="4" fail="16" skip="0">authentication</stat>
+<stat pass="0" fail="1" skip="0">aws</stat>
+<stat pass="0" fail="1" skip="0">azure</stat>
+<stat pass="0" fail="2" skip="0">badge</stat>
+<stat pass="0" fail="2" skip="0">branding</stat>
+<stat pass="0" fail="8" skip="0">buttons</stat>
+<stat pass="0" fail="1" skip="0">calculation</stat>
+<stat pass="0" fail="1" skip="0">categories</stat>
+<stat pass="0" fail="4" skip="0">category</stat>
+<stat pass="0" fail="1" skip="0">certification</stat>
+<stat pass="0" fail="1" skip="0">checkbox</stat>
+<stat pass="0" fail="1" skip="0">close</stat>
+<stat pass="0" fail="4" skip="0">cloud</stat>
+<stat pass="0" fail="1" skip="0">color</stat>
+<stat pass="0" fail="1" skip="0">communication</stat>
+<stat pass="0" fail="1" skip="0">compliance</stat>
+<stat pass="0" fail="1" skip="0">configure</stat>
+<stat pass="0" fail="1" skip="0">connect</stat>
+<stat pass="0" fail="1" skip="0">consent</stat>
+<stat pass="0" fail="3" skip="0">control_owner</stat>
+<stat pass="0" fail="18" skip="0">controls</stat>
+<stat pass="0" fail="19" skip="0">create</stat>
+<stat pass="1" fail="17" skip="0">critical</stat>
+<stat pass="0" fail="1" skip="0">danger</stat>
+<stat pass="0" fail="24" skip="0">dashboard</stat>
+<stat pass="0" fail="18" skip="0">data</stat>
+<stat pass="0" fail="1" skip="0">datepicker</stat>
+<stat pass="0" fail="2" skip="0">dates</stat>
+<stat pass="0" fail="1" skip="0">desktop</stat>
+<stat pass="0" fail="3" skip="0">details</stat>
+<stat pass="0" fail="1" skip="0">disconnect</stat>
+<stat pass="0" fail="6" skip="0">dpdp</stat>
+<stat pass="0" fail="3" skip="0">dropdown</stat>
+<stat pass="0" fail="1" skip="0">dsr</stat>
+<stat pass="0" fail="2" skip="0">e2e</stat>
+<stat pass="0" fail="2" skip="0">error</stat>
+<stat pass="0" fail="16" skip="0">evidence</stat>
+<stat pass="0" fail="1" skip="0">execution</stat>
+<stat pass="0" fail="1" skip="0">export</stat>
+<stat pass="0" fail="6" skip="0">external</stat>
+<stat pass="0" fail="1" skip="0">filter</stat>
+<stat pass="0" fail="2" skip="0">findings</stat>
+<stat pass="0" fail="10" skip="0">form</stat>
+<stat pass="0" fail="2" skip="0">framework</stat>
+<stat pass="0" fail="12" skip="0">frameworks</stat>
+<stat pass="0" fail="1" skip="0">gcp</stat>
+<stat pass="0" fail="1" skip="0">github</stat>
+<stat pass="0" fail="1" skip="0">icons</stat>
+<stat pass="0" fail="1" skip="0">identity</stat>
+<stat pass="0" fail="1" skip="0">india</stat>
+<stat pass="0" fail="1" skip="0">input</stat>
+<stat pass="0" fail="1" skip="0">integration</stat>
+<stat pass="0" fail="22" skip="0">integrations</stat>
+<stat pass="0" fail="5" skip="0">internal</stat>
+<stat pass="0" fail="1" skip="0">jira</stat>
+<stat pass="0" fail="1" skip="0">lifecycle</stat>
+<stat pass="0" fail="23" skip="0">listing</stat>
+<stat pass="4" fail="4" skip="0">login</stat>
+<stat pass="0" fail="2" skip="0">logout</stat>
+<stat pass="0" fail="1" skip="0">menu</stat>
+<stat pass="0" fail="1" skip="0">metrics</stat>
+<stat pass="0" fail="1" skip="0">mobile</stat>
+<stat pass="0" fail="11" skip="0">modal</stat>
+<stat pass="0" fail="15" skip="0">navigation</stat>
+<stat pass="2" fail="3" skip="0">negative</stat>
+<stat pass="0" fail="1" skip="0">nonconformance</stat>
+<stat pass="0" fail="2" skip="0">notification</stat>
+<stat pass="0" fail="1" skip="0">onboarding</stat>
+<stat pass="0" fail="1" skip="0">open</stat>
+<stat pass="0" fail="5" skip="0">org_admin</stat>
+<stat pass="0" fail="6" skip="0">organization</stat>
+<stat pass="0" fail="1" skip="0">overlay</stat>
+<stat pass="0" fail="1" skip="0">pagination</stat>
+<stat pass="0" fail="10" skip="0">policies</stat>
+<stat pass="0" fail="2" skip="0">policy</stat>
+<stat pass="0" fail="1" skip="0">posture</stat>
+<stat pass="0" fail="1" skip="0">primary</stat>
+<stat pass="0" fail="1" skip="0">processing</stat>
+<stat pass="0" fail="1" skip="0">profile</stat>
+<stat pass="0" fail="1" skip="0">refresh</stat>
+<stat pass="0" fail="3" skip="0">register</stat>
+<stat pass="0" fail="1" skip="0">report</stat>
+<stat pass="0" fail="4" skip="0">responsive</stat>
+<stat pass="0" fail="3" skip="0">risk</stat>
+<stat pass="0" fail="9" skip="0">risks</stat>
+<stat pass="0" fail="9" skip="0">roles</stat>
+<stat pass="0" fail="1" skip="0">run</stat>
+<stat pass="0" fail="1" skip="0">secondary</stat>
+<stat pass="0" fail="6" skip="0">security</stat>
+<stat pass="0" fail="1" skip="0">select</stat>
+<stat pass="0" fail="1" skip="0">selection</stat>
+<stat pass="0" fail="4" skip="0">session</stat>
+<stat pass="0" fail="1" skip="0">sharing</stat>
+<stat pass="0" fail="3" skip="0">sidebar</stat>
+<stat pass="0" fail="5" skip="0">signup</stat>
+<stat pass="0" fail="1" skip="0">slack</stat>
+<stat pass="2" fail="34" skip="0">smoke</stat>
+<stat pass="0" fail="1" skip="0">sort</stat>
+<stat pass="0" fail="1" skip="0">states</stat>
+<stat pass="0" fail="12" skip="0">status</stat>
+<stat pass="0" fail="1" skip="0">steps</stat>
+<stat pass="0" fail="1" skip="0">submit</stat>
+<stat pass="0" fail="1" skip="0">success</stat>
+<stat pass="0" fail="1" skip="0">switch</stat>
+<stat pass="0" fail="2" skip="0">sync</stat>
+<stat pass="0" fail="10" skip="0">table</stat>
+<stat pass="0" fail="1" skip="0">tablet</stat>
+<stat pass="0" fail="5" skip="0">tests</stat>
+<stat pass="0" fail="1" skip="0">textarea</stat>
+<stat pass="0" fail="1" skip="0">toggle</stat>
+<stat pass="0" fail="4" skip="0">trust</stat>
+<stat pass="0" fail="2" skip="0">type</stat>
+<stat pass="0" fail="59" skip="0">ui</stat>
+<stat pass="0" fail="5" skip="0">upload</stat>
+<stat pass="0" fail="1" skip="0">user</stat>
+<stat pass="0" fail="2" skip="0">users</stat>
+<stat pass="1" fail="5" skip="0">validation</stat>
+<stat pass="0" fail="6" skip="0">vault</stat>
+<stat pass="0" fail="1" skip="0">vcs</stat>
+<stat pass="0" fail="2" skip="0">vendor</stat>
+<stat pass="0" fail="9" skip="0">vendors</stat>
+<stat pass="0" fail="2" skip="0">versioning</stat>
+<stat pass="0" fail="5" skip="0">widgets</stat>
+<stat pass="0" fail="7" skip="0">wizard</stat>
+<stat pass="0" fail="23" skip="0">workflow</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="4" fail="240" skip="0">Tests</stat>
+<stat name="Authentication" id="s1-s1" pass="4" fail="16" skip="0">Tests.Authentication</stat>
+<stat name="Auth Tests" id="s1-s1-s1" pass="4" fail="16" skip="0">Tests.Authentication.Auth Tests</stat>
+<stat name="Modules" id="s1-s2" pass="0" fail="194" skip="0">Tests.Modules</stat>
+<stat name="Additional Modules Tests" id="s1-s2-s1" pass="0" fail="34" skip="0">Tests.Modules.Additional Modules Tests</stat>
+<stat name="Audits Tests" id="s1-s2-s2" pass="0" fail="25" skip="0">Tests.Modules.Audits Tests</stat>
+<stat name="Controls Tests" id="s1-s2-s3" pass="0" fail="11" skip="0">Tests.Modules.Controls Tests</stat>
+<stat name="Dashboard Tests" id="s1-s2-s4" pass="0" fail="20" skip="0">Tests.Modules.Dashboard Tests</stat>
+<stat name="Evidence Tests" id="s1-s2-s5" pass="0" fail="10" skip="0">Tests.Modules.Evidence Tests</stat>
+<stat name="Frameworks Tests" id="s1-s2-s6" pass="0" fail="12" skip="0">Tests.Modules.Frameworks Tests</stat>
+<stat name="Integrations Tests" id="s1-s2-s7" pass="0" fail="22" skip="0">Tests.Modules.Integrations Tests</stat>
+<stat name="Policies Tests" id="s1-s2-s8" pass="0" fail="10" skip="0">Tests.Modules.Policies Tests</stat>
+<stat name="Risks Tests" id="s1-s2-s9" pass="0" fail="9" skip="0">Tests.Modules.Risks Tests</stat>
+<stat name="Ui Buttons Tests" id="s1-s2-s10" pass="0" fail="32" skip="0">Tests.Modules.Ui Buttons Tests</stat>
+<stat name="Vendors Tests" id="s1-s2-s11" pass="0" fail="9" skip="0">Tests.Modules.Vendors Tests</stat>
+<stat name="Roles" id="s1-s3" pass="0" fail="8" skip="0">Tests.Roles</stat>
+<stat name="Rbac Tests" id="s1-s3-s1" pass="0" fail="8" skip="0">Tests.Roles.Rbac Tests</stat>
+<stat name="Workflows" id="s1-s4" pass="0" fail="22" skip="0">Tests.Workflows</stat>
+<stat name="Workflow Tests" id="s1-s4-s1" pass="0" fail="22" skip="0">Tests.Workflows.Workflow Tests</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-01-11T11:57:03.898235" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectionResetError(54, 'Connection reset by peer')': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.901782" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.903415" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.904263" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<msg time="2026-01-11T11:57:03.907533" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.908841" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.909551" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.911015" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.911758" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.914417" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot</msg>
+<msg time="2026-01-11T11:57:03.915321" level="WARN">Keyword 'Capture Page Screenshot' could not be run on failure: HTTPConnectionPool(host='localhost', port=52939): Max retries exceeded with url: /session/01069fc6c55b32a361bd17b8288ad5f1/screenshot (Caused by NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused"))</msg>
+<msg time="2026-01-11T11:57:03.937935" level="WARN">Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1</msg>
+<msg time="2026-01-11T11:57:03.938495" level="WARN">Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1</msg>
+<msg time="2026-01-11T11:57:03.939126" level="WARN">Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='localhost', port=52939): Failed to establish a new connection: [Errno 61] Connection refused")': /session/01069fc6c55b32a361bd17b8288ad5f1</msg>
+</errors>
+</robot>
