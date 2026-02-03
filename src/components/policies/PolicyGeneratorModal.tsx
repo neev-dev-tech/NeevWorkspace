@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { generatePolicyDraft } from '@/actions/ai-policy';
-import { Button, Input, Select } from '@/components/ui/form-elements';
+import { Button } from '@/components/ui/button';
+import { Input, Select } from '@/components/ui/form-elements';
 
 interface PolicyGeneratorModalProps {
     isOpen: boolean;
