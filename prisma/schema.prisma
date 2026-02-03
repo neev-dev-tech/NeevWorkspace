@@ -58,28 +58,56 @@ model Company {
 }
 
 model User {
-  id                String                 @id @default(uuid())
-  email             String                 @unique
-  fullName          String
-  role              String
-  organizationId    String
-  createdAt         DateTime               @default(now())
-  updatedAt         DateTime               @updatedAt
-  assignedControls  Control[]
-  assignedDSRs      DataPrincipalRequest[] @relation("DSRHandler")
-  evidenceOwnership Evidence[]
-  uploadedEvidence  Evidence[]             @relation("EvidenceUploader")
-  uploadedFiles     EvidenceFile[]
-  approvedPolicies  Policy[]               @relation("PolicyApprover")
-  createdPolicies   Policy[]               @relation("PolicyCreator")
-  attestations      PolicyAttestation[]
-  ownedProcesses    ProcessingActivity[]   @relation("ProcessOwner")
-  reviewComments    ReviewComment[]
-  riskOwner         Risk[]
-  createdTemplates  PolicyTemplate[] @relation("PolicyTemplateCreator")
-  createdReports    Report[]
-  editedPolicyHistory PolicyHistory[]
-  organization      Organization           @relation(fields: [organizationId], references: [id])
+  id                    String                 @id @default(uuid())
+  email                 String                 @unique
+  fullName              String
+  role                  String
+  organizationId        String
+  password              String                 // Hashed with bcrypt
+  mfaEnabled            Boolean                @default(false)
+  mfaSecret             String?                // TOTP secret
+  backupCodes           String?                // JSON array of hashed backup codes
+  failedLoginAttempts   Int                    @default(0)
+  lockedUntil           DateTime?              // Account lockout timestamp
+  lastPasswordChange    DateTime?              @default(now())
+  passwordHistory       String?                // JSON array of last 5 password hashes
+  lastLogin             DateTime?
+  passwordResetToken    String?                @unique
+  passwordResetExpiry   DateTime?
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  assignedControls      Control[]
+  assignedDSRs          DataPrincipalRequest[] @relation("DSRHandler")
+  evidenceOwnership     Evidence[]
+  uploadedEvidence      Evidence[]             @relation("EvidenceUploader")
+  uploadedFiles         EvidenceFile[]
+  approvedPolicies      Policy[]               @relation("PolicyApprover")
+  createdPolicies       Policy[]               @relation("PolicyCreator")
+  attestations          PolicyAttestation[]
+  ownedProcesses        ProcessingActivity[]   @relation("ProcessOwner")
+  reviewComments        ReviewComment[]
+  riskOwner             Risk[]
+  createdTemplates      PolicyTemplate[]       @relation("PolicyTemplateCreator")
+  createdReports        Report[]
+  editedPolicyHistory   PolicyHistory[]
+  refreshTokens         RefreshToken[]
+  organization          Organization           @relation(fields: [organizationId], references: [id])
+  
+  @@index([email])
+  @@index([organizationId])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  revoked   Boolean  @default(false)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([token])
+  @@index([userId])
 }
 
 model Framework {
